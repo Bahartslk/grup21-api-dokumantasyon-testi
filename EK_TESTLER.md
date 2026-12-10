@@ -10,7 +10,7 @@
 | PASS / FAIL / SKIP | 74 / 59 / 3 | 37 / 12 / 0 | 111 / 71 / 3 |
 | Dal kapsaması (API kodu) | %85,1 | | **%92,4** |
 
-Kod: [`tests/test_05_ek_teknikler.py`](tests/test_05_ek_teknikler.py). Varsayılan `pytest` komutu ek testleri atlar (`pytest.ini` içindeki `-m "not ek"` ayarı).
+Kod: [`tests/test_05_ek_teknikler.py`](tests/test_05_ek_teknikler.py). Çalıştırma kanıtı (JSON, CSV, HTML rapor; her senaryonun istek ve yanıtı): [`sonuclar/calistirma_20261210-124609/`](sonuclar/calistirma_20261210-124609/). Varsayılan `pytest` komutu ek testleri atlar (`pytest.ini` içindeki `-m "not ek"` ayarı).
 
 ```bash
 pytest -m ek                 # yalnızca ek testler (49 senaryo)

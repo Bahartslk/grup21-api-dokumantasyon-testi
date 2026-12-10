@@ -1,6 +1,10 @@
 # Sunum test dağılımı (Grup 21)
 
-Sunumda her ekip üyesi **kendi bölümündeki testleri** demo panelinden (ve gerektiğinde Postman'den) canlı çalıştırır. Dört bölüm birlikte projedeki **64 testin 136 senaryosunun tamamını** ve derste anlatılan, projede uygulanan bütün test tekniklerini kapsar.
+Sunumda her ekip üyesi **kendi bölümündeki testleri** demo panelinden (ve gerektiğinde Postman'den) canlı çalıştırır.
+
+> ⏳ **Demo paneli henüz yapım aşamasında** (#2 arka yüz, #3 arayüz); kodu depoya PR ile eklenecek. Panel hazır olana kadar ya da sunumda çalışmazsa aynı testler komut satırından çalıştırılır: [`demo/BASLAT.md`](demo/BASLAT.md) → "Panel çalışmazsa" tablosu.
+
+Dört bölüm birlikte projedeki **64 testin 136 senaryosunun tamamını** ve derste anlatılan, projede uygulanan bütün test tekniklerini kapsar.
 
 > Kaynak: son nihai çalıştırma `sonuclar/calistirma_20261125-175410/sonuclar.json`. "Beklenen sonuç" sütunu o çalıştırmada alınan sonuçtur; canlı çalıştırmada da aynısı görülmelidir. Bulgu kodlarının açıklaması `dokumantasyon/BULGULAR.md` ve raporun Tablo 11–13'tedir. Bu tablo `demo/test_dagilimi.json` ile aynı bilgiyi içerir; panel sorumlu ve bulgu bilgisini oradan okur.
 
