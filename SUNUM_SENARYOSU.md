@@ -1,0 +1,363 @@
+# Sunum senaryosu (Grup 21) – TASLAK
+
+> **Durum:** Taslak. Süreler tahmini; ekip provasında ölçülüp güncellenecek. Postman adımları, Postman provasından sonra ayrıntılandırılacak.
+> **Kaynak:** Test sonuçları `sonuclar/calistirma_20261125-175410` (raporun 136 senaryosu) ve `sonuclar/calistirma_20261210-124609` (sunum için eklenen 49 ek senaryo). Sorumlular `demo/test_dagilimi.json` ile aynıdır.
+
+## Bu senaryonun kuralı: bağlantılı testler ayrılmaz
+
+Testler kişiye göre değil, **konuya göre** sıralandı. Aynı özelliği ya da aynı bulguyu gösteren testler **aynı blokta ve arka arkaya** gösterilir; bir testin sahibi değişince sıra o kişiye geçer (bayrak yarışı gibi). Böylece hoca bir hatanın POST'ta, PUT'ta ve PATCH'te tekrarladığını tek seferde görür.
+
+- Her kişi **yalnızca kendi testlerini** çalıştırır ve anlatır (sahiplik issue'lardaki dağılımla aynı).
+- Sunum için eklenen testler (TC-65…TC-76) kendi konusunun içinde gösterilir ve her seferinde **"raporda yok, sunum için ekledik"** denir. *(Değişiklik önerisi: `SUNUM_TEST_DAGILIMI.md` ek testleri kişinin rapor testlerinden sonra göstermeyi öneriyordu; bağlantı kuralı nedeniyle konuya taşındı. Ekip onayı gerekir.)*
+- Her blokta **bütün testler tek komutla** çalıştırılır; konuşmacı tabloda ⭐ işaretli testleri ayrıntılı anlatır, diğerlerini bir cümleyle geçer.
+- Bir bulgu bir kez ayrıntılı anlatılır; sonraki tekrarlarında "aynı hata burada da var" denir. Bu, 59 FAIL'in neden 35 bulguya karşılık geldiğini de gösterir.
+
+## Akış özeti
+
+| # | Bölüm | Konuşmacılar (sırayla) | Senaryo | Tahmini süre |
+|---|---|---|---|---|
+| 0 | Açılış: amaç, yöntem, beklenti kaynakları | Saime *(öneri)* | – | 2 dk |
+| 1 | Ortam, doküman ve kimlik doğrulama | Bahar | 20 | 2 dk |
+| 2 | Bir rezervasyonun yaşam döngüsü (mutlu yol) | Pınar → Bahar → Cem → Saime → Cem → Saime | 15 | 4 dk |
+| 3 | Arama filtreleri ve sınır değer analizi | Bahar | 14 | 3 dk |
+| 4 | Zorunlu alanlar | Pınar → Cem | 23 | 3 dk |
+| 5 | Veri tipleri | Pınar → Cem → Saime | 40 | 4 dk |
+| 6 | İstek ve yanıt formatları (JSON, XML, URL-encoded) | Bahar → Pınar → Cem → Saime | 23 | 4 dk |
+| 7 | Dokümandaki PATCH örneği ve Postman canlı gösterim | Saime | 2 | 4 dk |
+| 8 | Yetkilendirme | Cem → Saime → Cem → Bahar | 22 | 3 dk |
+| 9 | Bulunmayan kayıt ve HTTP standardı | Bahar → Cem → Saime → Cem → Pınar | 19 | 3 dk |
+| 10 | Desteklenmeyen Accept ve hatada yan etki | Bahar → Saime | 7 | 3 dk |
+| 11 | Beyaz kutu kapanışı: kod kapsama (önce %85,1 → sonra %92,4) | Bahar | – | 2 dk |
+| 12 | Sonuçlar, bulgular, önerilen düzeltmeler ve sorular | Pınar, Cem *(öneri)* | – | 3 dk |
+| | **Toplam** | | **185** (136 rapor + 49 ek) | **~40 dk** |
+
+> ⚠️ Sunuma ayrılan süre henüz bilinmiyor. Süre ~40 dakikadan kısaysa önce her blokta yalnızca ⭐ testler anlatılır, sonra ek testler (TC-65…TC-76) bir cümleye indirilir. Açılış ve kapanış konuşmacıları öneridir; ekip değiştirebilir.
+
+Kişi başına test sayısı (rapor + ek): Bahar 22, Pınar 20, Cem 18, Saime 16.
+
+## Kişi kişi: kim ne yapacak
+
+Her kişi kendi sırası gelince yalnızca kendi satırlarını yapar. Satırlar sunumdaki sıraya göre dizilmiştir; bir bloktaki tam konuşma sırası, aşağıdaki "Bloklar" bölümünde o bloğun tablosundadır.
+
+### Bahar
+
+**Toplam:** 22 test (19 rapor + 3 ek), 47 senaryo.
+
+| Ne zaman | Ne yapacak | Testler / bulgular |
+|---|---|---|
+| Blok 1 – Ortam, doküman ve kimlik doğrulama | apiDoc'ta S-01 göster; 6 testi çalıştır ve anlat | TC-01, TC-02, TC-03, TC-04, TC-38, TC-65 (ek) → B-K01 |
+| Blok 2 – Bir rezervasyonun yaşam döngüsü (mutlu yol) | 2 testi çalıştır ve anlat | TC-05, TC-10 |
+| Blok 3 – Arama filtreleri ve sınır değer analizi | apiDoc'ta S-18, S-19 göster; 6 testi çalıştır ve anlat | TC-06, TC-39, TC-07, TC-08, TC-56, TC-09 → B-D01, B-D02, B-K03, B-K04 |
+| Blok 6 – İstek ve yanıt formatları (JSON, XML, URL-encoded) | apiDoc'ta S-09 göster; 3 testi çalıştır ve anlat | TC-11, TC-40, TC-41 → B-D06, B-D07 |
+| Blok 8 – Yetkilendirme | apiDoc'ta S-12 göster; 1 testi çalıştır ve anlat | TC-72 (ek) → B-E01 |
+| Blok 9 – Bulunmayan kayıt ve HTTP standardı | apiDoc'ta S-08 göster; 3 testi çalıştır ve anlat | TC-12, TC-13, TC-71 (ek) |
+| Blok 10 – Desteklenmeyen Accept ve hatada yan etki | 1 testi çalıştır ve anlat | TC-14 → B-K05 |
+| Blok 11 | Beyaz kutu kapanışı: kapsama raporu önce %85,1 → sonra %92,4 (sonuclar/kapsama_1… ve kapsama_2…) | – |
+
+### Pınar
+
+**Toplam:** 20 test (17 rapor + 3 ek), 49 senaryo.
+
+| Ne zaman | Ne yapacak | Testler / bulgular |
+|---|---|---|
+| Blok 2 – Bir rezervasyonun yaşam döngüsü (mutlu yol) | apiDoc'ta S-16 göster; 1 testi çalıştır ve anlat | TC-15 |
+| Blok 4 – Zorunlu alanlar | apiDoc'ta S-05 göster; 5 testi çalıştır ve anlat | TC-43, TC-57, TC-18, TC-19, TC-37 → B-D10, B-K03 |
+| Blok 5 – Veri tipleri | 8 testi çalıştır ve anlat | TC-20, TC-21, TC-22, TC-59, TC-64, TC-44, TC-45, TC-23 → B-D03, B-D04, B-D05, B-K03, B-K06 |
+| Blok 6 – İstek ve yanıt formatları (JSON, XML, URL-encoded) | apiDoc'ta S-10, S-14 göster; 5 testi çalıştır ve anlat | TC-16, TC-17, TC-42, TC-66 (ek), TC-73 (ek) → B-D06, B-D07 |
+| Blok 9 – Bulunmayan kayıt ve HTTP standardı | 1 testi çalıştır ve anlat | TC-70 (ek) |
+| Blok 12 | Sonuçlar: 136 senaryo 74/59/3, 35 benzersiz bulgu (öneri) | – |
+
+### Cem
+
+**Toplam:** 18 test (15 rapor + 3 ek), 52 senaryo.
+
+| Ne zaman | Ne yapacak | Testler / bulgular |
+|---|---|---|
+| Blok 2 – Bir rezervasyonun yaşam döngüsü (mutlu yol) | apiDoc'ta S-02, S-03, S-04 göster; 4 testi çalıştır ve anlat | TC-24, TC-25, TC-34, TC-54 |
+| Blok 4 – Zorunlu alanlar | 2 testi çalıştır ve anlat | TC-29, TC-58 → B-D10 |
+| Blok 5 – Veri tipleri | 2 testi çalıştır ve anlat | TC-60, TC-61 → B-D03, B-D04 |
+| Blok 6 – İstek ve yanıt formatları (JSON, XML, URL-encoded) | 2 testi çalıştır ve anlat | TC-74 (ek), TC-52 → B-D07, B-D08 |
+| Blok 8 – Yetkilendirme | apiDoc'ta S-11, S-17 göster; 5 testi çalıştır ve anlat | TC-26, TC-27, TC-35, TC-55, TC-67 (ek) |
+| Blok 9 – Bulunmayan kayıt ve HTTP standardı | 3 testi çalıştır ve anlat | TC-28, TC-36, TC-69 (ek) → B-K02 |
+| Blok 12 | Önerilen düzeltmeler (raporun Tablo 13'ü) ve soru-cevap yönetimi (öneri) | – |
+
+### Saime
+
+**Toplam:** 16 test (13 rapor + 3 ek), 37 senaryo.
+
+| Ne zaman | Ne yapacak | Testler / bulgular |
+|---|---|---|
+| Açılış | Projenin amacı, yöntem (statik + dinamik), dört beklenti kaynağı (öneri) | – |
+| Blok 2 – Bir rezervasyonun yaşam döngüsü (mutlu yol) | 3 testi çalıştır ve anlat | TC-30, TC-49, TC-68 (ek) → B-D09 |
+| Blok 5 – Veri tipleri | 4 testi çalıştır ve anlat | TC-32, TC-51, TC-62, TC-63 → B-D03, B-D04 |
+| Blok 6 – İstek ve yanıt formatları (JSON, XML, URL-encoded) | apiDoc'ta S-15 göster; 1 testi çalıştır ve anlat | TC-53 → B-D07 |
+| Blok 7 – Dokümandaki PATCH örneği ve Postman canlı gösterim | apiDoc'ta S-06, S-07 göster; 2 testi çalıştır ve anlat; Postman'de canlı gösterim: TC-31 (PUT, 400) ↔ TC-50 (PATCH, 200) | TC-31, TC-50 → B-D11 |
+| Blok 8 – Yetkilendirme | 2 testi çalıştır ve anlat | TC-46, TC-47 |
+| Blok 9 – Bulunmayan kayıt ve HTTP standardı | apiDoc'ta S-13 göster; 2 testi çalıştır ve anlat | TC-33, TC-48 → B-H01, B-K02 |
+| Blok 10 – Desteklenmeyen Accept ve hatada yan etki | 2 testi çalıştır ve anlat | TC-75 (ek), TC-76 (ek) → B-E02, B-K05 |
+
+## Bloklar
+
+> Komutlar, sanal ortam etkin ve API açıkken proje klasöründe çalıştırılır (bkz. `demo/BASLAT.md`). Panel hazır olunca aynı testler panelden de çalıştırılabilir.
+
+### Blok 1 – Ortam, doküman ve kimlik doğrulama
+
+**Neden bu sırada / bağlantı:** Her şeyin ön koşulu: API ayakta mı, doküman nerede, token nasıl alınır? Token alma (TC-02) ile başarısız giriş testleri (TC-03, 04, 38) ve auth karar tablosu (TC-65) aynı konudur, arka arkaya gösterilir.
+
+**apiDoc'ta gösterilecek statik bulgular:** S-01 [Bahar] (ping: başlık 200, örnek 201)
+
+| Sıra | Test | Kim | Ne gösterir | Sonuç | Bulgu |
+|---|---|---|---|---|---|
+| 1 | ⭐ TC-01 | Bahar | API çalışıyor mu? Dokümandaki 201 ile karşılaştır | 1 PASS |  |
+| 2 | ⭐ TC-02 | Bahar | Geçerli kullanıcıyla token | 1 PASS |  |
+| 3 | TC-03 | Bahar | Yanlış bilgilerle token verilmiyor (eşdeğerlik sınıfları) | 4 PASS |  |
+| 4 | TC-04 | Bahar | Eksik alanla token verilmiyor | 3 PASS |  |
+| 5 | ⭐ TC-38 | Bahar | Ama başarısız giriş yine HTTP 200 dönüyor | 2 FAIL | B-K01 |
+| 6 | TC-65 (ek) | Bahar | Karar tablosu: kullanıcı × şifre, 9 kural | 9 PASS |  |
+
+Çalıştırma:
+
+```bash
+pytest -m "ek or not ek" tests/test_01_ping_auth.py::test_ping_201_doner tests/test_01_ping_auth.py::test_auth_gecerli_kimlik_token_doner tests/test_01_ping_auth.py::test_auth_gecersiz_kimlik_token_uretmez tests/test_01_ping_auth.py::test_auth_eksik_alan_token_uretmez tests/test_01_ping_auth.py::test_auth_basarisiz_giris_4xx tests/test_05_ek_teknikler.py::test_auth_karar_tablosu
+```
+
+### Blok 2 – Bir rezervasyonun yaşam döngüsü (mutlu yol)
+
+**Neden bu sırada / bağlantı:** Hocaya önce API'nin normalde nasıl çalıştığını göster: oluştur → oku → tam güncelle → kısmi güncelle → sil. Sonraki bloklardaki hatalar ancak bu normal akış görüldükten sonra anlaşılır. Kişiler sırayla birbirine devreder; en sonda TC-68 bütün döngüyü tek testte özetler.
+
+**apiDoc'ta gösterilecek statik bulgular:** S-02 [Cem], S-03 [Cem], S-04 [Cem] (silme bölümündeki hatalar), S-16 [Pınar]
+
+| Sıra | Test | Kim | Ne gösterir | Sonuç | Bulgu |
+|---|---|---|---|---|---|
+| 1 | ⭐ TC-15 | Pınar | JSON ile oluşturma ve sonraki GET ile okuma | 1 PASS |  |
+| 2 | TC-05 | Bahar | ID listesi | 1 PASS |  |
+| 3 | TC-10 | Bahar | ID ile getirme (JSON şeması) | 1 PASS |  |
+| 4 | TC-24 | Cem | PUT, Cookie token ile | 1 PASS |  |
+| 5 | TC-25 | Cem | PUT, Basic Auth ile | 1 PASS |  |
+| 6 | TC-30 | Saime | PATCH: yalnızca ad değişir | 1 PASS |  |
+| 7 | ⭐ TC-49 | Saime | PATCH: her alan tek tek; tek tarih gönderilince diğeri bozuluyor | 4 PASS / 2 FAIL | B-D09 |
+| 8 | TC-34 | Cem | DELETE (token) ve silme sonrası GET | 1 PASS |  |
+| 9 | TC-54 | Cem | DELETE (Basic Auth) | 1 PASS |  |
+| 10 | ⭐ TC-68 (ek) | Saime | Yaşam döngüsü tek testte: POST → PUT → PATCH → DELETE | 1 PASS |  |
+
+Çalıştırma:
+
+```bash
+pytest -m "ek or not ek" tests/test_03_create_booking.py::test_json_olusturma tests/test_02_get_booking.py::test_tum_idler tests/test_02_get_booking.py::test_rezervasyon_json tests/test_04_update_delete.py::test_put_cookie_token tests/test_04_update_delete.py::test_put_basic_auth tests/test_04_update_delete.py::test_patch_kismi tests/test_04_update_delete.py::test_patch_tek_opsiyonel_alan tests/test_04_update_delete.py::test_delete_token tests/test_04_update_delete.py::test_delete_basic_auth tests/test_05_ek_teknikler.py::test_yasam_dongusu
+```
+
+### Blok 3 – Arama filtreleri ve sınır değer analizi
+
+**Neden bu sırada / bağlantı:** Aynı filtre özelliğinin testleri: önce isim filtresi, sonra tarih filtrelerinin sınır değerleri (bir gün önce / eşit / bir gün sonra), en sonda iki filtrenin birlikte kullanımı ve hatalı tarih.
+
+**apiDoc'ta gösterilecek statik bulgular:** S-18 [Bahar], S-19 [Bahar]
+
+| Sıra | Test | Kim | Ne gösterir | Sonuç | Bulgu |
+|---|---|---|---|---|---|
+| 1 | TC-06 | Bahar | İsim filtreleri | 3 PASS |  |
+| 2 | TC-39 | Bahar | Eşleşmeyen filtre boş liste | 1 PASS |  |
+| 3 | ⭐ TC-07 | Bahar | checkin sınır değerleri: eşit tarih dönmüyor | 2 PASS / 1 FAIL | B-D01 |
+| 4 | ⭐ TC-08 | Bahar | checkout sınır değerleri: yön ters | 1 PASS / 2 FAIL | B-D02 |
+| 5 | TC-56 | Bahar | İki tarih filtresi birlikte | 1 FAIL | B-D02 |
+| 6 | ⭐ TC-09 | Bahar | Hatalı tarih formatı | 3 FAIL | B-K03, B-K04 |
+
+Çalıştırma:
+
+```bash
+pytest tests/test_02_get_booking.py::test_isim_filtresi tests/test_02_get_booking.py::test_eslesmeyen_filtre_bos_liste tests/test_02_get_booking.py::test_checkin_filtresi_sinir_degerleri tests/test_02_get_booking.py::test_checkout_filtresi_sinir_degerleri tests/test_02_get_booking.py::test_checkin_checkout_birlikte tests/test_02_get_booking.py::test_gecersiz_tarih_filtresi_4xx
+```
+
+### Blok 4 – Zorunlu alanlar
+
+**Neden bu sırada / bağlantı:** Aynı kuralın (dokümanda zorunlu görünen alan) POST ve PUT'taki karşılığı. additionalneeds bulgusu (B-D10) hem POST'ta (TC-37) hem PUT'ta (TC-29) görülür; arka arkaya gösterilir.
+
+**apiDoc'ta gösterilecek statik bulgular:** S-05 [Pınar] (additionalneeds zorunlu görünüyor)
+
+| Sıra | Test | Kim | Ne gösterir | Sonuç | Bulgu |
+|---|---|---|---|---|---|
+| 1 | TC-43 | Pınar | Her zorunlu alan tek tek eksik (POST) | 6 PASS |  |
+| 2 | TC-57 | Pınar | bookingdates nesnesi yok / boş / yanlış (POST) | 4 PASS |  |
+| 3 | ⭐ TC-18 | Pınar | Eksik alanda durum kodu 500 | 1 FAIL | B-K03 |
+| 4 | TC-19 | Pınar | Boş gövdede durum kodu 500 | 1 FAIL | B-K03 |
+| 5 | ⭐ TC-37 | Pınar | additionalneeds olmadan POST başarılı | 1 FAIL | B-D10 |
+| 6 | TC-29 | Cem | Her zorunlu alan tek tek eksik (PUT); additionalneeds yine geçiyor | 6 PASS / 1 FAIL | B-D10 |
+| 7 | TC-58 | Cem | bookingdates yapısı (PUT) | 3 PASS |  |
+
+Çalıştırma:
+
+```bash
+pytest tests/test_03_create_booking.py::test_zorunlu_alan_eksik_kayit_olusmaz tests/test_03_create_booking.py::test_bookingdates_yapisi tests/test_03_create_booking.py::test_eksik_zorunlu_alan_4xx tests/test_03_create_booking.py::test_bos_govde_4xx tests/test_03_create_booking.py::test_additionalneeds_eksik tests/test_04_update_delete.py::test_put_eksik_alan_guncellemez tests/test_04_update_delete.py::test_put_bookingdates_yapisi
+```
+
+### Blok 5 – Veri tipleri
+
+**Neden bu sırada / bağlantı:** Aynı hata (yanlış tip kabul ediliyor, kayıt bozuluyor: B-D03, B-D04) POST → PUT → PATCH sırasıyla üç işlemde gösterilir. Her işlemde önce 'reddedildi mi?', sonra 'kabul edildiyse yanıt bozuk mu?' testi gelir.
+
+**apiDoc'ta gösterilecek statik bulgular:** –
+
+| Sıra | Test | Kim | Ne gösterir | Sonuç | Bulgu |
+|---|---|---|---|---|---|
+| 1 | ⭐ TC-20 | Pınar | totalprice="abc" kabul ediliyor | 1 FAIL | B-D03 |
+| 2 | TC-21 | Pınar | depositpaid="no" kabul ediliyor | 1 FAIL | B-D03 |
+| 3 | TC-22 | Pınar | Geçersiz tarih kabul ediliyor | 2 FAIL | B-D03 |
+| 4 | TC-59 | Pınar | Diğer alanlarda yanlış tip | 2 PASS / 2 FAIL | B-D03 |
+| 5 | ⭐ TC-64 | Pınar | Yanlış tipte 4xx yerine 500/200 | 4 FAIL | B-D03, B-K03 |
+| 6 | ⭐ TC-44 | Pınar | Kabul edilen değer yanıtı bozuyor (null, 0NaN-aN-aN) | 2 PASS / 4 FAIL / 2 SKIP | B-D04 |
+| 7 | ⭐ TC-45 | Pınar | 111.5 → 111 (değer korunmuyor) | 1 FAIL | B-D05 |
+| 8 | ⭐ TC-23 | Pınar | checkout < checkin kabul ediliyor (iş kuralı) | 1 FAIL | B-K06 |
+| 9 | TC-60 | Cem | PUT'ta yanlış tip | 1 PASS / 3 FAIL | B-D03 |
+| 10 | TC-61 | Cem | PUT'ta yanıt şeması | 1 PASS / 2 FAIL / 1 SKIP | B-D04 |
+| 11 | TC-32 | Saime | PATCH'te totalprice="abc" | 1 FAIL | B-D03 |
+| 12 | TC-51 | Saime | PATCH'te yanıt şeması | 1 FAIL | B-D04 |
+| 13 | TC-62 | Saime | PATCH'te diğer yanlış tipler | 4 FAIL | B-D03 |
+| 14 | TC-63 | Saime | PATCH'te yanıt şeması | 1 PASS / 3 FAIL | B-D04 |
+
+Çalıştırma:
+
+```bash
+pytest tests/test_03_create_booking.py::test_totalprice_yanlis_tip tests/test_03_create_booking.py::test_depositpaid_yanlis_tip tests/test_03_create_booking.py::test_gecersiz_checkin tests/test_03_create_booking.py::test_diger_alanlar_yanlis_tip tests/test_03_create_booking.py::test_yanlis_tip_durum_kodu_4xx tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi tests/test_03_create_booking.py::test_ondalikli_totalprice tests/test_03_create_booking.py::test_checkout_checkinden_once tests/test_04_update_delete.py::test_put_yanlis_tip tests/test_04_update_delete.py::test_put_kabul_edilen_yanlis_tip_semasi tests/test_04_update_delete.py::test_patch_yanlis_tip tests/test_04_update_delete.py::test_patch_kabul_edilen_gecersiz_deger_semasi tests/test_04_update_delete.py::test_patch_diger_yanlis_tipler tests/test_04_update_delete.py::test_patch_kabul_edilen_diger_tipler_semasi
+```
+
+### Blok 6 – İstek ve yanıt formatları (JSON, XML, URL-encoded)
+
+**Neden bu sırada / bağlantı:** Aynı format hatası (URL-encoded yanıt üretilemiyor: B-D07) GET → POST → PUT → PATCH'te arka arkaya görülür. XML'in Content-Type hatası (B-D06) ve XML/URL-encoded ile false değerinin true olması (B-D08) da bu bloktadır.
+
+**apiDoc'ta gösterilecek statik bulgular:** S-09 [Bahar] (Accept listesi), S-10 [Pınar] (Content-Type listesi), S-14 [Pınar], S-15 [Saime] (örnek istek/yanıt uyuşmuyor)
+
+| Sıra | Test | Kim | Ne gösterir | Sonuç | Bulgu |
+|---|---|---|---|---|---|
+| 1 | TC-11 | Bahar | GET ile XML yanıt | 1 PASS |  |
+| 2 | ⭐ TC-40 | Bahar | XML yanıtın Content-Type'ı text/html | 1 PASS / 1 FAIL | B-D06 |
+| 3 | ⭐ TC-41 | Bahar | GET ile URL-encoded yanıt bozuk | 1 FAIL | B-D07 |
+| 4 | TC-16 | Pınar | POST ile XML | 1 PASS |  |
+| 5 | TC-17 | Pınar | POST ile URL-encoded istek (çalışıyor) | 1 PASS |  |
+| 6 | TC-42 | Pınar | POST yanıtının Content-Type'ı | 1 PASS / 1 FAIL | B-D06 |
+| 7 | TC-66 (ek) | Pınar | Karar tablosu: istek formatı × yanıt formatı | 6 PASS |  |
+| 8 | TC-73 (ek) | Pınar | POST'ta URL-encoded yanıt da bozuk | 1 PASS / 1 FAIL | B-D07 |
+| 9 | TC-74 (ek) | Cem | Accept: */* çalışıyor | 3 PASS |  |
+| 10 | ⭐ TC-52 | Cem | PUT: XML'de false → true; URL-encoded istek işleniyor ama yanıt bozuk | 2 FAIL | B-D07, B-D08 |
+| 11 | TC-53 | Saime | PATCH: XML çalışıyor; URL-encoded istek işleniyor ama yanıt bozuk | 1 PASS / 1 FAIL | B-D07 |
+
+Çalıştırma:
+
+```bash
+pytest -m "ek or not ek" tests/test_02_get_booking.py::test_rezervasyon_xml tests/test_02_get_booking.py::test_yanit_content_type tests/test_02_get_booking.py::test_rezervasyon_urlencoded tests/test_03_create_booking.py::test_xml_olusturma tests/test_03_create_booking.py::test_urlencoded_olusturma tests/test_03_create_booking.py::test_olusturma_content_type tests/test_05_ek_teknikler.py::test_post_format_karar_tablosu tests/test_05_ek_teknikler.py::test_post_yanit_dallari tests/test_05_ek_teknikler.py::test_her_tur_accept tests/test_04_update_delete.py::test_put_xml_ve_urlencoded tests/test_04_update_delete.py::test_patch_xml_ve_urlencoded
+```
+
+### Blok 7 – Dokümandaki PATCH örneği ve Postman canlı gösterim
+
+**Neden bu sırada / bağlantı:** Statik bulgu (dokümanda PATCH örneğinde PUT yazıyor) ile onu kanıtlayan dinamik testler tek blokta: önce apiDoc ekranı, sonra pytest, sonra aynı şey Postman'de canlı. Hocanın 'en az bir tutarsızlığı Postman'de göster' şartı burada karşılanır.
+
+**apiDoc'ta gösterilecek statik bulgular:** S-06 [Saime] (curl -X PUT), S-07 [Saime] ("PUT endpoint")
+
+| Sıra | Test | Kim | Ne gösterir | Sonuç | Bulgu |
+|---|---|---|---|---|---|
+| 1 | ⭐ TC-31 | Saime | Dokümandaki örnek (PUT) → 400 | 1 FAIL | B-D11 |
+| 2 | ⭐ TC-50 | Saime | Aynı gövde PATCH ile → 200 | 1 PASS |  |
+
+Çalıştırma:
+
+```bash
+pytest tests/test_04_update_delete.py::test_patch_dokuman_ornegi_put_yontemiyle tests/test_04_update_delete.py::test_patch_ayni_govde_patch_yontemiyle
+```
+
+### Blok 8 – Yetkilendirme
+
+**Neden bu sırada / bağlantı:** Bütün yetki testleri bir arada: önce PUT ve PATCH'te yetkisiz istek reddediliyor mu ve kayıt değişmiyor mu, sonra silme, sonra yetki karar tablosu, en sonda Basic başlığının büyük/küçük harf hatası (B-E01).
+
+**apiDoc'ta gösterilecek statik bulgular:** S-11 [Cem] (bozuk Authorization), S-12 [Bahar] (token açıklamasında PATCH yok), S-17 [Cem] (PUT'ta yetki yazmıyor)
+
+| Sıra | Test | Kim | Ne gösterir | Sonuç | Bulgu |
+|---|---|---|---|---|---|
+| 1 | TC-26 | Cem | PUT, yetki yok → 403 | 1 PASS |  |
+| 2 | TC-27 | Cem | PUT, geçersiz token → 403 | 1 PASS |  |
+| 3 | TC-46 | Saime | Yetkisiz PUT/PATCH kaydı değiştirmiyor | 4 PASS |  |
+| 4 | TC-47 | Saime | PATCH, yetki yok → 403 | 1 PASS |  |
+| 5 | TC-35 | Cem | DELETE, yetki yok → 403 | 1 PASS |  |
+| 6 | TC-55 | Cem | Yetkisiz DELETE kaydı silmiyor | 3 PASS |  |
+| 7 | TC-67 (ek) | Cem | Karar tablosu: token × Basic, 9 kural | 9 PASS |  |
+| 8 | ⭐ TC-72 (ek) | Bahar | basic / BASIC (küçük-büyük harf) reddediliyor | 2 FAIL | B-E01 |
+
+Çalıştırma:
+
+```bash
+pytest -m "ek or not ek" tests/test_04_update_delete.py::test_put_yetkisiz tests/test_04_update_delete.py::test_put_gecersiz_token tests/test_04_update_delete.py::test_yetkisiz_guncelleme_kaydi_degistirmez tests/test_04_update_delete.py::test_patch_yetkisiz tests/test_04_update_delete.py::test_delete_yetkisiz tests/test_04_update_delete.py::test_yetkisiz_silme_kaydi_silmez tests/test_05_ek_teknikler.py::test_put_yetki_karar_tablosu tests/test_05_ek_teknikler.py::test_basic_sema_buyuk_kucuk_harf
+```
+
+### Blok 9 – Bulunmayan kayıt ve HTTP standardı
+
+**Neden bu sırada / bağlantı:** Aynı durum (kayıt yok) her işlemde: GET doğru 404 dönüyor, PUT/PATCH/DELETE yanlışlıkla 405 dönüyor (B-K02) ve 405 yanıtında zorunlu Allow başlığı yok (B-H01). Durum geçiş testleri (silinmiş kayıt) aynı sorunu başka teknikle gösterir.
+
+**apiDoc'ta gösterilecek statik bulgular:** S-08 [Bahar] (id tipi), S-13 [Saime] (hata yanıtları hiç belgelenmemiş)
+
+| Sıra | Test | Kim | Ne gösterir | Sonuç | Bulgu |
+|---|---|---|---|---|---|
+| 1 | TC-12 | Bahar | GET, bulunmayan ID → 404 | 1 PASS |  |
+| 2 | TC-13 | Bahar | GET, ID=abc | 1 PASS |  |
+| 3 | TC-71 (ek) | Bahar | Bilinmeyen yol → 404 | 2 PASS |  |
+| 4 | ⭐ TC-28 | Cem | PUT, bulunmayan ID → 405 | 1 FAIL | B-K02 |
+| 5 | TC-36 | Cem | DELETE, bulunmayan ID → 405 | 1 FAIL | B-K02 |
+| 6 | TC-33 | Saime | PATCH, bulunmayan ID → 405 | 1 FAIL | B-K02 |
+| 7 | ⭐ TC-48 | Saime | Bu üç 405 yanıtının hiçbirinde zorunlu Allow başlığı yok (RFC 9110 MUST) | 3 FAIL | B-H01 |
+| 8 | TC-69 (ek) | Cem | Durum geçiş tablosu: silinmiş kayıtta 405 | 5 PASS / 3 FAIL | B-K02 |
+| 9 | TC-70 (ek) | Pınar | Silinen ID tekrar kullanılmıyor | 1 PASS |  |
+
+Çalıştırma:
+
+```bash
+pytest -m "ek or not ek" tests/test_02_get_booking.py::test_olmayan_id_404 tests/test_02_get_booking.py::test_sayisal_olmayan_id_4xx tests/test_05_ek_teknikler.py::test_bilinmeyen_yol tests/test_04_update_delete.py::test_put_olmayan_id_404 tests/test_04_update_delete.py::test_delete_olmayan_id_404 tests/test_04_update_delete.py::test_patch_olmayan_id_404 tests/test_04_update_delete.py::test_405_yanitinda_allow_basligi tests/test_05_ek_teknikler.py::test_durum_gecis_tablosu tests/test_05_ek_teknikler.py::test_silinen_id_yeniden_kullanilmaz
+```
+
+### Blok 10 – Desteklenmeyen Accept ve hatada yan etki
+
+**Neden bu sırada / bağlantı:** Aynı tetikleyici (desteklenmeyen Accept) önce okumada (418), sonra yazma işlemlerinde (418/500) ve en sonda en ciddi sonucu: API hata dediği halde kaydı değiştiriyor (B-E02). Sunumun en güçlü bulgusuyla biter.
+
+**apiDoc'ta gösterilecek statik bulgular:** –
+
+| Sıra | Test | Kim | Ne gösterir | Sonuç | Bulgu |
+|---|---|---|---|---|---|
+| 1 | ⭐ TC-14 | Bahar | GET, Accept: text/html → 418 | 1 FAIL | B-K05 |
+| 2 | TC-75 (ek) | Saime | POST/PUT 418, PATCH 500 | 3 FAIL | B-K05 |
+| 3 | ⭐ TC-76 (ek) | Saime | Hata dönüyor ama kayıt oluşuyor/değişiyor | 3 FAIL | B-E02 |
+
+Çalıştırma:
+
+```bash
+pytest -m "ek or not ek" tests/test_02_get_booking.py::test_desteklenmeyen_accept tests/test_05_ek_teknikler.py::test_desteklenmeyen_accept_yazma tests/test_05_ek_teknikler.py::test_hatada_yan_etki_yok
+```
+
+## Postman canlı gösterim (Blok 7 içinde)
+
+1. Postman'de koleksiyon açık, **Environment seçili değil**, `baseUrl = http://localhost:3001`.
+2. "4 - Update ve Delete" klasöründe sırayla: hazırlık isteği → TC-24 → TC-31 (PUT, 400) → TC-50 (PATCH, 200).
+3. İki yanıtı yan yana göster: aynı gövde, yalnızca yöntem farklı.
+4. Yedek tutarsızlıklar (zaman kalırsa ya da hoca isterse): TC-07/esit (Blok 3), TC-37 (Blok 4), TC-20/TC-44 (Blok 5).
+
+*(Tıklama tıklama adımlar Postman provasından sonra eklenecek.)*
+
+## Yedek plan
+
+| Sorun | Ne yapılır |
+|---|---|
+| Demo paneli çalışmıyor | Bloklardaki pytest komutları terminalde çalıştırılır |
+| API başlamıyor | Kayıtlı sonuçlar gösterilir: `sonuclar/calistirma_20261125-175410/test_raporu.html` ve ek testler için `sonuclar/calistirma_20261210-124609/test_raporu.html` |
+| Postman açılmıyor | Aynı istekler `python postman/newman_calistir.py --offline` ile çalıştırılır ya da `sonuclar/newman_calistirma_20261125-175412` gösterilir |
+| Süre yetmiyor | Her blokta yalnızca ⭐ testler anlatılır; Blok 11 tek cümleye iner |
+
+## Hocanın sorabileceği sorular (taslak cevaplar)
+
+- **Bir test FAIL olduysa doküman hatalı mı demek?** Her zaman değil. Her testin beklentisinin kaynağı işaretli: doküman, dokümandan çıkarım, HTTP standardı ya da kalite beklentisi. Örneğin bulunmayan kayıtta 404 beklentisi dokümanda yok; o FAIL bir API kalite bulgusu, doküman hatası değil.
+- **Neden 59 FAIL var ama 35 bulgu?** Aynı hata birden fazla testte görülüyor. Örneğin yanlış tipin kabul edilmesi POST, PUT ve PATCH'te ayrı testlerle çıkıyor ama tek bulgu sayılıyor. 35, statik ve dinamik benzersiz bulguların toplamı; hepsi doküman hatası da değil.
+- **Sınır değer analizini nerede kullandınız?** Tarih filtrelerinde: filtre tarihinin bir gün öncesi, kendisi ve bir gün sonrası (TC-07, TC-08).
+- **Kara kutu mu beyaz kutu mu?** Rapordaki testler kara kutu, yalnızca dokümana bakıldı. Sunum için eklenen testlerde kaynak koda bakıp kod kapsamasını ölçtük (beyaz kutu); %85,1'den %92,4'e çıktı.
+- **Neden %100 kapsama değil?** Kalan satırlara HTTP isteğiyle ulaşılamıyor; bir kısmı hiç çağrılmayan ölü kod (EK_TESTLER.md).
+- **RFC 9110'a göre hangi kural zorunlu?** 405 yanıtında Allow başlığı zorunlu (§15.5.6); API bunu göndermiyor (TC-48). 400/404/406 gibi kodlar ise önerilen tasarım, zorunlu değil.
+- **Testler tekrarlanabilir mi?** Aynı API sürümünde üç kez çalıştırıldı, 136 senaryonun hepsi aynı sonucu verdi; testler kendi kayıtlarını oluşturup sonunda siliyor.
+- **Neden Postman ve pytest ikisi birden?** pytest ana otomasyon; Postman seçili hataları ikinci bir araçla ve görsel olarak doğruluyor. Newman doğrulama sayar, pytest senaryo sayar; sayılar karşılaştırılmaz.
+
+## Prova kontrol listesi
+
+- [ ] Ekip senaryoyu okudu ve onayladı (bu PR'a yorum olarak).
+- [ ] Her kişi kendi bloklarındaki komutları kendi bilgisayarında çalıştırdı.
+- [ ] Postman provası yapıldı (Blok 7) ve adımlar bu dosyaya eklendi.
+- [ ] Sunumdan en az 2 gün önce tam prova yapıldı; süreler ölçülüp tabloya yazıldı.
