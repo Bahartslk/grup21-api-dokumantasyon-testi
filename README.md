@@ -16,6 +16,8 @@ Bu projede Restful-Booker REST API'sinin **apiDoc dokümantasyonunda yazanları*
 
 ## Canlı sunum (kurulum tamamlandıktan sonra)
 
+> 🪟 **Windows kullanıyorsanız** ve sunum günü tek sayfalık kontrol listesi için: [`demo/BASLAT.md`](demo/BASLAT.md). Aşağıdaki komutlar macOS içindir. Windows PowerShell'de `curl` yerine `curl.exe` yazılmalıdır.
+
 İnternet bağlantısı gerekmez. Paket kurulumu yapılmaz. Üç terminal kullanılır.
 
 **Terminal 1 – API'yi başlatın.** Durdurmak için Ctrl+C.
@@ -127,6 +129,23 @@ cd ~/restful-booker && npm ci --omit=dev
 ```bash
 npx --yes newman@6.2.3 --version
 ```
+
+### Windows (PowerShell) karşılıkları
+
+10.12.2026'da Windows 11, Python 3.14 ve Node 24 ile denendi. pytest ve Newman sonuçları raporla aynı çıktı.
+
+| Adım | macOS | Windows (PowerShell) |
+|---|---|---|
+| Sanal ortam | `python3 -m venv .venv` | `py -m venv .venv` |
+| Etkinleştirme | `source .venv/bin/activate` | `.\.venv\Scripts\Activate.ps1` |
+| Paketler | `python -m pip install -r requirements.txt` | aynı |
+| Restful-Booker klasörü | `mkdir ~/restful-booker && cd ~/restful-booker` | `mkdir $HOMEestful-booker; cd $HOMEestful-booker` |
+| git ve npm komutları (2–4. adım) | `&&` ile zincir | aynı komutlar; `&&` yerine `;` ya da komutları tek tek çalıştırın |
+| Ping kontrolü | `curl -i http://localhost:3001/ping` | `curl.exe -i http://localhost:3001/ping` |
+| Ortam değişkeni | `RB_TEMIZLIK=0 pytest` | `$env:RB_TEMIZLIK="0"; pytest` |
+| HTML raporu açma | `open "$(ls -td sonuclar/calistirma_* \| head -1)/test_raporu.html"` | `start (Get-ChildItem sonuclar\calistirma_* \| Sort-Object Name \| Select-Object -Last 1).FullName	est_raporu.html` |
+
+`Activate.ps1` "running scripts is disabled" hatası verirse bir kez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` çalıştırın.
 
 ## Günlük çalıştırma
 
