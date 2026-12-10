@@ -2,7 +2,7 @@
 
 Sunumda her ekip üyesi **kendi bölümündeki testleri** demo panelinden (ve gerektiğinde Postman'den) canlı çalıştırır.
 
-> ⏳ **Demo paneli henüz yapım aşamasında** (#2 arka yüz, #3 arayüz); kodu depoya PR ile eklenecek. Panel hazır olana kadar ya da sunumda çalışmazsa aynı testler komut satırından çalıştırılır: [`demo/BASLAT.md`](demo/BASLAT.md) → "Panel çalışmazsa" tablosu.
+> ✅ **Demo paneli hazır** (#2 arka yüz, #3 arayüz): `python demo/app.py` → http://localhost:5000. Başlatma adımları: [`demo/BASLAT.md`](demo/BASLAT.md) → "4. Demo panelini başlat". Panel sunumda çalışmazsa aynı testler komut satırından çalıştırılır: aynı dosyada "Panel çalışmazsa" tablosu.
 
 Dört bölüm birlikte projedeki **64 testin 136 senaryosunun tamamını** ve derste anlatılan, projede uygulanan bütün test tekniklerini kapsar.
 
