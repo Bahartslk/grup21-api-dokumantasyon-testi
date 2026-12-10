@@ -542,5 +542,250 @@
  "TC-64/lastname_dizi": {
   "sorumlu": "Pınar Karadoğan",
   "bulgu": "B-K03"
+ },
+ "TC-65/dogru-dogru": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-65/dogru-yanlis": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-65/dogru-yok": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-65/yanlis-dogru": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-65/yanlis-yanlis": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-65/yanlis-yok": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-65/yok-dogru": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-65/yok-yanlis": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-65/yok-yok": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-66/istek_json-yanit_json": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-66/istek_json-yanit_xml": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-66/istek_xml-yanit_json": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-66/istek_xml-yanit_xml": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-66/istek_urlencoded-yanit_json": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-66/istek_urlencoded-yanit_xml": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-67/token_gecerli-basic_dogru": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-67/token_gecerli-basic_yanlis": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-67/token_gecerli-basic_yok": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-67/token_gecersiz-basic_dogru": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-67/token_gecersiz-basic_yanlis": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-67/token_gecersiz-basic_yok": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-67/token_yok-basic_dogru": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-67/token_yok-basic_yanlis": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-67/token_yok-basic_yok": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-68": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-69/Var-GET": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-69/Var-PUT": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-69/Var-PATCH": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-69/Var-DELETE": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-69/Silinmis-GET": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-69/Silinmis-PUT": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "B-K02",
+  "ek": true
+ },
+ "TC-69/Silinmis-PATCH": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "B-K02",
+  "ek": true
+ },
+ "TC-69/Silinmis-DELETE": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "B-K02",
+  "ek": true
+ },
+ "TC-70": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-71/GET_olmayan_yol": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-71/POST_yanlis_yazilmis_yol": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-72/basic": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-E01",
+  "ek": true
+ },
+ "TC-72/BASIC": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-E01",
+  "ek": true
+ },
+ "TC-73/her_tur": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-73/urlencoded": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D07",
+  "ek": true
+ },
+ "TC-74/GET": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-74/PUT": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-74/PATCH": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "",
+  "ek": true
+ },
+ "TC-75/POST": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-K05",
+  "ek": true
+ },
+ "TC-75/PUT": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-K05",
+  "ek": true
+ },
+ "TC-75/PATCH": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-K05",
+  "ek": true
+ },
+ "TC-76/POST": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-E02",
+  "ek": true
+ },
+ "TC-76/PUT": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-E02",
+  "ek": true
+ },
+ "TC-76/PATCH": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-E02",
+  "ek": true
  }
 }

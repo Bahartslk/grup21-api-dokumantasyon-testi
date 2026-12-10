@@ -7,6 +7,7 @@ Pınar Karadoğan (230290009) · Bahar Toslak (230290065) · Cem Söylemezoğlu 
 > - 📄 Proje raporu: [`rapor/Grup21_API_Dokumantasyon_Testi_Rapor.pdf`](rapor/Grup21_API_Dokumantasyon_Testi_Rapor.pdf) (Word: [`.docx`](rapor/Grup21_API_Dokumantasyon_Testi_Rapor.docx))
 > - 🎯 Sıradaki iş: **canlı sunum demosu.** Görev dağılımı bu deponun **Issues** sekmesinde.
 > - 🎤 Sunumda kim hangi testleri canlı çalıştıracak: [`SUNUM_TEST_DAGILIMI.md`](SUNUM_TEST_DAGILIMI.md) (136 senaryonun tamamı, teknik bazında)
+> - ➕ Sunum için eklenen **karar tablosu, durum geçiş ve beyaz kutu (kod kapsama)** testleri: [`EK_TESTLER.md`](EK_TESTLER.md) (raporun 136 senaryosuna dahil değil; `pytest -m ek` ile çalışır)
 
 Bu projede Restful-Booker REST API'sinin **apiDoc dokümantasyonunda yazanları** API'nin **gerçek davranışıyla** karşılaştırıyoruz. İki yöntem kullanıyoruz:
 
@@ -232,5 +233,6 @@ python postman/newman_calistir.py --offline
 | `tests/` | pytest + requests testleri (64 test fonksiyonu, parametrelerle 136 senaryo) |
 | `postman/` | Postman koleksiyonu (30 istek: 26 test, 3 hazırlık, 1 temizlik) ve `newman_calistir.py` |
 | `dokumantasyon/` | Doküman kopyası (`apidoc_ham/`, `API_DOKUMANTASYONU.md`), `KAYNAK.md`, `STATIK_INCELEME.md`, `IZLENEBILIRLIK.md`, `BULGULAR.md` |
+| `beyaz_kutu/` | Kod kapsama ölçümü: `kapsama_olc.py` (API'yi c8 ile başlatıp testleri çalıştırır) ve `kapsama_cikis.js` |
 | `rapor/` | Teslim edilen proje raporu (PDF ve Word) |
 | `sonuclar/` | Raporda kullanılan nihai çalıştırma sonuçları; açıklama için bkz. `sonuclar/SONUCLAR_HAKKINDA.md` |

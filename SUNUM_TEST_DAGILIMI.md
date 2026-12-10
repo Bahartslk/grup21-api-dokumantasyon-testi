@@ -14,6 +14,20 @@ Sunumda her ekip üyesi **kendi bölümündeki testleri** demo panelinden (ve ge
 | **Saime Ayık** | Kısmi güncelleme (PATCH) ve HTTP standardı | 13 | 30 | 13 | 17 | 0 | #4 |
 | **Toplam** | | 64 | 136 | 74 | 59 | 3 | |
 
+## Ek testler: karar tablosu, durum geçiş, beyaz kutu (raporda yok)
+
+Derste işlenen ama raporda olmayan üç teknik için sunuma özel **12 test (49 senaryo)** eklendi. Ayrıntılar, kapsama sonuçları ve yeni bulgular (B-E01, B-E02): [`EK_TESTLER.md`](EK_TESTLER.md).
+
+| Kişi | Ek testler | Teknikler | Senaryo | PASS / FAIL |
+|---|---|---|---|---|
+| **Bahar Toslak** | TC-65 auth karar tablosu, TC-71 bilinmeyen yol, TC-72 Basic büyük/küçük harf + **kapsama raporu (önce/sonra)** | Karar tablosu, beyaz kutu | 13 | 11 / 2 |
+| **Pınar Karadoğan** | TC-66 POST format karar tablosu, TC-70 silinen ID, TC-73 POST yanıt dalları | Karar tablosu, durum geçiş, beyaz kutu | 9 | 8 / 1 |
+| **Cem Söylemezoğlu** | TC-67 PUT yetki karar tablosu, TC-69 durum geçiş tablosu, TC-74 `Accept: */*` | Karar tablosu, durum geçiş, beyaz kutu | 20 | 17 / 3 |
+| **Saime Ayık** | TC-68 yaşam döngüsü, TC-75 desteklenmeyen Accept, TC-76 hatada yan etki | Durum geçiş, beyaz kutu | 7 | 1 / 6 |
+| **Toplam** | 12 test | | 49 | 37 / 12 |
+
+Sunumda ek testler, kişinin rapordaki testlerinden **sonra** gösterilir ve "raporda yok, sunum için ekledik" diye açıkça belirtilir. Panelde bu testler "Ek" etiketiyle ayrı görünür (`demo/test_dagilimi.json` içinde `"ek": true`).
+
 ## Test teknikleri kimde?
 
 Hoca bir tekniği sorduğunda o satırdaki kişi örnek testi canlı çalıştırır. Sayılar o tekniği kullanan **test** sayısıdır.
