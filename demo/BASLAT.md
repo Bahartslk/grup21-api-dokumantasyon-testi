@@ -45,15 +45,30 @@ Sonra `Activate.ps1` komutunu tekrar çalıştırın.
 
 ## 4. Demo panelini başlat (Terminal 3)
 
-> Panel #2 (backend) ve #3 (arayüz) görevleri bitince bu adım kesinleşecek.
+Üçüncü bir PowerShell penceresi açın; API ve test pencereleri açık kalsın. Sırayla:
 
-3\. adımdaki sanal ortamı bu terminalde de etkinleştirin, sonra:
-
+```powershell
+cd $HOME\grup21-api-dokumantasyon-testi
 ```
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+```powershell
 python demo/app.py
 ```
 
-Tarayıcıda panelin adresini açın (Flask'ta varsayılan: http://localhost:5000).
+(macOS: `cd ~/grup21-api-dokumantasyon-testi`, `source .venv/bin/activate`, `python demo/app.py`)
+
+`Demo paneli: http://localhost:5000` satırı görününce tarayıcıda **http://localhost:5000** adresini açın. Bu pencere sunum boyunca açık kalır.
+
+- Kırmızı `WARNING: This is a development server...` satırı **hata değildir**; Flask bunu her zaman yazar. Panel yalnızca bu bilgisayarda çalışır.
+- Sağ üstte **"API çalışıyor · localhost:3001"** yazmalı. Yazmıyorsa 1. penceredeki API kapanmıştır: `npm start` ile yeniden başlatın.
+- Üstteki sekmelerden kendi adınızı seçin: yalnızca sizin testleriniz listelenir. Bir teste tıklayıp **Çalıştır** deyin; sonuç ve HTTP kanıtı sağda görünür.
+- **"Bölümü sırayla çalıştır"** bütün bölümü tek tuşla çalıştırır (Bahar'ın 47 senaryosu yaklaşık 50 saniye sürer).
+- Panel aynı anda tek test çalıştırır; bir test sürerken başka bir test başlatılırsa "başka bir test çalışıyor" uyarısı çıkar, bitmesini bekleyin.
+- Flask kurulu değilse (`ModuleNotFoundError: No module named 'flask'`): `pip install -r requirements.txt`
 
 ## 5. Postman'i aç
 

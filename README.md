@@ -48,6 +48,14 @@ pytest tests/test_02_get_booking.py -k "checkin or checkout"
 pytest
 ```
 
+**Terminal 3 – Demo panelini başlatın (isteğe bağlı).** Testleri tarayıcıdan tek tek ya da kişi bölümü olarak çalıştırır; sonucu ve HTTP kanıtını gösterir. Sanal ortam bu terminalde de etkin olmalı:
+
+```bash
+python demo/app.py
+```
+
+Ardından tarayıcıda http://localhost:5000 açılır. Ayrıntılar: [`demo/BASLAT.md`](demo/BASLAT.md) → "4. Demo panelini başlat". Panel çalışmazsa aynı testler Terminal 2'deki komutlarla çalıştırılır.
+
 **Terminal 2 – Newman'ı çevrimdışı çalıştırın.** Npm önbelleği kullanılır:
 
 ```bash
@@ -139,7 +147,9 @@ npx --yes newman@6.2.3 --version
 | Sanal ortam | `python3 -m venv .venv` | `py -m venv .venv` |
 | Etkinleştirme | `source .venv/bin/activate` | `.\.venv\Scripts\Activate.ps1` |
 | Paketler | `python -m pip install -r requirements.txt` | aynı |
-| Restful-Booker klasörü | `mkdir ~/restful-booker && cd ~/restful-booker` | `mkdir $HOMEestful-booker; cd $HOMEestful-booker` |
+| Restful-Booker klasörü | `mkdir ~/restful-booker && cd ~/restful-booker` | `mkdir $HOME
+estful-booker; cd $HOME
+estful-booker` |
 | git ve npm komutları (2–4. adım) | `&&` ile zincir | aynı komutlar; `&&` yerine `;` ya da komutları tek tek çalıştırın |
 | Ping kontrolü | `curl -i http://localhost:3001/ping` | `curl.exe -i http://localhost:3001/ping` |
 | Ortam değişkeni | `RB_TEMIZLIK=0 pytest` | `$env:RB_TEMIZLIK="0"; pytest` |
@@ -252,6 +262,7 @@ python postman/newman_calistir.py --offline
 | `tests/` | pytest + requests testleri (64 test fonksiyonu, parametrelerle 136 senaryo) |
 | `postman/` | Postman koleksiyonu (30 istek: 26 test, 3 hazırlık, 1 temizlik) ve `newman_calistir.py` |
 | `dokumantasyon/` | Doküman kopyası (`apidoc_ham/`, `API_DOKUMANTASYONU.md`), `KAYNAK.md`, `STATIK_INCELEME.md`, `IZLENEBILIRLIK.md`, `BULGULAR.md` |
+| `demo/` | Demo test paneli (`app.py` Flask arka yüzü, `static/` arayüz), sunum günü kontrol listesi `BASLAT.md` ve test sorumluları `test_dagilimi.json` |
 | `beyaz_kutu/` | Kod kapsama ölçümü: `kapsama_olc.py` (API'yi c8 ile başlatıp testleri çalıştırır) ve `kapsama_cikis.js` |
 | `rapor/` | Teslim edilen proje raporu (PDF ve Word) |
 | `sonuclar/` | Raporda kullanılan nihai çalıştırma sonuçları; açıklama için bkz. `sonuclar/SONUCLAR_HAKKINDA.md` |
