@@ -1,0 +1,2831 @@
+{
+  "meta": {
+    "hedef_api": "http://localhost:3001",
+    "calisma_zamani": "2026-12-10T12:46:11",
+    "komut_argumanlari": [
+      "-p",
+      "no:cacheprovider",
+      "-m",
+      "ek",
+      "-q"
+    ],
+    "ortam": {
+      "python": "3.14.3",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "isletim_sistemi": "Windows-11-10.0.26300-SP0"
+    },
+    "toplam_senaryo": 49,
+    "senaryo_sonuclari": {
+      "PASS": 37,
+      "FAIL": 12,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "teardown_hatasi_olan_senaryo": 0,
+    "pytest_ozeti": {
+      "passed": 37,
+      "failed": 12,
+      "skipped": 0,
+      "error": 0
+    },
+    "hata_kaynagi_dagilimi": {
+      "Beklenti karşılanmadı (assertion)": 12
+    },
+    "kaynak_ve_sonuc": {
+      "Doküman (doğrudan)": {
+        "PASS": 25,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "API kalite beklentisi (dokümanda yok)": {
+        "PASS": 9,
+        "FAIL": 12,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "HTTP standardı (RFC 9110, zorunlu)": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      }
+    },
+    "olasi_bulgu_turu_dagilimi_senaryo": {
+      "Olası API kalite/sağlamlık problemi (doküman hatası değildir)": 12
+    },
+    "belgelenmemis_davranis_gozlenen_senaryo": 24,
+    "temizlik": {
+      "olusturulan_kayit": 41,
+      "testlerin_kendisinin_sildigi": [
+        26,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "durum": "yapıldı",
+      "silinen": 34,
+      "zaten_bulunmayan": [],
+      "silinemeyen": []
+    },
+    "notlar": [
+      "Sayılar SENARYO sayısıdır; benzersiz bulgu sayısı değildir. Benzersiz bulgular ve test eşleşmeleri: dokumantasyon/BULGULAR.md",
+      "Toplam yalnızca bu çalıştırmada seçilen testleri kapsar (-k veya dosya seçimi kısmi sonuç verir)."
+    ]
+  },
+  "testler": [
+    {
+      "test_id": "TC-65/dogru-dogru",
+      "endpoint": "POST /auth",
+      "ozellik": "Kimlik doğrulama karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Yalnızca username=admin VE password=password123 kuralında token üretilir; diğer 8 kuralda token üretilmez. (Başarısız girişteki durum kodu TC-38'de ayrıca test edildi: B-K01)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_auth_karar_tablosu[dogru-dogru]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /auth",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"username\": \"admin\", \"password\": \"***\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"token\":\"***\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-65/dogru-yanlis",
+      "endpoint": "POST /auth",
+      "ozellik": "Kimlik doğrulama karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Yalnızca username=admin VE password=password123 kuralında token üretilir; diğer 8 kuralda token üretilmez. (Başarısız girişteki durum kodu TC-38'de ayrıca test edildi: B-K01)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_auth_karar_tablosu[dogru-yanlis]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /auth",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"username\": \"yanlis_deger\", \"password\": \"***\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"reason\":\"Bad credentials\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-65/dogru-yok",
+      "endpoint": "POST /auth",
+      "ozellik": "Kimlik doğrulama karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Yalnızca username=admin VE password=password123 kuralında token üretilir; diğer 8 kuralda token üretilmez. (Başarısız girişteki durum kodu TC-38'de ayrıca test edildi: B-K01)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_auth_karar_tablosu[dogru-yok]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /auth",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"password\": \"***\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"reason\":\"Bad credentials\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-65/yanlis-dogru",
+      "endpoint": "POST /auth",
+      "ozellik": "Kimlik doğrulama karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Yalnızca username=admin VE password=password123 kuralında token üretilir; diğer 8 kuralda token üretilmez. (Başarısız girişteki durum kodu TC-38'de ayrıca test edildi: B-K01)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_auth_karar_tablosu[yanlis-dogru]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /auth",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"username\": \"admin\", \"password\": \"***\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"reason\":\"Bad credentials\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-65/yanlis-yanlis",
+      "endpoint": "POST /auth",
+      "ozellik": "Kimlik doğrulama karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Yalnızca username=admin VE password=password123 kuralında token üretilir; diğer 8 kuralda token üretilmez. (Başarısız girişteki durum kodu TC-38'de ayrıca test edildi: B-K01)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_auth_karar_tablosu[yanlis-yanlis]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /auth",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"username\": \"yanlis_deger\", \"password\": \"***\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"reason\":\"Bad credentials\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-65/yanlis-yok",
+      "endpoint": "POST /auth",
+      "ozellik": "Kimlik doğrulama karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Yalnızca username=admin VE password=password123 kuralında token üretilir; diğer 8 kuralda token üretilmez. (Başarısız girişteki durum kodu TC-38'de ayrıca test edildi: B-K01)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_auth_karar_tablosu[yanlis-yok]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /auth",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"password\": \"***\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"reason\":\"Bad credentials\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-65/yok-dogru",
+      "endpoint": "POST /auth",
+      "ozellik": "Kimlik doğrulama karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Yalnızca username=admin VE password=password123 kuralında token üretilir; diğer 8 kuralda token üretilmez. (Başarısız girişteki durum kodu TC-38'de ayrıca test edildi: B-K01)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_auth_karar_tablosu[yok-dogru]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /auth",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"username\": \"admin\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"reason\":\"Bad credentials\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-65/yok-yanlis",
+      "endpoint": "POST /auth",
+      "ozellik": "Kimlik doğrulama karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Yalnızca username=admin VE password=password123 kuralında token üretilir; diğer 8 kuralda token üretilmez. (Başarısız girişteki durum kodu TC-38'de ayrıca test edildi: B-K01)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_auth_karar_tablosu[yok-yanlis]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /auth",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"username\": \"yanlis_deger\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"reason\":\"Bad credentials\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-65/yok-yok",
+      "endpoint": "POST /auth",
+      "ozellik": "Kimlik doğrulama karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Yalnızca username=admin VE password=password123 kuralında token üretilir; diğer 8 kuralda token üretilmez. (Başarısız girişteki durum kodu TC-38'de ayrıca test edildi: B-K01)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_auth_karar_tablosu[yok-yok]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /auth",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"reason\":\"Bad credentials\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-66/istek_json-yanit_json",
+      "endpoint": "POST /booking",
+      "ozellik": "İstek formatı × yanıt formatı karar tablosu (3×2 = 6 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman JSON, XML ve URL-encoded istek örnekleri ile JSON ve XML yanıt örnekleri veriyor. Her kombinasyonda HTTP 200, yanıtta yeni bookingid ve bağımsız GET'te gönderilen kayıt",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_post_format_karar_tablosu[istek_json-yanit_json]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test7f359b56\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":11,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test7f359b56\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/11",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Test7f359b56\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-66/istek_json-yanit_xml",
+      "endpoint": "POST /booking",
+      "ozellik": "İstek formatı × yanıt formatı karar tablosu (3×2 = 6 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman JSON, XML ve URL-encoded istek örnekleri ile JSON ve XML yanıt örnekleri veriyor. Her kombinasyonda HTTP 200, yanıtta yeni bookingid ve bağımsız GET'te gönderilen kayıt",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_post_format_karar_tablosu[istek_json-yanit_xml]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/xml",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test41835939\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "yanit_govdesi": "<?xml version='1.0'?>\n<created-booking>\n    <bookingid>12</bookingid>\n    <booking>\n        <firstname>Jim</firstname>\n        <lastname>Test41835939</lastname>\n        <totalprice>111</totalprice>\n        <depositpaid>true</depositpaid>\n        <bookingdates>\n            <checkin>2018-01-01</checkin>\n            <checkout>2019-01-01</checkout>\n        </bookingdates>\n        <additionalneeds>Breakfast</additionalneeds>\n    </booking>\n</created-booking>"
+        },
+        {
+          "adim": 2,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/12",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Test41835939\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-66/istek_urlencoded-yanit_json",
+      "endpoint": "POST /booking",
+      "ozellik": "İstek formatı × yanıt formatı karar tablosu (3×2 = 6 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman JSON, XML ve URL-encoded istek örnekleri ile JSON ve XML yanıt örnekleri veriyor. Her kombinasyonda HTTP 200, yanıtta yeni bookingid ve bağımsız GET'te gönderilen kayıt",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_post_format_karar_tablosu[istek_urlencoded-yanit_json]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          "istek_govdesi": "firstname=Jim&lastname=Test3320b0cb&totalprice=111&depositpaid=true&bookingdates%5Bcheckin%5D=2018-01-01&bookingdates%5Bcheckout%5D=2019-01-01&additionalneeds=Breakfast",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":15,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test3320b0cb\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/15",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Test3320b0cb\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-66/istek_urlencoded-yanit_xml",
+      "endpoint": "POST /booking",
+      "ozellik": "İstek formatı × yanıt formatı karar tablosu (3×2 = 6 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman JSON, XML ve URL-encoded istek örnekleri ile JSON ve XML yanıt örnekleri veriyor. Her kombinasyonda HTTP 200, yanıtta yeni bookingid ve bağımsız GET'te gönderilen kayıt",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_post_format_karar_tablosu[istek_urlencoded-yanit_xml]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/xml",
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          "istek_govdesi": "firstname=Jim&lastname=Test57938884&totalprice=111&depositpaid=true&bookingdates%5Bcheckin%5D=2018-01-01&bookingdates%5Bcheckout%5D=2019-01-01&additionalneeds=Breakfast",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "yanit_govdesi": "<?xml version='1.0'?>\n<created-booking>\n    <bookingid>16</bookingid>\n    <booking>\n        <firstname>Jim</firstname>\n        <lastname>Test57938884</lastname>\n        <totalprice>111</totalprice>\n        <depositpaid>true</depositpaid>\n        <bookingdates>\n            <checkin>2018-01-01</checkin>\n            <checkout>2019-01-01</checkout>\n        </bookingdates>\n        <additionalneeds>Breakfast</additionalneeds>\n    </booking>\n</created-booking>"
+        },
+        {
+          "adim": 2,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/16",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Test57938884\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-66/istek_xml-yanit_json",
+      "endpoint": "POST /booking",
+      "ozellik": "İstek formatı × yanıt formatı karar tablosu (3×2 = 6 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman JSON, XML ve URL-encoded istek örnekleri ile JSON ve XML yanıt örnekleri veriyor. Her kombinasyonda HTTP 200, yanıtta yeni bookingid ve bağımsız GET'te gönderilen kayıt",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_post_format_karar_tablosu[istek_xml-yanit_json]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "text/xml"
+          },
+          "istek_govdesi": "<booking><firstname>Jim</firstname><lastname>Testf46806ed</lastname><totalprice>111</totalprice><depositpaid>true</depositpaid><bookingdates><checkin>2018-01-01</checkin><checkout>2019-01-01</checkout></bookingdates><additionalneeds>Breakfast</additionalneeds></booking>",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":13,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Testf46806ed\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/13",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Testf46806ed\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-66/istek_xml-yanit_xml",
+      "endpoint": "POST /booking",
+      "ozellik": "İstek formatı × yanıt formatı karar tablosu (3×2 = 6 kural)",
+      "teknik": "Karar tablosu",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman JSON, XML ve URL-encoded istek örnekleri ile JSON ve XML yanıt örnekleri veriyor. Her kombinasyonda HTTP 200, yanıtta yeni bookingid ve bağımsız GET'te gönderilen kayıt",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_post_format_karar_tablosu[istek_xml-yanit_xml]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/xml",
+            "Content-Type": "text/xml"
+          },
+          "istek_govdesi": "<booking><firstname>Jim</firstname><lastname>Test0488682f</lastname><totalprice>111</totalprice><depositpaid>true</depositpaid><bookingdates><checkin>2018-01-01</checkin><checkout>2019-01-01</checkout></bookingdates><additionalneeds>Breakfast</additionalneeds></booking>",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "yanit_govdesi": "<?xml version='1.0'?>\n<created-booking>\n    <bookingid>14</bookingid>\n    <booking>\n        <firstname>Jim</firstname>\n        <lastname>Test0488682f</lastname>\n        <totalprice>111</totalprice>\n        <depositpaid>true</depositpaid>\n        <bookingdates>\n            <checkin>2018-01-01</checkin>\n            <checkout>2019-01-01</checkout>\n        </bookingdates>\n        <additionalneeds>Breakfast</additionalneeds>\n    </booking>\n</created-booking>"
+        },
+        {
+          "adim": 2,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/14",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Test0488682f\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-67/token_gecerli-basic_dogru",
+      "endpoint": "PUT /booking/:id",
+      "ozellik": "Yetkilendirme karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu, yetkilendirme",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman Cookie token ile Basic Authorization'ı birbirinin alternatifi olarak tanımlıyor: ikisinden en az biri geçerliyse HTTP 200 ve güncelleme uygulanır; ikisi de geçersiz/yoksa istek reddedilir (2xx değil) ve kayıt değişmez",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_put_yetki_karar_tablosu[token_gecerli-basic_dogru]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test1281a4b4\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":17,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test1281a4b4\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "PUT /booking/17",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Cookie": "token=***",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Karara6ad1a64\", \"lastname\": \"Test9e7d392f\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Karara6ad1a64\",\"lastname\":\"Test9e7d392f\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/17",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Karara6ad1a64\",\"lastname\":\"Test9e7d392f\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-67/token_gecerli-basic_yanlis",
+      "endpoint": "PUT /booking/:id",
+      "ozellik": "Yetkilendirme karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu, yetkilendirme",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman Cookie token ile Basic Authorization'ı birbirinin alternatifi olarak tanımlıyor: ikisinden en az biri geçerliyse HTTP 200 ve güncelleme uygulanır; ikisi de geçersiz/yoksa istek reddedilir (2xx değil) ve kayıt değişmez",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_put_yetki_karar_tablosu[token_gecerli-basic_yanlis]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test01df58be\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":18,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test01df58be\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "PUT /booking/18",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Cookie": "token=***",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Karar322cc5de\", \"lastname\": \"Test4ca3f74c\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Karar322cc5de\",\"lastname\":\"Test4ca3f74c\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/18",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Karar322cc5de\",\"lastname\":\"Test4ca3f74c\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-67/token_gecerli-basic_yok",
+      "endpoint": "PUT /booking/:id",
+      "ozellik": "Yetkilendirme karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu, yetkilendirme",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman Cookie token ile Basic Authorization'ı birbirinin alternatifi olarak tanımlıyor: ikisinden en az biri geçerliyse HTTP 200 ve güncelleme uygulanır; ikisi de geçersiz/yoksa istek reddedilir (2xx değil) ve kayıt değişmez",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_put_yetki_karar_tablosu[token_gecerli-basic_yok]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test3b553076\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":19,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test3b553076\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "PUT /booking/19",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Cookie": "token=***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Karar4849a469\", \"lastname\": \"Test208308e9\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Karar4849a469\",\"lastname\":\"Test208308e9\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/19",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Karar4849a469\",\"lastname\":\"Test208308e9\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-67/token_gecersiz-basic_dogru",
+      "endpoint": "PUT /booking/:id",
+      "ozellik": "Yetkilendirme karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu, yetkilendirme",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman Cookie token ile Basic Authorization'ı birbirinin alternatifi olarak tanımlıyor: ikisinden en az biri geçerliyse HTTP 200 ve güncelleme uygulanır; ikisi de geçersiz/yoksa istek reddedilir (2xx değil) ve kayıt değişmez",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_put_yetki_karar_tablosu[token_gecersiz-basic_dogru]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test7e27b5f7\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":20,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test7e27b5f7\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "PUT /booking/20",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Cookie": "token=***",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Karardc4e4ea4\", \"lastname\": \"Testd024b214\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Karardc4e4ea4\",\"lastname\":\"Testd024b214\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/20",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Karardc4e4ea4\",\"lastname\":\"Testd024b214\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-67/token_gecersiz-basic_yanlis",
+      "endpoint": "PUT /booking/:id",
+      "ozellik": "Yetkilendirme karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu, yetkilendirme",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman Cookie token ile Basic Authorization'ı birbirinin alternatifi olarak tanımlıyor: ikisinden en az biri geçerliyse HTTP 200 ve güncelleme uygulanır; ikisi de geçersiz/yoksa istek reddedilir (2xx değil) ve kayıt değişmez",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_put_yetki_karar_tablosu[token_gecersiz-basic_yanlis]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Teste8eb1747\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":21,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Teste8eb1747\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "PUT /booking/21",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Cookie": "token=***",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Karar4195cd6e\", \"lastname\": \"Test3454a54e\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 403,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Forbidden"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/21",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Teste8eb1747\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-67/token_gecersiz-basic_yok",
+      "endpoint": "PUT /booking/:id",
+      "ozellik": "Yetkilendirme karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu, yetkilendirme",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman Cookie token ile Basic Authorization'ı birbirinin alternatifi olarak tanımlıyor: ikisinden en az biri geçerliyse HTTP 200 ve güncelleme uygulanır; ikisi de geçersiz/yoksa istek reddedilir (2xx değil) ve kayıt değişmez",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_put_yetki_karar_tablosu[token_gecersiz-basic_yok]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Testc4b9c505\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":22,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Testc4b9c505\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "PUT /booking/22",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Cookie": "token=***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Kararbcee71e0\", \"lastname\": \"Test01e69d73\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 403,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Forbidden"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/22",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Testc4b9c505\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-67/token_yok-basic_dogru",
+      "endpoint": "PUT /booking/:id",
+      "ozellik": "Yetkilendirme karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu, yetkilendirme",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman Cookie token ile Basic Authorization'ı birbirinin alternatifi olarak tanımlıyor: ikisinden en az biri geçerliyse HTTP 200 ve güncelleme uygulanır; ikisi de geçersiz/yoksa istek reddedilir (2xx değil) ve kayıt değişmez",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_put_yetki_karar_tablosu[token_yok-basic_dogru]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test36df4b29\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":23,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test36df4b29\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "PUT /booking/23",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Kararb0265da9\", \"lastname\": \"Test8fb0b386\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Kararb0265da9\",\"lastname\":\"Test8fb0b386\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/23",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Kararb0265da9\",\"lastname\":\"Test8fb0b386\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-67/token_yok-basic_yanlis",
+      "endpoint": "PUT /booking/:id",
+      "ozellik": "Yetkilendirme karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu, yetkilendirme",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman Cookie token ile Basic Authorization'ı birbirinin alternatifi olarak tanımlıyor: ikisinden en az biri geçerliyse HTTP 200 ve güncelleme uygulanır; ikisi de geçersiz/yoksa istek reddedilir (2xx değil) ve kayıt değişmez",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_put_yetki_karar_tablosu[token_yok-basic_yanlis]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test566f2b29\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":24,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test566f2b29\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "PUT /booking/24",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Karar6ff8518c\", \"lastname\": \"Testb4fada9c\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 403,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Forbidden"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/24",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Test566f2b29\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-67/token_yok-basic_yok",
+      "endpoint": "PUT /booking/:id",
+      "ozellik": "Yetkilendirme karar tablosu (3×3 = 9 kural)",
+      "teknik": "Karar tablosu, yetkilendirme",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Doküman Cookie token ile Basic Authorization'ı birbirinin alternatifi olarak tanımlıyor: ikisinden en az biri geçerliyse HTTP 200 ve güncelleme uygulanır; ikisi de geçersiz/yoksa istek reddedilir (2xx değil) ve kayıt değişmez",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_put_yetki_karar_tablosu[token_yok-basic_yok]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test580fa8f3\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":25,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test580fa8f3\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "PUT /booking/25",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Karar446ef79d\", \"lastname\": \"Test4d49252c\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 403,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Forbidden"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/25",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Test580fa8f3\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-68",
+      "endpoint": "POST, GET, PUT, PATCH, DELETE /booking",
+      "ozellik": "Yaşam döngüsü: geçerli geçiş yolu",
+      "teknik": "Durum geçiş",
+      "beklenti_kaynagi": "Doküman (doğrudan)",
+      "dokumanda": "Belgeli",
+      "beklenen": "Yok -POST-> Var -PUT-> Var -PATCH-> Var -DELETE-> Silinmiş. Her geçişte belgelenen başarı kodu (POST/PUT/PATCH 200, DELETE 201) ve her geçişten sonra bağımsız GET kaydın yeni durumunu göstermeli (silindikten sonra 404)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_yasam_dongusu",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "1) Yok -> Var (POST)",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Teste1b91e30\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":26,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Teste1b91e30\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/26",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Teste1b91e30\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        },
+        {
+          "adim": 3,
+          "ozet": "2) Var -> Var (PUT)",
+          "istek": "PUT /booking/26",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Putb7ff2dba\", \"lastname\": \"Testf5008b3b\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Putb7ff2dba\",\"lastname\":\"Testf5008b3b\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        },
+        {
+          "adim": 4,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/26",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Putb7ff2dba\",\"lastname\":\"Testf5008b3b\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        },
+        {
+          "adim": 5,
+          "ozet": "3) Var -> Var (PATCH)",
+          "istek": "PATCH /booking/26",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"lastname\": \"Patchdc427264\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Putb7ff2dba\",\"lastname\":\"Patchdc427264\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        },
+        {
+          "adim": 6,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/26",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Putb7ff2dba\",\"lastname\":\"Patchdc427264\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        },
+        {
+          "adim": 7,
+          "ozet": "4) Var -> Silinmiş (DELETE)",
+          "istek": "DELETE /booking/26",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 201,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Created"
+        },
+        {
+          "adim": 8,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/26",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 404,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Not Found"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-69/Silinmis-DELETE",
+      "endpoint": "GET, PUT, PATCH, DELETE /booking/:id",
+      "ozellik": "Durum geçiş tablosu (2 durum × 4 olay)",
+      "teknik": "Durum geçiş",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Var durumunda GET/PUT/PATCH 200 ve kayıt Var kalır, DELETE 2xx ve kayıt Silinmiş olur. Silinmiş durumda her olay 404 döner (GET gibi) ve kayıt geri gelmez. Doküman Silinmiş durumdaki davranışı tanımlamıyor (B-D12)",
+      "sonuc": "FAIL",
+      "hata_kaynagi": "Beklenti karşılanmadı (assertion)",
+      "olasi_bulgu_turu": "Olası API kalite/sağlamlık problemi (doküman hatası değildir)",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "AssertionError: Silinmis durumunda DELETE: HTTP 405 (beklenen 404) assert not ['Silinmis durumunda DELETE: HTTP 405 (beklenen 404)']",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_durum_gecis_tablosu[Silinmis-DELETE]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Testa65c19f4\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":34,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Testa65c19f4\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "hazırlık: kaydı Silinmiş durumuna getirme",
+          "istek": "DELETE /booking/34",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 201,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Created"
+        },
+        {
+          "adim": 3,
+          "ozet": "olay: DELETE (Silinmis durumunda)",
+          "istek": "DELETE /booking/34",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 405,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Method Not Allowed"
+        },
+        {
+          "adim": 4,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/34",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 404,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Not Found"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-69/Silinmis-GET",
+      "endpoint": "GET, PUT, PATCH, DELETE /booking/:id",
+      "ozellik": "Durum geçiş tablosu (2 durum × 4 olay)",
+      "teknik": "Durum geçiş",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Var durumunda GET/PUT/PATCH 200 ve kayıt Var kalır, DELETE 2xx ve kayıt Silinmiş olur. Silinmiş durumda her olay 404 döner (GET gibi) ve kayıt geri gelmez. Doküman Silinmiş durumdaki davranışı tanımlamıyor (B-D12)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_durum_gecis_tablosu[Silinmis-GET]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test05941b7a\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":31,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test05941b7a\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "hazırlık: kaydı Silinmiş durumuna getirme",
+          "istek": "DELETE /booking/31",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 201,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Created"
+        },
+        {
+          "adim": 3,
+          "ozet": "olay: GET (Silinmis durumunda)",
+          "istek": "GET /booking/31",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 404,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Not Found"
+        },
+        {
+          "adim": 4,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/31",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 404,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Not Found"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-69/Silinmis-PATCH",
+      "endpoint": "GET, PUT, PATCH, DELETE /booking/:id",
+      "ozellik": "Durum geçiş tablosu (2 durum × 4 olay)",
+      "teknik": "Durum geçiş",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Var durumunda GET/PUT/PATCH 200 ve kayıt Var kalır, DELETE 2xx ve kayıt Silinmiş olur. Silinmiş durumda her olay 404 döner (GET gibi) ve kayıt geri gelmez. Doküman Silinmiş durumdaki davranışı tanımlamıyor (B-D12)",
+      "sonuc": "FAIL",
+      "hata_kaynagi": "Beklenti karşılanmadı (assertion)",
+      "olasi_bulgu_turu": "Olası API kalite/sağlamlık problemi (doküman hatası değildir)",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "AssertionError: Silinmis durumunda PATCH: HTTP 405 (beklenen 404) assert not ['Silinmis durumunda PATCH: HTTP 405 (beklenen 404)']",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_durum_gecis_tablosu[Silinmis-PATCH]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test8628487c\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":33,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test8628487c\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "hazırlık: kaydı Silinmiş durumuna getirme",
+          "istek": "DELETE /booking/33",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 201,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Created"
+        },
+        {
+          "adim": 3,
+          "ozet": "olay: PATCH (Silinmis durumunda)",
+          "istek": "PATCH /booking/33",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Durumbd82fe23\"}",
+          "durum_kodu": 405,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Method Not Allowed"
+        },
+        {
+          "adim": 4,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/33",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 404,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Not Found"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-69/Silinmis-PUT",
+      "endpoint": "GET, PUT, PATCH, DELETE /booking/:id",
+      "ozellik": "Durum geçiş tablosu (2 durum × 4 olay)",
+      "teknik": "Durum geçiş",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Var durumunda GET/PUT/PATCH 200 ve kayıt Var kalır, DELETE 2xx ve kayıt Silinmiş olur. Silinmiş durumda her olay 404 döner (GET gibi) ve kayıt geri gelmez. Doküman Silinmiş durumdaki davranışı tanımlamıyor (B-D12)",
+      "sonuc": "FAIL",
+      "hata_kaynagi": "Beklenti karşılanmadı (assertion)",
+      "olasi_bulgu_turu": "Olası API kalite/sağlamlık problemi (doküman hatası değildir)",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "AssertionError: Silinmis durumunda PUT: HTTP 405 (beklenen 404) assert not ['Silinmis durumunda PUT: HTTP 405 (beklenen 404)']",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_durum_gecis_tablosu[Silinmis-PUT]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test38804489\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":32,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test38804489\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "hazırlık: kaydı Silinmiş durumuna getirme",
+          "istek": "DELETE /booking/32",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 201,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Created"
+        },
+        {
+          "adim": 3,
+          "ozet": "olay: PUT (Silinmis durumunda)",
+          "istek": "PUT /booking/32",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test25233afd\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 405,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Method Not Allowed"
+        },
+        {
+          "adim": 4,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/32",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 404,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Not Found"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-69/Var-DELETE",
+      "endpoint": "GET, PUT, PATCH, DELETE /booking/:id",
+      "ozellik": "Durum geçiş tablosu (2 durum × 4 olay)",
+      "teknik": "Durum geçiş",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Var durumunda GET/PUT/PATCH 200 ve kayıt Var kalır, DELETE 2xx ve kayıt Silinmiş olur. Silinmiş durumda her olay 404 döner (GET gibi) ve kayıt geri gelmez. Doküman Silinmiş durumdaki davranışı tanımlamıyor (B-D12)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_durum_gecis_tablosu[Var-DELETE]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Testac2e22cd\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":30,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Testac2e22cd\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "olay: DELETE (Var durumunda)",
+          "istek": "DELETE /booking/30",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 201,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Created"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/30",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 404,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Not Found"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-69/Var-GET",
+      "endpoint": "GET, PUT, PATCH, DELETE /booking/:id",
+      "ozellik": "Durum geçiş tablosu (2 durum × 4 olay)",
+      "teknik": "Durum geçiş",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Var durumunda GET/PUT/PATCH 200 ve kayıt Var kalır, DELETE 2xx ve kayıt Silinmiş olur. Silinmiş durumda her olay 404 döner (GET gibi) ve kayıt geri gelmez. Doküman Silinmiş durumdaki davranışı tanımlamıyor (B-D12)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_durum_gecis_tablosu[Var-GET]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test6f29c4ed\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":27,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test6f29c4ed\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "olay: GET (Var durumunda)",
+          "istek": "GET /booking/27",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Test6f29c4ed\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/27",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Test6f29c4ed\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-69/Var-PATCH",
+      "endpoint": "GET, PUT, PATCH, DELETE /booking/:id",
+      "ozellik": "Durum geçiş tablosu (2 durum × 4 olay)",
+      "teknik": "Durum geçiş",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Var durumunda GET/PUT/PATCH 200 ve kayıt Var kalır, DELETE 2xx ve kayıt Silinmiş olur. Silinmiş durumda her olay 404 döner (GET gibi) ve kayıt geri gelmez. Doküman Silinmiş durumdaki davranışı tanımlamıyor (B-D12)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_durum_gecis_tablosu[Var-PATCH]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test18e79665\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":29,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test18e79665\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "olay: PATCH (Var durumunda)",
+          "istek": "PATCH /booking/29",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Durumcd07c7ec\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Durumcd07c7ec\",\"lastname\":\"Test18e79665\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/29",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Durumcd07c7ec\",\"lastname\":\"Test18e79665\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-69/Var-PUT",
+      "endpoint": "GET, PUT, PATCH, DELETE /booking/:id",
+      "ozellik": "Durum geçiş tablosu (2 durum × 4 olay)",
+      "teknik": "Durum geçiş",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Var durumunda GET/PUT/PATCH 200 ve kayıt Var kalır, DELETE 2xx ve kayıt Silinmiş olur. Silinmiş durumda her olay 404 döner (GET gibi) ve kayıt geri gelmez. Doküman Silinmiş durumdaki davranışı tanımlamıyor (B-D12)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_durum_gecis_tablosu[Var-PUT]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Testc412b651\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":28,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Testc412b651\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "olay: PUT (Var durumunda)",
+          "istek": "PUT /booking/28",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test36071822\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Test36071822\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/28",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Test36071822\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-70",
+      "endpoint": "POST, DELETE /booking",
+      "ozellik": "Silinmiş durum kalıcıdır: ID yeniden kullanılmaz",
+      "teknik": "Durum geçiş",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Silinen kaydın ID'si yeni bir kayda verilmez (Silinmiş → Var geçişi yoktur): sonraki POST farklı bir ID alır ve silinen ID'ye GET 404 dönmeye devam eder",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_silinen_id_yeniden_kullanilmaz",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test89066f1c\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":35,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test89066f1c\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "kaydı silme",
+          "istek": "DELETE /booking/35",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 201,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Created"
+        },
+        {
+          "adim": 3,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test2128daf6\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":36,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test2128daf6\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 4,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/35",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 404,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Not Found"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-71/GET_olmayan_yol",
+      "endpoint": "Tanımsız yollar",
+      "ozellik": "Bilinmeyen yol (app.js 404 dalı)",
+      "teknik": "Beyaz kutu (dal kapsama)",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "app.js'teki 'catch 404' ara katmanı: tanımlı olmayan yol HTTP 404 döner. Kapsama ölçümünde bu dal mevcut 136 senaryoda hiç çalışmamıştı (app.js satır 22-24)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_bilinmeyen_yol[GET_olmayan_yol]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "GET /olmayan-yol",
+          "istek_basliklari": {
+            "Accept": "*/*"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 404,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Not Found"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-71/POST_yanlis_yazilmis_yol",
+      "endpoint": "Tanımsız yollar",
+      "ozellik": "Bilinmeyen yol (app.js 404 dalı)",
+      "teknik": "Beyaz kutu (dal kapsama)",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "app.js'teki 'catch 404' ara katmanı: tanımlı olmayan yol HTTP 404 döner. Kapsama ölçümünde bu dal mevcut 136 senaryoda hiç çalışmamıştı (app.js satır 22-24)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_bilinmeyen_yol[POST_yanlis_yazilmis_yol]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /bookings",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{}",
+          "durum_kodu": 404,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Not Found"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-72/BASIC",
+      "endpoint": "PUT /booking/:id",
+      "ozellik": "Basic şema adının büyük/küçük harfi",
+      "teknik": "Beyaz kutu (kod incelemesi)",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "RFC 9110 §11.1: kimlik doğrulama şeması büyük/küçük harfe duyarsızdır ('basic' = 'Basic'). Kod başlığı tam metin olarak karşılaştırıyor (routes/index.js: authorization == 'Basic ...'); aynı kimlik bilgisiyle HTTP 200 beklenir",
+      "sonuc": "FAIL",
+      "hata_kaynagi": "Beklenti karşılanmadı (assertion)",
+      "olasi_bulgu_turu": "Olası API kalite/sağlamlık problemi (doküman hatası değildir)",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "AssertionError: Authorization: BASIC <kimlik> -> HTTP 403 assert 403 == 200  +  where 403 = <Response [403]>.status_code",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_basic_sema_buyuk_kucuk_harf[BASIC]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test3d875c11\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":38,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test3d875c11\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "PUT /booking/38",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "BASIC ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Testaf0ee35f\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 403,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Forbidden"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-72/basic",
+      "endpoint": "PUT /booking/:id",
+      "ozellik": "Basic şema adının büyük/küçük harfi",
+      "teknik": "Beyaz kutu (kod incelemesi)",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "RFC 9110 §11.1: kimlik doğrulama şeması büyük/küçük harfe duyarsızdır ('basic' = 'Basic'). Kod başlığı tam metin olarak karşılaştırıyor (routes/index.js: authorization == 'Basic ...'); aynı kimlik bilgisiyle HTTP 200 beklenir",
+      "sonuc": "FAIL",
+      "hata_kaynagi": "Beklenti karşılanmadı (assertion)",
+      "olasi_bulgu_turu": "Olası API kalite/sağlamlık problemi (doküman hatası değildir)",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "AssertionError: Authorization: basic <kimlik> -> HTTP 403 assert 403 == 200  +  where 403 = <Response [403]>.status_code",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_basic_sema_buyuk_kucuk_harf[basic]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Testa61108cf\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":37,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Testa61108cf\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "PUT /booking/37",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test023111c9\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 403,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Forbidden"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-73/her_tur",
+      "endpoint": "POST /booking",
+      "ozellik": "POST yanıt formatı dalları (parser.bookingWithId)",
+      "teknik": "Beyaz kutu (dal kapsama)",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "parser.js'teki bookingWithId switch'inin mevcut testlerin çalıştırmadığı iki dalı: '*/*' için HTTP 200 ve JSON gövde; 'application/x-www-form-urlencoded' için ya HTTP 200 ve bookingid içeren URL-encoded gövde ya da 406. Hata mesajı 200 ile dönmemeli",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_post_yanit_dallari[her_tur]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test74a911aa\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":39,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test74a911aa\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "doğrulama: soyada göre kayıtlar",
+          "istek": "GET /booking?lastname=Test74a911aa",
+          "istek_basliklari": {
+            "Accept": "*/*"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "[{\"bookingid\":39}]"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-73/urlencoded",
+      "endpoint": "POST /booking",
+      "ozellik": "POST yanıt formatı dalları (parser.bookingWithId)",
+      "teknik": "Beyaz kutu (dal kapsama)",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "parser.js'teki bookingWithId switch'inin mevcut testlerin çalıştırmadığı iki dalı: '*/*' için HTTP 200 ve JSON gövde; 'application/x-www-form-urlencoded' için ya HTTP 200 ve bookingid içeren URL-encoded gövde ya da 406. Hata mesajı 200 ile dönmemeli",
+      "sonuc": "FAIL",
+      "hata_kaynagi": "Beklenti karşılanmadı (assertion)",
+      "olasi_bulgu_turu": "Olası API kalite/sağlamlık problemi (doküman hatası değildir)",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "AssertionError: HTTP 200, gövde 'formurlencoded is not a function' (URL-encoded yanıt üretilemedi) assert (200 == 200 and 'bookingid' in {'formurlencoded is not a function': ''})  +  where 200 = <Response [200]>.status_code",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_post_yanit_dallari[urlencoded]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/x-www-form-urlencoded",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test04524192\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "yanit_govdesi": "formurlencoded is not a function"
+        },
+        {
+          "adim": 2,
+          "ozet": "doğrulama: soyada göre kayıtlar",
+          "istek": "GET /booking?lastname=Test04524192",
+          "istek_basliklari": {
+            "Accept": "*/*"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "[{\"bookingid\":40}]"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-74/GET",
+      "endpoint": "GET, PUT, PATCH /booking/:id",
+      "ozellik": "Accept: */* dalı (parser.booking)",
+      "teknik": "Beyaz kutu (dal kapsama)",
+      "beklenti_kaynagi": "HTTP standardı (RFC 9110, zorunlu)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Accept: */* 'her tür kabul' anlamına gelir (RFC 9110 §12.5.1). parser.js'teki '*/*' dalı: HTTP 200 ve geçerli JSON rezervasyon. Kapsama ölçümünde bu dal hiç çalışmamıştı (parser.js satır 44)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_her_tur_accept[GET]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Teste1f49baa\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":41,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Teste1f49baa\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "GET /booking/41",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Teste1f49baa\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-74/PATCH",
+      "endpoint": "GET, PUT, PATCH /booking/:id",
+      "ozellik": "Accept: */* dalı (parser.booking)",
+      "teknik": "Beyaz kutu (dal kapsama)",
+      "beklenti_kaynagi": "HTTP standardı (RFC 9110, zorunlu)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Accept: */* 'her tür kabul' anlamına gelir (RFC 9110 §12.5.1). parser.js'teki '*/*' dalı: HTTP 200 ve geçerli JSON rezervasyon. Kapsama ölçümünde bu dal hiç çalışmamıştı (parser.js satır 44)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_her_tur_accept[PATCH]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Testfb76935e\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":43,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Testfb76935e\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "PATCH /booking/43",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Herea3d4949\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Herea3d4949\",\"lastname\":\"Testfb76935e\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-74/PUT",
+      "endpoint": "GET, PUT, PATCH /booking/:id",
+      "ozellik": "Accept: */* dalı (parser.booking)",
+      "teknik": "Beyaz kutu (dal kapsama)",
+      "beklenti_kaynagi": "HTTP standardı (RFC 9110, zorunlu)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Accept: */* 'her tür kabul' anlamına gelir (RFC 9110 §12.5.1). parser.js'teki '*/*' dalı: HTTP 200 ve geçerli JSON rezervasyon. Kapsama ölçümünde bu dal hiç çalışmamıştı (parser.js satır 44)",
+      "sonuc": "PASS",
+      "hata_kaynagi": "",
+      "olasi_bulgu_turu": "",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_her_tur_accept[PUT]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Testa4b9c7f6\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":42,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Testa4b9c7f6\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "",
+          "istek": "PUT /booking/42",
+          "istek_basliklari": {
+            "Accept": "*/*",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test9afebd90\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"Jim\",\"lastname\":\"Test9afebd90\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-75/PATCH",
+      "endpoint": "POST, PUT, PATCH /booking",
+      "ozellik": "Desteklenmeyen Accept dalı: yazma işlemleri",
+      "teknik": "Beyaz kutu (dal kapsama)",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "TC-14 ile aynı beklenti (RFC 9110 §12.5.1): 406 ya da desteklenen formatta 200. Kodda bu dal POST/PUT'ta 418, PATCH'te 500 döndürüyor (routes/index.js satır 312, 446, 571)",
+      "sonuc": "FAIL",
+      "hata_kaynagi": "Beklenti karşılanmadı (assertion)",
+      "olasi_bulgu_turu": "Olası API kalite/sağlamlık problemi (doküman hatası değildir)",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "AssertionError: PATCH: HTTP 500, Content-Type 'text/plain; charset=utf-8' assert False",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_desteklenmeyen_accept_yazma[PATCH]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test8206f8d8\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":47,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test8206f8d8\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "PATCH, Accept: text/html",
+          "istek": "PATCH /booking/47",
+          "istek_basliklari": {
+            "Accept": "text/html",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Accept9ac5f2d5\"}",
+          "durum_kodu": 500,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Internal Server Error"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-75/POST",
+      "endpoint": "POST, PUT, PATCH /booking",
+      "ozellik": "Desteklenmeyen Accept dalı: yazma işlemleri",
+      "teknik": "Beyaz kutu (dal kapsama)",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "TC-14 ile aynı beklenti (RFC 9110 §12.5.1): 406 ya da desteklenen formatta 200. Kodda bu dal POST/PUT'ta 418, PATCH'te 500 döndürüyor (routes/index.js satır 312, 446, 571)",
+      "sonuc": "FAIL",
+      "hata_kaynagi": "Beklenti karşılanmadı (assertion)",
+      "olasi_bulgu_turu": "Olası API kalite/sağlamlık problemi (doküman hatası değildir)",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "AssertionError: POST: HTTP 418, Content-Type 'text/plain; charset=utf-8' assert False",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_desteklenmeyen_accept_yazma[POST]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Teste81dc5e5\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":44,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Teste81dc5e5\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "POST, Accept: text/html",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "text/html",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Testc16d6a91\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 418,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "I'm a Teapot"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: soyada göre kayıtlar",
+          "istek": "GET /booking?lastname=Testc16d6a91",
+          "istek_basliklari": {
+            "Accept": "*/*"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "[{\"bookingid\":45}]"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-75/PUT",
+      "endpoint": "POST, PUT, PATCH /booking",
+      "ozellik": "Desteklenmeyen Accept dalı: yazma işlemleri",
+      "teknik": "Beyaz kutu (dal kapsama)",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "TC-14 ile aynı beklenti (RFC 9110 §12.5.1): 406 ya da desteklenen formatta 200. Kodda bu dal POST/PUT'ta 418, PATCH'te 500 döndürüyor (routes/index.js satır 312, 446, 571)",
+      "sonuc": "FAIL",
+      "hata_kaynagi": "Beklenti karşılanmadı (assertion)",
+      "olasi_bulgu_turu": "Olası API kalite/sağlamlık problemi (doküman hatası değildir)",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "AssertionError: PUT: HTTP 418, Content-Type 'text/plain; charset=utf-8' assert False",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_desteklenmeyen_accept_yazma[PUT]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test4d00a3e2\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":46,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test4d00a3e2\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "PUT, Accept: text/html",
+          "istek": "PUT /booking/46",
+          "istek_basliklari": {
+            "Accept": "text/html",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test5035bc17\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 418,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "I'm a Teapot"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-76/PATCH",
+      "endpoint": "POST, PUT, PATCH /booking",
+      "ozellik": "Hata dönen istekte yan etki olmaması",
+      "teknik": "Beyaz kutu (kod incelemesi)",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Kodda kayıt önce oluşturuluyor/güncelleniyor, yanıt formatı sonra kontrol ediliyor. Bir istek hata koduyla (2xx dışı) reddedildiyse sunucudaki veri değişmemeli: POST kayıt oluşturmamalı, PUT/PATCH kaydı güncellememeli",
+      "sonuc": "FAIL",
+      "hata_kaynagi": "Beklenti karşılanmadı (assertion)",
+      "olasi_bulgu_turu": "Olası API kalite/sağlamlık problemi (doküman hatası değildir)",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "AssertionError: HTTP 500 döndü ama kayıt güncellendi: firstname 'Jim' -> 'YanEtkiad53c962' assert 'YanEtkiad53c962' == 'Jim'      - Jim   + YanEtkiad53c962",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_hatada_yan_etki_yok[PATCH]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test0b62a1d8\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":51,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Test0b62a1d8\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "PATCH, Accept: text/html",
+          "istek": "PATCH /booking/51",
+          "istek_basliklari": {
+            "Accept": "text/html",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"YanEtkiad53c962\"}",
+          "durum_kodu": 500,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "Internal Server Error"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/51",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"YanEtkiad53c962\",\"lastname\":\"Test0b62a1d8\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-76/POST",
+      "endpoint": "POST, PUT, PATCH /booking",
+      "ozellik": "Hata dönen istekte yan etki olmaması",
+      "teknik": "Beyaz kutu (kod incelemesi)",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Kodda kayıt önce oluşturuluyor/güncelleniyor, yanıt formatı sonra kontrol ediliyor. Bir istek hata koduyla (2xx dışı) reddedildiyse sunucudaki veri değişmemeli: POST kayıt oluşturmamalı, PUT/PATCH kaydı güncellememeli",
+      "sonuc": "FAIL",
+      "hata_kaynagi": "Beklenti karşılanmadı (assertion)",
+      "olasi_bulgu_turu": "Olası API kalite/sağlamlık problemi (doküman hatası değildir)",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "AssertionError: HTTP 418 döndü ama yeni kayıt oluşturuldu: [49] assert {49} == set()      Extra items in the left set:   49   Use -v to get more diff",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_hatada_yan_etki_yok[POST]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Testef57a63b\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":48,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Testef57a63b\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "doğrulama: soyada göre kayıtlar",
+          "istek": "GET /booking?lastname=Test53c986db",
+          "istek_basliklari": {
+            "Accept": "*/*"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "[]"
+        },
+        {
+          "adim": 3,
+          "ozet": "POST, Accept: text/html",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "text/html",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Test53c986db\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 418,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "I'm a Teapot"
+        },
+        {
+          "adim": 4,
+          "ozet": "doğrulama: soyada göre kayıtlar",
+          "istek": "GET /booking?lastname=Test53c986db",
+          "istek_basliklari": {
+            "Accept": "*/*"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "[{\"bookingid\":49}]"
+        }
+      ],
+      "notlar": []
+    },
+    {
+      "test_id": "TC-76/PUT",
+      "endpoint": "POST, PUT, PATCH /booking",
+      "ozellik": "Hata dönen istekte yan etki olmaması",
+      "teknik": "Beyaz kutu (kod incelemesi)",
+      "beklenti_kaynagi": "API kalite beklentisi (dokümanda yok)",
+      "dokumanda": "Belgelenmemiş",
+      "beklenen": "Kodda kayıt önce oluşturuluyor/güncelleniyor, yanıt formatı sonra kontrol ediliyor. Bir istek hata koduyla (2xx dışı) reddedildiyse sunucudaki veri değişmemeli: POST kayıt oluşturmamalı, PUT/PATCH kaydı güncellememeli",
+      "sonuc": "FAIL",
+      "hata_kaynagi": "Beklenti karşılanmadı (assertion)",
+      "olasi_bulgu_turu": "Olası API kalite/sağlamlık problemi (doküman hatası değildir)",
+      "teardown_hatasi": "",
+      "belgelenmemis_davranis": "Evet (gözlem; benzersiz bulgu değildir)",
+      "aciklama": "AssertionError: HTTP 418 döndü ama kayıt güncellendi: firstname 'Jim' -> 'YanEtkifda0e016' assert 'YanEtkifda0e016' == 'Jim'      - Jim   + YanEtkifda0e016",
+      "test_fonksiyonu": "tests/test_05_ek_teknikler.py::test_hatada_yan_etki_yok[PUT]",
+      "kanit": [
+        {
+          "adim": 1,
+          "ozet": "hazırlık: rezervasyon oluşturma",
+          "istek": "POST /booking",
+          "istek_basliklari": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "istek_govdesi": "{\"firstname\": \"Jim\", \"lastname\": \"Testfa302c59\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"bookingid\":50,\"booking\":{\"firstname\":\"Jim\",\"lastname\":\"Testfa302c59\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}}"
+        },
+        {
+          "adim": 2,
+          "ozet": "PUT, Accept: text/html",
+          "istek": "PUT /booking/50",
+          "istek_basliklari": {
+            "Accept": "text/html",
+            "Content-Type": "application/json",
+            "Authorization": "Basic ***"
+          },
+          "istek_govdesi": "{\"firstname\": \"YanEtkifda0e016\", \"lastname\": \"Test73ceb739\", \"totalprice\": 111, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2018-01-01\", \"checkout\": \"2019-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+          "durum_kodu": 418,
+          "yanit_basliklari": {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "yanit_govdesi": "I'm a Teapot"
+        },
+        {
+          "adim": 3,
+          "ozet": "doğrulama: bağımsız GET",
+          "istek": "GET /booking/50",
+          "istek_basliklari": {
+            "Accept": "application/json"
+          },
+          "istek_govdesi": "",
+          "durum_kodu": 200,
+          "yanit_basliklari": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "yanit_govdesi": "{\"firstname\":\"YanEtkifda0e016\",\"lastname\":\"Test73ceb739\",\"totalprice\":111,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2019-01-01\"},\"additionalneeds\":\"Breakfast\"}"
+        }
+      ],
+      "notlar": []
+    }
+  ]
+}

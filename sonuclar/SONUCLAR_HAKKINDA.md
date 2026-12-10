@@ -9,6 +9,9 @@ Bu klasörde yalnızca raporda kullanılan nihai çalıştırmalar bulunur. Heps
 | `calistirma_20261125-175410` | **Son nihai pytest çalıştırması** (raporun Tablo 7 ve Tablo 8'i) | Aynı sonuç |
 | `newman_calistirma_20261125-174359` | Önceki nihai Newman çalıştırması (maskeli, `--offline`) | – |
 | `newman_calistirma_20261125-175412` | **Son nihai Newman çalıştırması** (raporun Tablo 9'u) | 38 istek, 60 assertion, 20 başarısız |
+| `calistirma_20261210-124609` | **Ek testler** (`pytest -m ek`, raporda yok; bkz. `EK_TESTLER.md`). Windows 11, yeni başlatılmış yerel API | 49 senaryo: 37 PASS / 12 FAIL / 0 ERROR / 0 SKIP |
+| `kapsama_1_rapor_136` | Kod kapsama raporu: rapordaki 136 senaryo (`beyaz_kutu/kapsama_olc.py`) | Dal kapsaması %85,1 |
+| `kapsama_2_ek_testlerle_185` | Kod kapsama raporu: 136 + 49 ek senaryo | Dal kapsaması %92,4 |
 
 Her pytest klasöründe `sonuclar.json` (maskeli HTTP kanıtları dahil), `sonuclar.csv`, `test_raporu.html`, terminal çıktısı ve ortam bilgisi bulunur. Newman çıktılarında token, parola, Cookie ve Authorization değerleri maskelenmiştir.
 
