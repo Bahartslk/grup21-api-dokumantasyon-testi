@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grup 21 · Demo Test Paneli</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="marka">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 10l3 2-3 2M12.5 15H17"/></svg>
+      </span>
+      <div>
+        <strong>Restful-Booker API Dokümantasyon Testi</strong>
+        <span>Grup 21 · Demo Test Paneli</span>
+      </div>
+    </div>
+
+    <nav id="sekmeler" class="sekmeler" role="tablist" aria-label="Sunum bölümleri"></nav>
+
+    <div class="ust-sag">
+      <div class="olcek" aria-label="Yazı boyutu">
+        <button type="button" id="kucult" title="Yazıyı küçült">A−</button>
+        <button type="button" id="buyut" title="Yazıyı büyüt">A+</button>
+      </div>
+      <div id="api-durum" class="api-durum bekliyor" role="status">
+        <span class="nokta"></span><span id="api-durum-metin">API kontrol ediliyor…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="govde">
+    <aside class="kenar" aria-label="Test listesi">
+      <div class="arama-satiri">
+        <label class="arama">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="ara" type="search" placeholder="Test veya bulgu ara…" autocomplete="off" aria-label="Ara">
+        </label>
+        <button type="button" id="filtre-dugmesi" class="filtre-dugmesi" aria-expanded="false" aria-controls="filtreler">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          Filtreler<span id="filtre-sayisi" class="filtre-sayisi" hidden></span>
+        </button>
+      </div>
+
+      <section id="filtreler" class="filtreler" hidden aria-label="Filtreler">
+        <label>Endpoint<select id="f-endpoint"><option value="">Tümü</option></select></label>
+        <label>Beklenti kaynağı<select id="f-kaynak"><option value="">Tümü</option></select></label>
+        <label>Test tekniği<select id="f-teknik"><option value="">Tümü</option></select></label>
+        <label>Kapsam<select id="f-grup">
+          <option value="">Rapor + ek testler</option>
+          <option value="rapor">Yalnızca rapordaki testler</option>
+          <option value="ek">Yalnızca ek testler</option>
+        </select></label>
+        <label class="kutu"><input type="checkbox" id="f-bulgu"> Yalnızca bulgu içerenler</label>
+        <button type="button" id="filtre-temizle" class="metin-dugme">Filtreleri temizle</button>
+      </section>
+
+      <div id="liste" class="liste">
+        <p class="bilgi">Testler yükleniyor…</p>
+      </div>
+    </aside>
+
+    <section id="sonuc" class="sonuc" aria-live="polite"></section>
+  </main>
+
+  <footer class="alt">
+    <div id="oturum" class="oturum">Bu oturumda henüz test çalıştırılmadı.</div>
+    <div id="oturum-cubuk" class="cubuk ince" aria-hidden="true"></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
