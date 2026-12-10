@@ -6,6 +6,7 @@ Pınar Karadoğan (230290009) · Bahar Toslak (230290065) · Cem Söylemezoğlu 
 >
 > - 📄 Proje raporu: [`rapor/Grup21_API_Dokumantasyon_Testi_Rapor.pdf`](rapor/Grup21_API_Dokumantasyon_Testi_Rapor.pdf) (Word: [`.docx`](rapor/Grup21_API_Dokumantasyon_Testi_Rapor.docx))
 > - 🎯 Sıradaki iş: **canlı sunum demosu.** Görev dağılımı bu deponun **Issues** sekmesinde.
+> - 🎤 Sunumda kim hangi testleri canlı çalıştıracak: [`SUNUM_TEST_DAGILIMI.md`](SUNUM_TEST_DAGILIMI.md) (136 senaryonun tamamı, teknik bazında)
 
 Bu projede Restful-Booker REST API'sinin **apiDoc dokümantasyonunda yazanları** API'nin **gerçek davranışıyla** karşılaştırıyoruz. İki yöntem kullanıyoruz:
 

@@ -1,0 +1,546 @@
+{
+ "TC-01": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-02": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-03/bos_degerler": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-03/sifre_string_degil": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-03/yanlis_kullanici": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-03/yanlis_sifre": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-04/bos_govde": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-04/password_yok": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-04/username_yok": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-05": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-06/firstname_ve_lastname": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-06/yalniz_firstname": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-06/yalniz_lastname": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-07/bir_gun_once": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-07/bir_gun_sonra": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-07/esit": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-D01"
+ },
+ "TC-08/bir_gun_once": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-D02"
+ },
+ "TC-08/bir_gun_sonra": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-D02"
+ },
+ "TC-08/esit": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-09/farkli_bicim": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-K04"
+ },
+ "TC-09/takvimde_olmayan_gun": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-K04"
+ },
+ "TC-09/tarih_degil": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-K03"
+ },
+ "TC-10": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-11": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-12": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-13": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-14": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-K05"
+ },
+ "TC-15": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-16": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-17": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-18": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-K03"
+ },
+ "TC-19": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-K03"
+ },
+ "TC-20": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D03"
+ },
+ "TC-21": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D03"
+ },
+ "TC-22/takvimde_olmayan_gun": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D03"
+ },
+ "TC-22/tarih_degil": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D03"
+ },
+ "TC-23": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-K06"
+ },
+ "TC-24": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-25": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-26": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-27": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-28": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "B-K02"
+ },
+ "TC-29/additionalneeds": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "B-D10"
+ },
+ "TC-29/bookingdates.checkin": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-29/bookingdates.checkout": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-29/depositpaid": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-29/firstname": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-29/lastname": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-29/totalprice": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-30": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": ""
+ },
+ "TC-31": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-D11"
+ },
+ "TC-32": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-D03"
+ },
+ "TC-33": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-K02"
+ },
+ "TC-34": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-35": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-36": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "B-K02"
+ },
+ "TC-37": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D10"
+ },
+ "TC-38/bos_govde": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-K01"
+ },
+ "TC-38/yanlis_sifre": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-K01"
+ },
+ "TC-39": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-40/json": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": ""
+ },
+ "TC-40/xml": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-D06"
+ },
+ "TC-41": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-D07"
+ },
+ "TC-42/json": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-42/xml": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D06"
+ },
+ "TC-43/bookingdates.checkin": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-43/bookingdates.checkout": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-43/depositpaid": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-43/firstname": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-43/lastname": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-43/totalprice": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-44/additionalneeds_sayi": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D04"
+ },
+ "TC-44/checkin_takvimde_yok": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-44/checkin_tarih_degil": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D04"
+ },
+ "TC-44/checkout_tarih_degil": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D04"
+ },
+ "TC-44/depositpaid_no": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-44/firstname_sayi": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-44/lastname_dizi": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-44/totalprice_abc": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D04"
+ },
+ "TC-45": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D05"
+ },
+ "TC-46/patch_yetki_yok": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": ""
+ },
+ "TC-46/put_gecersiz_basic": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": ""
+ },
+ "TC-46/put_gecersiz_token": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": ""
+ },
+ "TC-46/put_yetki_yok": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": ""
+ },
+ "TC-47": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": ""
+ },
+ "TC-48/DELETE": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-H01"
+ },
+ "TC-48/PATCH": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-H01"
+ },
+ "TC-48/PUT": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-H01"
+ },
+ "TC-49/additionalneeds": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": ""
+ },
+ "TC-49/depositpaid": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": ""
+ },
+ "TC-49/lastname": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": ""
+ },
+ "TC-49/totalprice": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": ""
+ },
+ "TC-49/yalniz_checkin": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-D09"
+ },
+ "TC-49/yalniz_checkout": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-D09"
+ },
+ "TC-50": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": ""
+ },
+ "TC-51": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-D04"
+ },
+ "TC-52/urlencoded": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "B-D07, B-D08"
+ },
+ "TC-52/xml": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "B-D08"
+ },
+ "TC-53/urlencoded": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-D07"
+ },
+ "TC-53/xml": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": ""
+ },
+ "TC-54": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-55/gecersiz_basic": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-55/gecersiz_token": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-55/yetki_yok": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-56": {
+  "sorumlu": "Bahar Toslak",
+  "bulgu": "B-D02"
+ },
+ "TC-57/bos_nesne": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-57/dizi": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-57/metin": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-57/nesne_yok": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-58/bos_nesne": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-58/metin": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-58/nesne_yok": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-59/additionalneeds_sayi": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D03"
+ },
+ "TC-59/checkout_tarih_degil": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D03"
+ },
+ "TC-59/firstname_sayi": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-59/lastname_dizi": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": ""
+ },
+ "TC-60/checkout_tarih_degil": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "B-D03"
+ },
+ "TC-60/depositpaid_no": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "B-D03"
+ },
+ "TC-60/firstname_sayi": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-60/totalprice_abc": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "B-D03"
+ },
+ "TC-61/checkout_tarih_degil": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "B-D04"
+ },
+ "TC-61/depositpaid_no": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-61/firstname_sayi": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": ""
+ },
+ "TC-61/totalprice_abc": {
+  "sorumlu": "Cem Söylemezoğlu",
+  "bulgu": "B-D04"
+ },
+ "TC-62/bookingdates_metin": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-D03"
+ },
+ "TC-62/checkin_tarih_degil": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-D03"
+ },
+ "TC-62/depositpaid_no": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-D03"
+ },
+ "TC-62/lastname_sayi": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-D03"
+ },
+ "TC-63/bookingdates_metin": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-D04"
+ },
+ "TC-63/checkin_tarih_degil": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-D04"
+ },
+ "TC-63/depositpaid_no": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": ""
+ },
+ "TC-63/lastname_sayi": {
+  "sorumlu": "Saime Ayık",
+  "bulgu": "B-D04"
+ },
+ "TC-64/additionalneeds_sayi": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D03"
+ },
+ "TC-64/checkout_tarih_degil": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-D03"
+ },
+ "TC-64/firstname_sayi": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-K03"
+ },
+ "TC-64/lastname_dizi": {
+  "sorumlu": "Pınar Karadoğan",
+  "bulgu": "B-K03"
+ }
+}
