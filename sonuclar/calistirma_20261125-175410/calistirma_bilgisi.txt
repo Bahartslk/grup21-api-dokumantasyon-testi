@@ -1,0 +1,5 @@
+Komut: RB_BASE_URL=http://localhost:3001 python -m pytest  (son nihai çalıştırma)
+Başlangıç: 2026-11-25 17:54:10
+Hedef API: http://localhost:3001
+API: restful-booker commit 619d03162c050baae7d22fdcf983a22f9da6faed, Node v24.18.0, Express 5.3.0, başlatma: npm start
+Doküman referansı: dokumantasyon/apidoc_ham/api_data.json (SHA-256 1ae02a5f…; yerel /apidoc ile aynı)

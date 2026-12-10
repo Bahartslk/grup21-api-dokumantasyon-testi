@@ -1,0 +1,11 @@
+{
+ "zaman": "20261125-174359",
+ "komut": "npx --yes --offline newman@6.2.3 run postman/Restful-Booker_Dokumantasyon_Testi.postman_collection.json --reporters cli,json --reporter-json-export /var/folders/tt/nvb1r1d5229f7h3_1rp94nk80000gn/T/tmpf7ycjxxl/ham.json --color off",
+ "newman": "newman@6.2.3",
+ "baseUrl": "koleksiyon varsayılanı",
+ "istek_sayisi": 38,
+ "assertion_toplam": 60,
+ "assertion_basarisiz": 20,
+ "atlanan_assertion": 0,
+ "not": "Newman 'assertion' sayar; pytest 'senaryo' sayar. İki sayı doğrudan karşılaştırılmaz."
+}

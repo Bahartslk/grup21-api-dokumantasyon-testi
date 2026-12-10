@@ -1,0 +1,1165 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/saimeayik/Desktop/api_test/Grup21_Proje_Kodlari/.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.15.2', 'Platform': 'macOS-26.6.2-arm64-arm-64bit-Mach-O', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'metadata': '3.1.1', 'html': '4.2.0'}, 'JAVA_HOME': '/opt/homebrew/Cellar/openjdk/23.0.1/libexec/openjdk.jdk/Contents/Home'}
+rootdir: /Users/saimeayik/Desktop/api_test/Grup21_Proje_Kodlari
+configfile: pytest.ini
+testpaths: tests
+plugins: metadata-3.1.1, html-4.2.0
+collecting ... collected 136 items
+
+tests/test_01_ping_auth.py::test_ping_201_doner PASSED                   [  0%]
+tests/test_01_ping_auth.py::test_auth_gecerli_kimlik_token_doner PASSED  [  1%]
+tests/test_01_ping_auth.py::test_auth_gecersiz_kimlik_token_uretmez[yanlis_sifre] PASSED [  2%]
+tests/test_01_ping_auth.py::test_auth_gecersiz_kimlik_token_uretmez[yanlis_kullanici] PASSED [  2%]
+tests/test_01_ping_auth.py::test_auth_gecersiz_kimlik_token_uretmez[bos_degerler] PASSED [  3%]
+tests/test_01_ping_auth.py::test_auth_gecersiz_kimlik_token_uretmez[sifre_string_degil] PASSED [  4%]
+tests/test_01_ping_auth.py::test_auth_eksik_alan_token_uretmez[bos_govde] PASSED [  5%]
+tests/test_01_ping_auth.py::test_auth_eksik_alan_token_uretmez[username_yok] PASSED [  5%]
+tests/test_01_ping_auth.py::test_auth_eksik_alan_token_uretmez[password_yok] PASSED [  6%]
+tests/test_01_ping_auth.py::test_auth_basarisiz_giris_4xx[yanlis_sifre] FAILED [  7%]
+tests/test_01_ping_auth.py::test_auth_basarisiz_giris_4xx[bos_govde] FAILED [  8%]
+tests/test_02_get_booking.py::test_tum_idler PASSED                      [  8%]
+tests/test_02_get_booking.py::test_isim_filtresi[yalniz_firstname] PASSED [  9%]
+tests/test_02_get_booking.py::test_isim_filtresi[yalniz_lastname] PASSED [ 10%]
+tests/test_02_get_booking.py::test_isim_filtresi[firstname_ve_lastname] PASSED [ 11%]
+tests/test_02_get_booking.py::test_eslesmeyen_filtre_bos_liste PASSED    [ 11%]
+tests/test_02_get_booking.py::test_checkin_filtresi_sinir_degerleri[bir_gun_once] PASSED [ 12%]
+tests/test_02_get_booking.py::test_checkin_filtresi_sinir_degerleri[esit] FAILED [ 13%]
+tests/test_02_get_booking.py::test_checkin_filtresi_sinir_degerleri[bir_gun_sonra] PASSED [ 13%]
+tests/test_02_get_booking.py::test_checkout_filtresi_sinir_degerleri[bir_gun_once] FAILED [ 14%]
+tests/test_02_get_booking.py::test_checkout_filtresi_sinir_degerleri[esit] PASSED [ 15%]
+tests/test_02_get_booking.py::test_checkout_filtresi_sinir_degerleri[bir_gun_sonra] FAILED [ 16%]
+tests/test_02_get_booking.py::test_checkin_checkout_birlikte FAILED      [ 16%]
+tests/test_02_get_booking.py::test_gecersiz_tarih_filtresi_4xx[tarih_degil] FAILED [ 17%]
+tests/test_02_get_booking.py::test_gecersiz_tarih_filtresi_4xx[farkli_bicim] FAILED [ 18%]
+tests/test_02_get_booking.py::test_gecersiz_tarih_filtresi_4xx[takvimde_olmayan_gun] FAILED [ 19%]
+tests/test_02_get_booking.py::test_rezervasyon_json PASSED               [ 19%]
+tests/test_02_get_booking.py::test_rezervasyon_xml PASSED                [ 20%]
+tests/test_02_get_booking.py::test_yanit_content_type[json] PASSED       [ 21%]
+tests/test_02_get_booking.py::test_yanit_content_type[xml] FAILED        [ 22%]
+tests/test_02_get_booking.py::test_rezervasyon_urlencoded FAILED         [ 22%]
+tests/test_02_get_booking.py::test_olmayan_id_404 PASSED                 [ 23%]
+tests/test_02_get_booking.py::test_sayisal_olmayan_id_4xx PASSED         [ 24%]
+tests/test_02_get_booking.py::test_desteklenmeyen_accept FAILED          [ 25%]
+tests/test_03_create_booking.py::test_json_olusturma PASSED              [ 25%]
+tests/test_03_create_booking.py::test_xml_olusturma PASSED               [ 26%]
+tests/test_03_create_booking.py::test_urlencoded_olusturma PASSED        [ 27%]
+tests/test_03_create_booking.py::test_olusturma_content_type[json] PASSED [ 27%]
+tests/test_03_create_booking.py::test_olusturma_content_type[xml] FAILED [ 28%]
+tests/test_03_create_booking.py::test_ondalikli_totalprice FAILED        [ 29%]
+tests/test_03_create_booking.py::test_zorunlu_alan_eksik_kayit_olusmaz[firstname] PASSED [ 30%]
+tests/test_03_create_booking.py::test_zorunlu_alan_eksik_kayit_olusmaz[lastname] PASSED [ 30%]
+tests/test_03_create_booking.py::test_zorunlu_alan_eksik_kayit_olusmaz[totalprice] PASSED [ 31%]
+tests/test_03_create_booking.py::test_zorunlu_alan_eksik_kayit_olusmaz[depositpaid] PASSED [ 32%]
+tests/test_03_create_booking.py::test_zorunlu_alan_eksik_kayit_olusmaz[bookingdates.checkin] PASSED [ 33%]
+tests/test_03_create_booking.py::test_zorunlu_alan_eksik_kayit_olusmaz[bookingdates.checkout] PASSED [ 33%]
+tests/test_03_create_booking.py::test_additionalneeds_eksik FAILED       [ 34%]
+tests/test_03_create_booking.py::test_eksik_zorunlu_alan_4xx FAILED      [ 35%]
+tests/test_03_create_booking.py::test_bos_govde_4xx FAILED               [ 36%]
+tests/test_03_create_booking.py::test_totalprice_yanlis_tip FAILED       [ 36%]
+tests/test_03_create_booking.py::test_depositpaid_yanlis_tip FAILED      [ 37%]
+tests/test_03_create_booking.py::test_gecersiz_checkin[tarih_degil] FAILED [ 38%]
+tests/test_03_create_booking.py::test_gecersiz_checkin[takvimde_olmayan_gun] FAILED [ 38%]
+tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi[totalprice_abc] FAILED [ 39%]
+tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi[depositpaid_no] PASSED [ 40%]
+tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi[checkin_tarih_degil] FAILED [ 41%]
+tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi[checkin_takvimde_yok] PASSED [ 41%]
+tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi[firstname_sayi] SKIPPED [ 42%]
+tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi[lastname_dizi] SKIPPED [ 43%]
+tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi[additionalneeds_sayi] FAILED [ 44%]
+tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi[checkout_tarih_degil] FAILED [ 44%]
+tests/test_03_create_booking.py::test_checkout_checkinden_once FAILED    [ 45%]
+tests/test_03_create_booking.py::test_bookingdates_yapisi[nesne_yok] PASSED [ 46%]
+tests/test_03_create_booking.py::test_bookingdates_yapisi[bos_nesne] PASSED [ 47%]
+tests/test_03_create_booking.py::test_bookingdates_yapisi[metin] PASSED  [ 47%]
+tests/test_03_create_booking.py::test_bookingdates_yapisi[dizi] PASSED   [ 48%]
+tests/test_03_create_booking.py::test_diger_alanlar_yanlis_tip[firstname_sayi] PASSED [ 49%]
+tests/test_03_create_booking.py::test_diger_alanlar_yanlis_tip[lastname_dizi] PASSED [ 50%]
+tests/test_03_create_booking.py::test_diger_alanlar_yanlis_tip[additionalneeds_sayi] FAILED [ 50%]
+tests/test_03_create_booking.py::test_diger_alanlar_yanlis_tip[checkout_tarih_degil] FAILED [ 51%]
+tests/test_03_create_booking.py::test_yanlis_tip_durum_kodu_4xx[firstname_sayi] FAILED [ 52%]
+tests/test_03_create_booking.py::test_yanlis_tip_durum_kodu_4xx[lastname_dizi] FAILED [ 52%]
+tests/test_03_create_booking.py::test_yanlis_tip_durum_kodu_4xx[additionalneeds_sayi] FAILED [ 53%]
+tests/test_03_create_booking.py::test_yanlis_tip_durum_kodu_4xx[checkout_tarih_degil] FAILED [ 54%]
+tests/test_04_update_delete.py::test_put_cookie_token PASSED             [ 55%]
+tests/test_04_update_delete.py::test_put_basic_auth PASSED               [ 55%]
+tests/test_04_update_delete.py::test_put_xml_ve_urlencoded[xml] FAILED   [ 56%]
+tests/test_04_update_delete.py::test_put_xml_ve_urlencoded[urlencoded] FAILED [ 57%]
+tests/test_04_update_delete.py::test_put_yetkisiz PASSED                 [ 58%]
+tests/test_04_update_delete.py::test_put_gecersiz_token PASSED           [ 58%]
+tests/test_04_update_delete.py::test_yetkisiz_guncelleme_kaydi_degistirmez[put_yetki_yok] PASSED [ 59%]
+tests/test_04_update_delete.py::test_yetkisiz_guncelleme_kaydi_degistirmez[put_gecersiz_token] PASSED [ 60%]
+tests/test_04_update_delete.py::test_yetkisiz_guncelleme_kaydi_degistirmez[put_gecersiz_basic] PASSED [ 61%]
+tests/test_04_update_delete.py::test_yetkisiz_guncelleme_kaydi_degistirmez[patch_yetki_yok] PASSED [ 61%]
+tests/test_04_update_delete.py::test_put_olmayan_id_404 FAILED           [ 62%]
+tests/test_04_update_delete.py::test_405_yanitinda_allow_basligi[PUT] FAILED [ 63%]
+tests/test_04_update_delete.py::test_405_yanitinda_allow_basligi[PATCH] FAILED [ 63%]
+tests/test_04_update_delete.py::test_405_yanitinda_allow_basligi[DELETE] FAILED [ 64%]
+tests/test_04_update_delete.py::test_put_eksik_alan_guncellemez[firstname] PASSED [ 65%]
+tests/test_04_update_delete.py::test_put_eksik_alan_guncellemez[lastname] PASSED [ 66%]
+tests/test_04_update_delete.py::test_put_eksik_alan_guncellemez[totalprice] PASSED [ 66%]
+tests/test_04_update_delete.py::test_put_eksik_alan_guncellemez[depositpaid] PASSED [ 67%]
+tests/test_04_update_delete.py::test_put_eksik_alan_guncellemez[bookingdates.checkin] PASSED [ 68%]
+tests/test_04_update_delete.py::test_put_eksik_alan_guncellemez[bookingdates.checkout] PASSED [ 69%]
+tests/test_04_update_delete.py::test_put_eksik_alan_guncellemez[additionalneeds] FAILED [ 69%]
+tests/test_04_update_delete.py::test_put_bookingdates_yapisi[nesne_yok] PASSED [ 70%]
+tests/test_04_update_delete.py::test_put_bookingdates_yapisi[bos_nesne] PASSED [ 71%]
+tests/test_04_update_delete.py::test_put_bookingdates_yapisi[metin] PASSED [ 72%]
+tests/test_04_update_delete.py::test_put_yanlis_tip[totalprice_abc] FAILED [ 72%]
+tests/test_04_update_delete.py::test_put_yanlis_tip[depositpaid_no] FAILED [ 73%]
+tests/test_04_update_delete.py::test_put_yanlis_tip[firstname_sayi] PASSED [ 74%]
+tests/test_04_update_delete.py::test_put_yanlis_tip[checkout_tarih_degil] FAILED [ 75%]
+tests/test_04_update_delete.py::test_put_kabul_edilen_yanlis_tip_semasi[totalprice_abc] FAILED [ 75%]
+tests/test_04_update_delete.py::test_put_kabul_edilen_yanlis_tip_semasi[depositpaid_no] PASSED [ 76%]
+tests/test_04_update_delete.py::test_put_kabul_edilen_yanlis_tip_semasi[firstname_sayi] SKIPPED [ 77%]
+tests/test_04_update_delete.py::test_put_kabul_edilen_yanlis_tip_semasi[checkout_tarih_degil] FAILED [ 77%]
+tests/test_04_update_delete.py::test_patch_kismi PASSED                  [ 78%]
+tests/test_04_update_delete.py::test_patch_tek_opsiyonel_alan[lastname] PASSED [ 79%]
+tests/test_04_update_delete.py::test_patch_tek_opsiyonel_alan[totalprice] PASSED [ 80%]
+tests/test_04_update_delete.py::test_patch_tek_opsiyonel_alan[depositpaid] PASSED [ 80%]
+tests/test_04_update_delete.py::test_patch_tek_opsiyonel_alan[additionalneeds] PASSED [ 81%]
+tests/test_04_update_delete.py::test_patch_tek_opsiyonel_alan[yalniz_checkin] FAILED [ 82%]
+tests/test_04_update_delete.py::test_patch_tek_opsiyonel_alan[yalniz_checkout] FAILED [ 83%]
+tests/test_04_update_delete.py::test_patch_dokuman_ornegi_put_yontemiyle FAILED [ 83%]
+tests/test_04_update_delete.py::test_patch_ayni_govde_patch_yontemiyle PASSED [ 84%]
+tests/test_04_update_delete.py::test_patch_xml_ve_urlencoded[xml] PASSED [ 85%]
+tests/test_04_update_delete.py::test_patch_xml_ve_urlencoded[urlencoded] FAILED [ 86%]
+tests/test_04_update_delete.py::test_patch_yetkisiz PASSED               [ 86%]
+tests/test_04_update_delete.py::test_patch_yanlis_tip FAILED             [ 87%]
+tests/test_04_update_delete.py::test_patch_kabul_edilen_gecersiz_deger_semasi FAILED [ 88%]
+tests/test_04_update_delete.py::test_patch_diger_yanlis_tipler[depositpaid_no] FAILED [ 88%]
+tests/test_04_update_delete.py::test_patch_diger_yanlis_tipler[lastname_sayi] FAILED [ 89%]
+tests/test_04_update_delete.py::test_patch_diger_yanlis_tipler[checkin_tarih_degil] FAILED [ 90%]
+tests/test_04_update_delete.py::test_patch_diger_yanlis_tipler[bookingdates_metin] FAILED [ 91%]
+tests/test_04_update_delete.py::test_patch_kabul_edilen_diger_tipler_semasi[depositpaid_no] PASSED [ 91%]
+tests/test_04_update_delete.py::test_patch_kabul_edilen_diger_tipler_semasi[lastname_sayi] FAILED [ 92%]
+tests/test_04_update_delete.py::test_patch_kabul_edilen_diger_tipler_semasi[checkin_tarih_degil] FAILED [ 93%]
+tests/test_04_update_delete.py::test_patch_kabul_edilen_diger_tipler_semasi[bookingdates_metin] FAILED [ 94%]
+tests/test_04_update_delete.py::test_patch_olmayan_id_404 FAILED         [ 94%]
+tests/test_04_update_delete.py::test_delete_token PASSED                 [ 95%]
+tests/test_04_update_delete.py::test_delete_basic_auth PASSED            [ 96%]
+tests/test_04_update_delete.py::test_delete_yetkisiz PASSED              [ 97%]
+tests/test_04_update_delete.py::test_yetkisiz_silme_kaydi_silmez[yetki_yok] PASSED [ 97%]
+tests/test_04_update_delete.py::test_yetkisiz_silme_kaydi_silmez[gecersiz_token] PASSED [ 98%]
+tests/test_04_update_delete.py::test_yetkisiz_silme_kaydi_silmez[gecersiz_basic] PASSED [ 99%]
+tests/test_04_update_delete.py::test_delete_olmayan_id_404 FAILED        [100%]
+
+=================================== FAILURES ===================================
+_________________ test_auth_basarisiz_giris_4xx[yanlis_sifre] __________________
+tests/test_01_ping_auth.py:82: in test_auth_basarisiz_giris_4xx
+    assert 400 <= r.status_code < 500, f"Başarısız kimlik doğrulama HTTP {r.status_code} döndü: {r.text[:100]!r}"
+E   AssertionError: Başarısız kimlik doğrulama HTTP 200 döndü: '{"reason":"Bad credentials"}'
+E   assert 400 <= 200
+E    +  where 200 = <Response [200]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /auth
+    İstek başlıkları: {'Accept': '*/*', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"username": "admin", "password": "***"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"reason":"Bad credentials"}
+___________________ test_auth_basarisiz_giris_4xx[bos_govde] ___________________
+tests/test_01_ping_auth.py:82: in test_auth_basarisiz_giris_4xx
+    assert 400 <= r.status_code < 500, f"Başarısız kimlik doğrulama HTTP {r.status_code} döndü: {r.text[:100]!r}"
+E   AssertionError: Başarısız kimlik doğrulama HTTP 200 döndü: '{"reason":"Bad credentials"}'
+E   assert 400 <= 200
+E    +  where 200 = <Response [200]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /auth
+    İstek başlıkları: {'Accept': '*/*', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"reason":"Bad credentials"}
+_________________ test_checkin_filtresi_sinir_degerleri[esit] __________________
+tests/test_02_get_booking.py:123: in test_checkin_filtresi_sinir_degerleri
+    assert dondu == donmeli, f"checkin={tarih} olan kayıt {'dönmedi' if donmeli else 'döndü'} (filtre {CHECKIN_SINIRI}, doküman: >=)"
+E   AssertionError: checkin=2035-05-10 olan kayıt dönmedi (filtre 2035-05-10, doküman: >=)
+E   assert False == True
+--------------------------------- HTTP kanıtı ----------------------------------
+NOT: Kayıt id=310, checkin=2035-05-10; filtre checkin=2035-05-10
+[1] GET /booking?checkin=2035-05-10
+    İstek başlıkları: {'Accept': '*/*'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : [{"bookingid":311}]
+_____________ test_checkout_filtresi_sinir_degerleri[bir_gun_once] _____________
+tests/test_02_get_booking.py:135: in test_checkout_filtresi_sinir_degerleri
+    assert dondu == donmeli, f"checkout={tarih} olan kayıt {'dönmedi' if donmeli else 'döndü'} (filtre {CHECKOUT_SINIRI}, doküman: >=)"
+E   AssertionError: checkout=2036-05-31 olan kayıt döndü (filtre 2036-06-01, doküman: >=)
+E   assert True == False
+--------------------------------- HTTP kanıtı ----------------------------------
+NOT: Kayıt id=312, checkout=2036-05-31; filtre checkout=2036-06-01
+[1] GET /booking?checkout=2036-06-01
+    İstek başlıkları: {'Accept': '*/*'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : [{"bookingid":1},{"bookingid":2},{"bookingid":3},{"bookingid":4},{"bookingid":5},{"bookingid":6},{"bookingid":7},{"bookingid":8},{"bookingid":9},{"bookingid":10},{"bookingid":299},{"bookingid":300},{"bookingid":301},{"bookingid":302},{"bookingid":303},{"bookingid":304},{"bookingid":305},{"bookingid":306},{"bookingid":307},{"bookingid":308},{"bookingid":309},{"bookingid":310},{"bookingid":311},{"bookingid":312},{"bookingid":313}]
+____________ test_checkout_filtresi_sinir_degerleri[bir_gun_sonra] _____________
+tests/test_02_get_booking.py:135: in test_checkout_filtresi_sinir_degerleri
+    assert dondu == donmeli, f"checkout={tarih} olan kayıt {'dönmedi' if donmeli else 'döndü'} (filtre {CHECKOUT_SINIRI}, doküman: >=)"
+E   AssertionError: checkout=2036-06-02 olan kayıt dönmedi (filtre 2036-06-01, doküman: >=)
+E   assert False == True
+--------------------------------- HTTP kanıtı ----------------------------------
+NOT: Kayıt id=314, checkout=2036-06-02; filtre checkout=2036-06-01
+[1] GET /booking?checkout=2036-06-01
+    İstek başlıkları: {'Accept': '*/*'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : [{"bookingid":1},{"bookingid":2},{"bookingid":3},{"bookingid":4},{"bookingid":5},{"bookingid":6},{"bookingid":7},{"bookingid":8},{"bookingid":9},{"bookingid":10},{"bookingid":299},{"bookingid":300},{"bookingid":301},{"bookingid":302},{"bookingid":303},{"bookingid":304},{"bookingid":305},{"bookingid":306},{"bookingid":307},{"bookingid":308},{"bookingid":309},{"bookingid":310},{"bookingid":311},{"bookingid":312},{"bookingid":313}]
+________________________ test_checkin_checkout_birlikte ________________________
+tests/test_02_get_booking.py:153: in test_checkin_checkout_birlikte
+    assert uygun in idler and erken not in idler, \
+E   AssertionError: İki koşulu sağlayan kayıt DÖNMEDİ; checkin koşulunu sağlamayan kayıt dönmedi
+E   assert (315 in set())
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test556c2153", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2037-03-10", "checkout": "2037-03-20"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":315,"booking":{"firstname":"Jim","lastname":"Test556c2153","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2037-03-10","checkout":"2037-03-20"},"additionalneeds":"Breakfast"}}
+[2] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test9cf4471f", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2037-02-20", "checkout": "2037-03-20"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":316,"booking":{"firstname":"Jim","lastname":"Test9cf4471f","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2037-02-20","checkout":"2037-03-20"},"additionalneeds":"Breakfast"}}
+[3] GET /booking?checkin=2037-03-01&checkout=2037-03-15
+    İstek başlıkları: {'Accept': '*/*'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : []
+________________ test_gecersiz_tarih_filtresi_4xx[tarih_degil] _________________
+tests/test_02_get_booking.py:169: in test_gecersiz_tarih_filtresi_4xx
+    assert 400 <= r.status_code < 500, f"checkin={deger!r} için HTTP {r.status_code}"
+E   AssertionError: checkin='abc' için HTTP 500
+E   assert 500 < 500
+E    +  where 500 = <Response [500]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] GET /booking?checkin=abc
+    İstek başlıkları: {'Accept': '*/*'}
+    -> HTTP 500  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Internal Server Error
+________________ test_gecersiz_tarih_filtresi_4xx[farkli_bicim] ________________
+tests/test_02_get_booking.py:169: in test_gecersiz_tarih_filtresi_4xx
+    assert 400 <= r.status_code < 500, f"checkin={deger!r} için HTTP {r.status_code}"
+E   AssertionError: checkin='10-05-2035' için HTTP 200
+E   assert 400 <= 200
+E    +  where 200 = <Response [200]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] GET /booking?checkin=10-05-2035
+    İstek başlıkları: {'Accept': '*/*'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : [{"bookingid":312},{"bookingid":313},{"bookingid":314},{"bookingid":315},{"bookingid":316}]
+____________ test_gecersiz_tarih_filtresi_4xx[takvimde_olmayan_gun] ____________
+tests/test_02_get_booking.py:169: in test_gecersiz_tarih_filtresi_4xx
+    assert 400 <= r.status_code < 500, f"checkin={deger!r} için HTTP {r.status_code}"
+E   AssertionError: checkin='2035-02-30' için HTTP 200
+E   assert 400 <= 200
+E    +  where 200 = <Response [200]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] GET /booking?checkin=2035-02-30
+    İstek başlıkları: {'Accept': '*/*'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : [{"bookingid":309},{"bookingid":310},{"bookingid":311},{"bookingid":312},{"bookingid":313},{"bookingid":314},{"bookingid":315},{"bookingid":316}]
+_________________________ test_yanit_content_type[xml] _________________________
+tests/test_02_get_booking.py:210: in test_yanit_content_type
+    assert icerik_turu(r) in kabul_edilenler, f"Accept: {accept} -> Content-Type: {r.headers.get('Content-Type')!r}"
+E   AssertionError: Accept: application/xml -> Content-Type: 'text/html; charset=utf-8'
+E   assert 'text/html' in {'application/xml', 'text/xml'}
+E    +  where 'text/html' = icerik_turu(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testae654ef2", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":320,"booking":{"firstname":"Jim","lastname":"Testae654ef2","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] GET /booking/320
+    İstek başlıkları: {'Accept': 'application/xml'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'text/html; charset=utf-8'}
+    Yanıt gövdesi  : <?xml version='1.0'?>
+<booking>
+    <firstname>Jim</firstname>
+    <lastname>Testae654ef2</lastname>
+    <totalprice>111</totalprice>
+    <depositpaid>true</depositpaid>
+    <bookingdates>
+        <checkin>2018-01-01</checkin>
+        <checkout>2019-01-01</checkout>
+    </bookingdates>
+    <additionalneeds>Breakfast</additionalneeds>
+</booking>
+_________________________ test_rezervasyon_urlencoded __________________________
+tests/test_02_get_booking.py:223: in test_rezervasyon_urlencoded
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: firstname alanı yok; lastname alanı yok; totalprice alanı yok; depositpaid alanı yok; bookingdates.checkin alanı yok; bookingdates.checkout alanı yok; additionalneeds alanı yok; firstname: beklenen 'Jim', gelen '<yok>'; lastname: beklenen 'Testcb471173', gelen '<yok>'; totalprice: beklenen '111', gelen '<yok>'; depositpaid: beklenen 'true', gelen '<yok>'; bookingdates.checkin: beklenen '2018-01-01', gelen '<yok>'; bookingdates.checkout: beklenen '2019-01-01', gelen '<yok>'; additionalneeds: beklenen 'Breakfast', gelen '<yok>'
+E   assert not ['firstname alanı yok', 'lastname alanı yok', 'totalprice alanı yok', 'depositpaid alanı yok', 'bookingdates.checkin alanı yok', 'bookingdates.checkout alanı yok', ...]
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testcb471173", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":321,"booking":{"firstname":"Jim","lastname":"Testcb471173","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] GET /booking/321
+    İstek başlıkları: {'Accept': 'application/x-www-form-urlencoded'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'text/html; charset=utf-8'}
+    Yanıt gövdesi  : formurlencoded is not a function
+__________________________ test_desteklenmeyen_accept __________________________
+tests/test_02_get_booking.py:253: in test_desteklenmeyen_accept
+    assert uygun, f"HTTP {r.status_code}, Content-Type {r.headers.get('Content-Type')!r}"
+E   AssertionError: HTTP 418, Content-Type 'text/plain; charset=utf-8'
+E   assert False
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testbb684a68", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":323,"booking":{"firstname":"Jim","lastname":"Testbb684a68","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] GET /booking/323
+    İstek başlıkları: {'Accept': 'text/html'}
+    -> HTTP 418  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : I'm a Teapot
+_______________________ test_olusturma_content_type[xml] _______________________
+tests/test_03_create_booking.py:111: in test_olusturma_content_type
+    assert icerik_turu(r) in kabul_edilenler, f"Content-Type: {r.headers.get('Content-Type')!r}"
+E   AssertionError: Content-Type: 'text/html; charset=utf-8'
+E   assert 'text/html' in {'application/xml', 'text/xml'}
+E    +  where 'text/html' = icerik_turu(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/xml', 'Content-Type': 'text/xml'}
+    İstek gövdesi  : <booking><firstname>Jim</firstname><lastname>Testb6de1530</lastname><totalprice>111</totalprice><depositpaid>true</depositpaid><bookingdates><checkin>2018-01-01</checkin><checkout>2019-01-01</checkout></bookingdates><additionalneeds>Breakfast</additionalneeds></booking>
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'text/html; charset=utf-8'}
+    Yanıt gövdesi  : <?xml version='1.0'?>
+<created-booking>
+    <bookingid>328</bookingid>
+    <booking>
+        <firstname>Jim</firstname>
+        <lastname>Testb6de1530</lastname>
+        <totalprice>111</totalprice>
+        <depositpaid>true</depositpaid>
+        <bookingdates>
+            <checkin>2018-01-01</checkin>
+            <checkout>2019-01-01</checkout>
+        </bookingdates>
+        <additionalneeds>Breakfast</additionalneeds>
+    </booking>
+</created-booking>
+__________________________ test_ondalikli_totalprice ___________________________
+tests/test_03_create_booking.py:125: in test_ondalikli_totalprice
+    assert veri["booking"].get("totalprice") == 111.5 and kaydedilen == 111.5, \
+E   AssertionError: Yanıttaki totalprice=111, GET ile okunan=111
+E   assert (111 == 111.5)
+E    +  where 111 = <built-in method get of dict object at 0x10be39c80>('totalprice')
+E    +    where <built-in method get of dict object at 0x10be39c80> = {'firstname': 'Jim', 'lastname': 'Test504d226a', 'totalprice': 111, 'depositpaid': True, ...}.get
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test504d226a", "totalprice": 111.5, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":329,"booking":{"firstname":"Jim","lastname":"Test504d226a","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] GET /booking/329   (sonraki GET ile okuma)
+    İstek başlıkları: {'Accept': 'application/json'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Test504d226a","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+__________________________ test_additionalneeds_eksik __________________________
+tests/test_03_create_booking.py:149: in test_additionalneeds_eksik
+    assert not basarili_mi(r), f"Dokümanda zorunlu görünen alan olmadan kayıt oluşturuldu (HTTP {r.status_code})"
+E   AssertionError: Dokümanda zorunlu görünen alan olmadan kayıt oluşturuldu (HTTP 200)
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test1d95d984", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":330,"booking":{"firstname":"Jim","lastname":"Test1d95d984","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"}}}
+_________________________ test_eksik_zorunlu_alan_4xx __________________________
+tests/test_03_create_booking.py:159: in test_eksik_zorunlu_alan_4xx
+    assert 400 <= r.status_code < 500, f"HTTP {r.status_code}"
+E   AssertionError: HTTP 500
+E   assert 500 < 500
+E    +  where 500 = <Response [500]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"lastname": "Testba57cd03", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 500  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Internal Server Error
+______________________________ test_bos_govde_4xx ______________________________
+tests/test_03_create_booking.py:167: in test_bos_govde_4xx
+    assert 400 <= r.status_code < 500, f"HTTP {r.status_code}"
+E   AssertionError: HTTP 500
+E   assert 500 < 500
+E    +  where 500 = <Response [500]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {}
+    -> HTTP 500  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Internal Server Error
+__________________________ test_totalprice_yanlis_tip __________________________
+tests/test_03_create_booking.py:176: in test_totalprice_yanlis_tip
+    assert not basarili_mi(r), _red_mesaji(r, "totalprice")
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıttaki totalprice = None
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test9cb3527b", "totalprice": "abc", "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":331,"booking":{"firstname":"Jim","lastname":"Test9cb3527b","totalprice":null,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+_________________________ test_depositpaid_yanlis_tip __________________________
+tests/test_03_create_booking.py:184: in test_depositpaid_yanlis_tip
+    assert not basarili_mi(r), _red_mesaji(r, "depositpaid")
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıttaki depositpaid = True
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test18ba5a46", "totalprice": 111, "depositpaid": "no", "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":332,"booking":{"firstname":"Jim","lastname":"Test18ba5a46","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+______________________ test_gecersiz_checkin[tarih_degil] ______________________
+tests/test_03_create_booking.py:197: in test_gecersiz_checkin
+    assert not basarili_mi(r), _red_mesaji(r, "bookingdates.checkin")
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıttaki bookingdates.checkin = '0NaN-aN-aN'
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test00c21cf0", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "not-a-date", "checkout": "2019-03-15"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":333,"booking":{"firstname":"Jim","lastname":"Test00c21cf0","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"2019-03-15"},"additionalneeds":"Breakfast"}}
+_________________ test_gecersiz_checkin[takvimde_olmayan_gun] __________________
+tests/test_03_create_booking.py:197: in test_gecersiz_checkin
+    assert not basarili_mi(r), _red_mesaji(r, "bookingdates.checkin")
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıttaki bookingdates.checkin = '2019-03-02'
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test2c63fd08", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2019-02-30", "checkout": "2019-03-15"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":334,"booking":{"firstname":"Jim","lastname":"Test2c63fd08","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2019-03-02","checkout":"2019-03-15"},"additionalneeds":"Breakfast"}}
+___________ test_kabul_edilen_gecersiz_deger_semasi[totalprice_abc] ____________
+tests/test_03_create_booking.py:226: in test_kabul_edilen_gecersiz_deger_semasi
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: POST yanıtı booking.totalprice Number değil/yok: None; GET totalprice Number değil/yok: None
+E   assert not ['POST yanıtı booking.totalprice Number değil/yok: None', 'GET totalprice Number değil/yok: None']
+--------------------------------- HTTP kanıtı ----------------------------------
+NOT: Gönderilen: {'totalprice': 'abc'} -> kaydedilen (GET): {'firstname': 'Jim', 'lastname': 'Testdcf7a71e', 'totalprice': None, 'depositpaid': True, 'bookingdates.checkin': '2018-01-01', 'bookingdates.checkout': '2019-01-01', 'additionalneeds': 'Breakfast'}
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testdcf7a71e", "totalprice": "abc", "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":335,"booking":{"firstname":"Jim","lastname":"Testdcf7a71e","totalprice":null,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] GET /booking/335   (sonraki GET ile okuma)
+    İstek başlıkları: {'Accept': 'application/json'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Testdcf7a71e","totalprice":null,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+_________ test_kabul_edilen_gecersiz_deger_semasi[checkin_tarih_degil] _________
+tests/test_03_create_booking.py:226: in test_kabul_edilen_gecersiz_deger_semasi
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: POST yanıtı booking.bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'; GET bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'
+E   assert not ["POST yanıtı booking.bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'", "GET bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'"]
+--------------------------------- HTTP kanıtı ----------------------------------
+NOT: Gönderilen: {'bookingdates': {'checkin': 'not-a-date', 'checkout': '2019-03-15'}} -> kaydedilen (GET): {'firstname': 'Jim', 'lastname': 'Testa30f6459', 'totalprice': 111, 'depositpaid': True, 'bookingdates.checkin': '0NaN-aN-aN', 'bookingdates.checkout': '2019-03-15', 'additionalneeds': 'Breakfast'}
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testa30f6459", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "not-a-date", "checkout": "2019-03-15"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":337,"booking":{"firstname":"Jim","lastname":"Testa30f6459","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"2019-03-15"},"additionalneeds":"Breakfast"}}
+[2] GET /booking/337   (sonraki GET ile okuma)
+    İstek başlıkları: {'Accept': 'application/json'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Testa30f6459","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"2019-03-15"},"additionalneeds":"Breakfast"}
+________ test_kabul_edilen_gecersiz_deger_semasi[additionalneeds_sayi] _________
+tests/test_03_create_booking.py:226: in test_kabul_edilen_gecersiz_deger_semasi
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: POST yanıtı booking.additionalneeds String değil/yok: 123; GET additionalneeds String değil/yok: 123
+E   assert not ['POST yanıtı booking.additionalneeds String değil/yok: 123', 'GET additionalneeds String değil/yok: 123']
+--------------------------------- HTTP kanıtı ----------------------------------
+NOT: Gönderilen: {'additionalneeds': 123} -> kaydedilen (GET): {'firstname': 'Jim', 'lastname': 'Test85880a60', 'totalprice': 111, 'depositpaid': True, 'bookingdates.checkin': '2018-01-01', 'bookingdates.checkout': '2019-01-01', 'additionalneeds': 123}
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test85880a60", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": 123}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":339,"booking":{"firstname":"Jim","lastname":"Test85880a60","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":123}}
+[2] GET /booking/339   (sonraki GET ile okuma)
+    İstek başlıkları: {'Accept': 'application/json'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Test85880a60","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":123}
+________ test_kabul_edilen_gecersiz_deger_semasi[checkout_tarih_degil] _________
+tests/test_03_create_booking.py:226: in test_kabul_edilen_gecersiz_deger_semasi
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: POST yanıtı booking.bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'; GET bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'
+E   assert not ["POST yanıtı booking.bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'", "GET bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'"]
+--------------------------------- HTTP kanıtı ----------------------------------
+NOT: Gönderilen: {'bookingdates': {'checkin': '2019-01-01', 'checkout': 'not-a-date'}} -> kaydedilen (GET): {'firstname': 'Jim', 'lastname': 'Testa7d88ed4', 'totalprice': 111, 'depositpaid': True, 'bookingdates.checkin': '2019-01-01', 'bookingdates.checkout': '0NaN-aN-aN', 'additionalneeds': 'Breakfast'}
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testa7d88ed4", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2019-01-01", "checkout": "not-a-date"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":340,"booking":{"firstname":"Jim","lastname":"Testa7d88ed4","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2019-01-01","checkout":"0NaN-aN-aN"},"additionalneeds":"Breakfast"}}
+[2] GET /booking/340   (sonraki GET ile okuma)
+    İstek başlıkları: {'Accept': 'application/json'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Testa7d88ed4","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2019-01-01","checkout":"0NaN-aN-aN"},"additionalneeds":"Breakfast"}
+________________________ test_checkout_checkinden_once _________________________
+tests/test_03_create_booking.py:234: in test_checkout_checkinden_once
+    assert 400 <= r.status_code < 500, f"HTTP {r.status_code}"
+E   AssertionError: HTTP 200
+E   assert 400 <= 200
+E    +  where 200 = <Response [200]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test97ad762a", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2019-01-10", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":341,"booking":{"firstname":"Jim","lastname":"Test97ad762a","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2019-01-10","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+_____________ test_diger_alanlar_yanlis_tip[additionalneeds_sayi] ______________
+tests/test_03_create_booking.py:268: in test_diger_alanlar_yanlis_tip
+    assert not basarili_mi(r), _red_mesaji(r, alan)
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıttaki additionalneeds = 123
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testdbf43b45", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": 123}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":342,"booking":{"firstname":"Jim","lastname":"Testdbf43b45","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":123}}
+_____________ test_diger_alanlar_yanlis_tip[checkout_tarih_degil] ______________
+tests/test_03_create_booking.py:268: in test_diger_alanlar_yanlis_tip
+    assert not basarili_mi(r), _red_mesaji(r, alan)
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıttaki bookingdates.checkout = '0NaN-aN-aN'
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test3ce2eebc", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2019-01-01", "checkout": "not-a-date"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":343,"booking":{"firstname":"Jim","lastname":"Test3ce2eebc","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2019-01-01","checkout":"0NaN-aN-aN"},"additionalneeds":"Breakfast"}}
+________________ test_yanlis_tip_durum_kodu_4xx[firstname_sayi] ________________
+tests/test_03_create_booking.py:283: in test_yanlis_tip_durum_kodu_4xx
+    assert 400 <= r.status_code < 500, f"HTTP {r.status_code}"
+E   AssertionError: HTTP 500
+E   assert 500 < 500
+E    +  where 500 = <Response [500]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": 123, "lastname": "Test55b43c16", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 500  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Internal Server Error
+________________ test_yanlis_tip_durum_kodu_4xx[lastname_dizi] _________________
+tests/test_03_create_booking.py:283: in test_yanlis_tip_durum_kodu_4xx
+    assert 400 <= r.status_code < 500, f"HTTP {r.status_code}"
+E   AssertionError: HTTP 500
+E   assert 500 < 500
+E    +  where 500 = <Response [500]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": ["Brown"], "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 500  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Internal Server Error
+_____________ test_yanlis_tip_durum_kodu_4xx[additionalneeds_sayi] _____________
+tests/test_03_create_booking.py:283: in test_yanlis_tip_durum_kodu_4xx
+    assert 400 <= r.status_code < 500, f"HTTP {r.status_code}"
+E   AssertionError: HTTP 200
+E   assert 400 <= 200
+E    +  where 200 = <Response [200]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testb813a9e6", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": 123}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":344,"booking":{"firstname":"Jim","lastname":"Testb813a9e6","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":123}}
+_____________ test_yanlis_tip_durum_kodu_4xx[checkout_tarih_degil] _____________
+tests/test_03_create_booking.py:283: in test_yanlis_tip_durum_kodu_4xx
+    assert 400 <= r.status_code < 500, f"HTTP {r.status_code}"
+E   AssertionError: HTTP 200
+E   assert 400 <= 200
+E    +  where 200 = <Response [200]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testf99d70e6", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2019-01-01", "checkout": "not-a-date"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":345,"booking":{"firstname":"Jim","lastname":"Testf99d70e6","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2019-01-01","checkout":"0NaN-aN-aN"},"additionalneeds":"Breakfast"}}
+_______________________ test_put_xml_ve_urlencoded[xml] ________________________
+tests/test_04_update_delete.py:93: in test_put_xml_ve_urlencoded
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: depositpaid: beklenen 'false', gelen 'true'
+E   assert not ["depositpaid: beklenen 'false', gelen 'true'"]
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test752e4383", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":348,"booking":{"firstname":"Jim","lastname":"Test752e4383","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PUT /booking/348
+    İstek başlıkları: {'Accept': 'application/xml', 'Content-Type': 'text/xml', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : <booking><firstname>James</firstname><lastname>Test3a2ef4c5</lastname><totalprice>222</totalprice><depositpaid>false</depositpaid><bookingdates><checkin>2020-02-02</checkin><checkout>2020-02-05</checkout></bookingdates><additionalneeds>Lunch</additionalneeds></booking>
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'text/html; charset=utf-8'}
+    Yanıt gövdesi  : <?xml version='1.0'?>
+<booking>
+    <firstname>James</firstname>
+    <lastname>Test3a2ef4c5</lastname>
+    <totalprice>222</totalprice>
+    <depositpaid>true</depositpaid>
+    <bookingdates>
+        <checkin>2020-02-02</checkin>
+        <checkout>2020-02-05</checkout>
+    </bookingdates>
+    <additionalneeds>Lunch</additionalneeds>
+</booking>
+____________________ test_put_xml_ve_urlencoded[urlencoded] ____________________
+tests/test_04_update_delete.py:93: in test_put_xml_ve_urlencoded
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: firstname alanı yok; lastname alanı yok; totalprice alanı yok; depositpaid alanı yok; bookingdates.checkin alanı yok; bookingdates.checkout alanı yok; additionalneeds alanı yok; firstname: beklenen 'James', gelen '<yok>'; lastname: beklenen 'Test50e4084a', gelen '<yok>'; totalprice: beklenen '222', gelen '<yok>'; depositpaid: beklenen 'false', gelen '<yok>'; bookingdates.checkin: beklenen '2020-02-02', gelen '<yok>'; bookingdates.checkout: beklenen '2020-02-05', gelen '<yok>'; additionalneeds: beklenen 'Lunch', gelen '<yok>'
+E   assert not ['firstname alanı yok', 'lastname alanı yok', 'totalprice alanı yok', 'depositpaid alanı yok', 'bookingdates.checkin alanı yok', 'bookingdates.checkout alanı yok', ...]
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testd092bae9", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":349,"booking":{"firstname":"Jim","lastname":"Testd092bae9","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PUT /booking/349
+    İstek başlıkları: {'Accept': 'application/x-www-form-urlencoded', 'Content-Type': 'application/x-www-form-urlencoded', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : firstname=James&lastname=Test50e4084a&totalprice=222&depositpaid=false&bookingdates%5Bcheckin%5D=2020-02-02&bookingdates%5Bcheckout%5D=2020-02-05&additionalneeds=Lunch
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'text/html; charset=utf-8'}
+    Yanıt gövdesi  : formurlencoded is not a function
+___________________________ test_put_olmayan_id_404 ____________________________
+tests/test_04_update_delete.py:138: in test_put_olmayan_id_404
+    assert r.status_code == 404, f"HTTP {r.status_code}"
+E   AssertionError: HTTP 405
+E   assert 405 == 404
+E    +  where 405 = <Response [405]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test850a40d2", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":356,"booking":{"firstname":"Jim","lastname":"Test850a40d2","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] DELETE /booking/356   (hazırlık: kaydı silerek bulunmayan ID elde etme)
+    İstek başlıkları: {'Accept': '*/*', 'Authorization': 'Basic ***'}
+    -> HTTP 201  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Created
+[3] PUT /booking/356
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test03d5049b", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 405  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Method Not Allowed
+____________________ test_405_yanitinda_allow_basligi[PUT] _____________________
+tests/test_04_update_delete.py:151: in test_405_yanitinda_allow_basligi
+    assert "Allow" in r.headers, "405 yanıtında Allow başlığı yok"
+E   AssertionError: 405 yanıtında Allow başlığı yok
+E   assert 'Allow' in {'X-Powered-By': 'Express', 'Content-Type': 'text/plain; charset=utf-8', 'Content-Length': '18', 'ETag': 'W/"12-UGJMK66P4abaBlq0vKHJaCKuGCA"', 'Date': 'Wed, 25 Nov 2026 14:43:50 GMT', 'Connection': 'keep-alive', 'Keep-Alive': 'timeout=5'}
+E    +  where {'X-Powered-By': 'Express', 'Content-Type': 'text/plain; charset=utf-8', 'Content-Length': '18', 'ETag': 'W/"12-UGJMK66P4abaBlq0vKHJaCKuGCA"', 'Date': 'Wed, 25 Nov 2026 14:43:50 GMT', 'Connection': 'keep-alive', 'Keep-Alive': 'timeout=5'} = <Response [405]>.headers
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testcf144b84", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":357,"booking":{"firstname":"Jim","lastname":"Testcf144b84","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] DELETE /booking/357   (hazırlık: kaydı silerek bulunmayan ID elde etme)
+    İstek başlıkları: {'Accept': '*/*', 'Authorization': 'Basic ***'}
+    -> HTTP 201  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Created
+[3] PUT /booking/357
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testf3a4ee94", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 405  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Method Not Allowed
+___________________ test_405_yanitinda_allow_basligi[PATCH] ____________________
+tests/test_04_update_delete.py:151: in test_405_yanitinda_allow_basligi
+    assert "Allow" in r.headers, "405 yanıtında Allow başlığı yok"
+E   AssertionError: 405 yanıtında Allow başlığı yok
+E   assert 'Allow' in {'X-Powered-By': 'Express', 'Content-Type': 'text/plain; charset=utf-8', 'Content-Length': '18', 'ETag': 'W/"12-UGJMK66P4abaBlq0vKHJaCKuGCA"', 'Date': 'Wed, 25 Nov 2026 14:43:50 GMT', 'Connection': 'keep-alive', 'Keep-Alive': 'timeout=5'}
+E    +  where {'X-Powered-By': 'Express', 'Content-Type': 'text/plain; charset=utf-8', 'Content-Length': '18', 'ETag': 'W/"12-UGJMK66P4abaBlq0vKHJaCKuGCA"', 'Date': 'Wed, 25 Nov 2026 14:43:50 GMT', 'Connection': 'keep-alive', 'Keep-Alive': 'timeout=5'} = <Response [405]>.headers
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test6b8cab4c", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":358,"booking":{"firstname":"Jim","lastname":"Test6b8cab4c","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] DELETE /booking/358   (hazırlık: kaydı silerek bulunmayan ID elde etme)
+    İstek başlıkları: {'Accept': '*/*', 'Authorization': 'Basic ***'}
+    -> HTTP 201  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Created
+[3] PATCH /booking/358
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"firstname": "X"}
+    -> HTTP 405  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Method Not Allowed
+___________________ test_405_yanitinda_allow_basligi[DELETE] ___________________
+tests/test_04_update_delete.py:151: in test_405_yanitinda_allow_basligi
+    assert "Allow" in r.headers, "405 yanıtında Allow başlığı yok"
+E   AssertionError: 405 yanıtında Allow başlığı yok
+E   assert 'Allow' in {'X-Powered-By': 'Express', 'Content-Type': 'text/plain; charset=utf-8', 'Content-Length': '18', 'ETag': 'W/"12-UGJMK66P4abaBlq0vKHJaCKuGCA"', 'Date': 'Wed, 25 Nov 2026 14:43:50 GMT', 'Connection': 'keep-alive', 'Keep-Alive': 'timeout=5'}
+E    +  where {'X-Powered-By': 'Express', 'Content-Type': 'text/plain; charset=utf-8', 'Content-Length': '18', 'ETag': 'W/"12-UGJMK66P4abaBlq0vKHJaCKuGCA"', 'Date': 'Wed, 25 Nov 2026 14:43:50 GMT', 'Connection': 'keep-alive', 'Keep-Alive': 'timeout=5'} = <Response [405]>.headers
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test8881c0ee", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":359,"booking":{"firstname":"Jim","lastname":"Test8881c0ee","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] DELETE /booking/359   (hazırlık: kaydı silerek bulunmayan ID elde etme)
+    İstek başlıkları: {'Accept': '*/*', 'Authorization': 'Basic ***'}
+    -> HTTP 201  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Created
+[3] DELETE /booking/359
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    -> HTTP 405  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Method Not Allowed
+_______________ test_put_eksik_alan_guncellemez[additionalneeds] _______________
+tests/test_04_update_delete.py:163: in test_put_eksik_alan_guncellemez
+    assert not basarili_mi(r), f"'{alan}' olmadan PUT başarılı oldu (HTTP {r.status_code})"
+E   AssertionError: 'additionalneeds' olmadan PUT başarılı oldu (HTTP 200)
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testf3fa6f4b", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":366,"booking":{"firstname":"Jim","lastname":"Testf3fa6f4b","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PUT /booking/366
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"firstname": "James", "lastname": "Test8841d3ab", "totalprice": 222, "depositpaid": false, "bookingdates": {"checkin": "2020-02-02", "checkout": "2020-02-05"}}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"James","lastname":"Test8841d3ab","totalprice":222,"depositpaid":false,"bookingdates":{"checkin":"2020-02-02","checkout":"2020-02-05"},"additionalneeds":"Breakfast"}
+_____________________ test_put_yanlis_tip[totalprice_abc] ______________________
+tests/test_04_update_delete.py:215: in test_put_yanlis_tip
+    assert not basarili_mi(r), f"Değer kabul edildi (HTTP {r.status_code}); yanıt: {r.text[:200]}"
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıt: {"firstname":"James","lastname":"Testca817d1f","totalprice":null,"depositpaid":false,"bookingdates":{"checkin":"2020-02-02","checkout":"2020-02-05"},"additionalneeds":"Lunch"}
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test3ab89389", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":370,"booking":{"firstname":"Jim","lastname":"Test3ab89389","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PUT /booking/370
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"firstname": "James", "lastname": "Testca817d1f", "totalprice": "abc", "depositpaid": false, "bookingdates": {"checkin": "2020-02-02", "checkout": "2020-02-05"}, "additionalneeds": "Lunch"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"James","lastname":"Testca817d1f","totalprice":null,"depositpaid":false,"bookingdates":{"checkin":"2020-02-02","checkout":"2020-02-05"},"additionalneeds":"Lunch"}
+_____________________ test_put_yanlis_tip[depositpaid_no] ______________________
+tests/test_04_update_delete.py:215: in test_put_yanlis_tip
+    assert not basarili_mi(r), f"Değer kabul edildi (HTTP {r.status_code}); yanıt: {r.text[:200]}"
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıt: {"firstname":"James","lastname":"Test3b5f55b1","totalprice":222,"depositpaid":true,"bookingdates":{"checkin":"2020-02-02","checkout":"2020-02-05"},"additionalneeds":"Lunch"}
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test7ff0bd7d", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":371,"booking":{"firstname":"Jim","lastname":"Test7ff0bd7d","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PUT /booking/371
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"firstname": "James", "lastname": "Test3b5f55b1", "totalprice": 222, "depositpaid": "no", "bookingdates": {"checkin": "2020-02-02", "checkout": "2020-02-05"}, "additionalneeds": "Lunch"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"James","lastname":"Test3b5f55b1","totalprice":222,"depositpaid":true,"bookingdates":{"checkin":"2020-02-02","checkout":"2020-02-05"},"additionalneeds":"Lunch"}
+__________________ test_put_yanlis_tip[checkout_tarih_degil] ___________________
+tests/test_04_update_delete.py:215: in test_put_yanlis_tip
+    assert not basarili_mi(r), f"Değer kabul edildi (HTTP {r.status_code}); yanıt: {r.text[:200]}"
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıt: {"firstname":"James","lastname":"Testb0a433ea","totalprice":222,"depositpaid":false,"bookingdates":{"checkin":"2020-02-02","checkout":"0NaN-aN-aN"},"additionalneeds":"Lunch"}
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testad9eb487", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":373,"booking":{"firstname":"Jim","lastname":"Testad9eb487","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PUT /booking/373
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"firstname": "James", "lastname": "Testb0a433ea", "totalprice": 222, "depositpaid": false, "bookingdates": {"checkin": "2020-02-02", "checkout": "not-a-date"}, "additionalneeds": "Lunch"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"James","lastname":"Testb0a433ea","totalprice":222,"depositpaid":false,"bookingdates":{"checkin":"2020-02-02","checkout":"0NaN-aN-aN"},"additionalneeds":"Lunch"}
+___________ test_put_kabul_edilen_yanlis_tip_semasi[totalprice_abc] ____________
+tests/test_04_update_delete.py:231: in test_put_kabul_edilen_yanlis_tip_semasi
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: PUT yanıtı totalprice Number değil/yok: None; GET totalprice Number değil/yok: None
+E   assert not ['PUT yanıtı totalprice Number değil/yok: None', 'GET totalprice Number değil/yok: None']
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testc8fc8ff0", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":374,"booking":{"firstname":"Jim","lastname":"Testc8fc8ff0","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PUT /booking/374
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"firstname": "James", "lastname": "Test63a089f1", "totalprice": "abc", "depositpaid": false, "bookingdates": {"checkin": "2020-02-02", "checkout": "2020-02-05"}, "additionalneeds": "Lunch"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"James","lastname":"Test63a089f1","totalprice":null,"depositpaid":false,"bookingdates":{"checkin":"2020-02-02","checkout":"2020-02-05"},"additionalneeds":"Lunch"}
+[3] GET /booking/374   (işlem sonrası durum (GET))
+    İstek başlıkları: {'Accept': 'application/json'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"James","lastname":"Test63a089f1","totalprice":null,"depositpaid":false,"bookingdates":{"checkin":"2020-02-02","checkout":"2020-02-05"},"additionalneeds":"Lunch"}
+________ test_put_kabul_edilen_yanlis_tip_semasi[checkout_tarih_degil] _________
+tests/test_04_update_delete.py:231: in test_put_kabul_edilen_yanlis_tip_semasi
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: PUT yanıtı bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'; GET bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'
+E   assert not ["PUT yanıtı bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'", "GET bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'"]
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testc7c3e119", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":377,"booking":{"firstname":"Jim","lastname":"Testc7c3e119","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PUT /booking/377
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"firstname": "James", "lastname": "Testc3c90447", "totalprice": 222, "depositpaid": false, "bookingdates": {"checkin": "2020-02-02", "checkout": "not-a-date"}, "additionalneeds": "Lunch"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"James","lastname":"Testc3c90447","totalprice":222,"depositpaid":false,"bookingdates":{"checkin":"2020-02-02","checkout":"0NaN-aN-aN"},"additionalneeds":"Lunch"}
+[3] GET /booking/377   (işlem sonrası durum (GET))
+    İstek başlıkları: {'Accept': 'application/json'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"James","lastname":"Testc3c90447","totalprice":222,"depositpaid":false,"bookingdates":{"checkin":"2020-02-02","checkout":"0NaN-aN-aN"},"additionalneeds":"Lunch"}
+________________ test_patch_tek_opsiyonel_alan[yalniz_checkin] _________________
+tests/test_04_update_delete.py:264: in test_patch_tek_opsiyonel_alan
+    rezervasyonu_dogrula(json_govde(r), beklenen=beklenen)
+tests/conftest.py:214: in rezervasyonu_dogrula
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'; bookingdates.checkout: beklenen '2019-01-01', gelen '0NaN-aN-aN'
+E   assert not ["bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'", "bookingdates.checkout: beklenen '2019-01-01', gelen '0NaN-aN-aN'"]
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Teste7e404c3", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":383,"booking":{"firstname":"Jim","lastname":"Teste7e404c3","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PATCH /booking/383
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"bookingdates": {"checkin": "2018-06-01"}}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Teste7e404c3","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-06-01","checkout":"0NaN-aN-aN"},"additionalneeds":"Breakfast"}
+________________ test_patch_tek_opsiyonel_alan[yalniz_checkout] ________________
+tests/test_04_update_delete.py:264: in test_patch_tek_opsiyonel_alan
+    rezervasyonu_dogrula(json_govde(r), beklenen=beklenen)
+tests/conftest.py:214: in rezervasyonu_dogrula
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'; bookingdates.checkin: beklenen '2018-01-01', gelen '0NaN-aN-aN'
+E   assert not ["bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'", "bookingdates.checkin: beklenen '2018-01-01', gelen '0NaN-aN-aN'"]
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testcc0ae35a", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":384,"booking":{"firstname":"Jim","lastname":"Testcc0ae35a","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PATCH /booking/384
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"bookingdates": {"checkout": "2019-06-01"}}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Testcc0ae35a","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"2019-06-01"},"additionalneeds":"Breakfast"}
+___________________ test_patch_dokuman_ornegi_put_yontemiyle ___________________
+tests/test_04_update_delete.py:280: in test_patch_dokuman_ornegi_put_yontemiyle
+    assert r.status_code == 200, f"Doküman örneğindeki yöntemle (PUT) kısmi gövde HTTP {r.status_code} döndü"
+E   AssertionError: Doküman örneğindeki yöntemle (PUT) kısmi gövde HTTP 400 döndü
+E   assert 400 == 200
+E    +  where 400 = <Response [400]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+NOT: Dokümandaki örnek: curl -X PUT .../booking/1 -H 'Content-Type: application/json' -H 'Accept: application/json' -H 'Cookie: token=abc123' -d '{"firstname":"James","lastname":"Brown"}'
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test05bcbce2", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":385,"booking":{"firstname":"Jim","lastname":"Test05bcbce2","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PUT /booking/385   (doküman örneği (yöntem PUT))
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Cookie': 'token=***'}
+    İstek gövdesi  : {"firstname": "James", "lastname": "Brown"}
+    -> HTTP 400  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Bad Request
+___________________ test_patch_xml_ve_urlencoded[urlencoded] ___________________
+tests/test_04_update_delete.py:315: in test_patch_xml_ve_urlencoded
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: firstname alanı yok; lastname alanı yok; totalprice alanı yok; depositpaid alanı yok; bookingdates.checkin alanı yok; bookingdates.checkout alanı yok; additionalneeds alanı yok; firstname: beklenen 'Jim', gelen '<yok>'; lastname: beklenen 'Brown', gelen '<yok>'; totalprice: beklenen '111', gelen '<yok>'; depositpaid: beklenen 'true', gelen '<yok>'; bookingdates.checkin: beklenen '2018-01-01', gelen '<yok>'; bookingdates.checkout: beklenen '2019-01-01', gelen '<yok>'; additionalneeds: beklenen 'Breakfast', gelen '<yok>'
+E   assert not ['firstname alanı yok', 'lastname alanı yok', 'totalprice alanı yok', 'depositpaid alanı yok', 'bookingdates.checkin alanı yok', 'bookingdates.checkout alanı yok', ...]
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test2492da7b", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":388,"booking":{"firstname":"Jim","lastname":"Test2492da7b","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PATCH /booking/388
+    İstek başlıkları: {'Accept': 'application/x-www-form-urlencoded', 'Content-Type': 'application/x-www-form-urlencoded', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : firstname=Jim&lastname=Brown
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'text/html; charset=utf-8'}
+    Yanıt gövdesi  : formurlencoded is not a function
+____________________________ test_patch_yanlis_tip _____________________________
+tests/test_04_update_delete.py:333: in test_patch_yanlis_tip
+    assert not basarili_mi(r), f"Değer kabul edildi (HTTP {r.status_code}); yanıttaki totalprice = {gelen!r}"
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıttaki totalprice = None
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test4be186f2", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":390,"booking":{"firstname":"Jim","lastname":"Test4be186f2","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PATCH /booking/390
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"totalprice": "abc"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Test4be186f2","totalprice":null,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+________________ test_patch_kabul_edilen_gecersiz_deger_semasi _________________
+tests/test_04_update_delete.py:347: in test_patch_kabul_edilen_gecersiz_deger_semasi
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: PATCH yanıtı totalprice Number değil/yok: None; GET totalprice Number değil/yok: None
+E   assert not ['PATCH yanıtı totalprice Number değil/yok: None', 'GET totalprice Number değil/yok: None']
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test245aa88a", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":391,"booking":{"firstname":"Jim","lastname":"Test245aa88a","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PATCH /booking/391
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"totalprice": "abc"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Test245aa88a","totalprice":null,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+[3] GET /booking/391   (işlem sonrası durum (GET))
+    İstek başlıkları: {'Accept': 'application/json'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Test245aa88a","totalprice":null,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+________________ test_patch_diger_yanlis_tipler[depositpaid_no] ________________
+tests/test_04_update_delete.py:357: in test_patch_diger_yanlis_tipler
+    assert not basarili_mi(r), f"Değer kabul edildi (HTTP {r.status_code}); yanıt: {r.text[:200]}"
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıt: {"firstname":"Jim","lastname":"Test108ef714","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test108ef714", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":392,"booking":{"firstname":"Jim","lastname":"Test108ef714","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PATCH /booking/392
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"depositpaid": "no"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Test108ef714","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+________________ test_patch_diger_yanlis_tipler[lastname_sayi] _________________
+tests/test_04_update_delete.py:357: in test_patch_diger_yanlis_tipler
+    assert not basarili_mi(r), f"Değer kabul edildi (HTTP {r.status_code}); yanıt: {r.text[:200]}"
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıt: {"firstname":"Jim","lastname":123,"totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test9ac6e738", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":393,"booking":{"firstname":"Jim","lastname":"Test9ac6e738","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PATCH /booking/393
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"lastname": 123}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":123,"totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+_____________ test_patch_diger_yanlis_tipler[checkin_tarih_degil] ______________
+tests/test_04_update_delete.py:357: in test_patch_diger_yanlis_tipler
+    assert not basarili_mi(r), f"Değer kabul edildi (HTTP {r.status_code}); yanıt: {r.text[:200]}"
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıt: {"firstname":"Jim","lastname":"Testff80642d","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testff80642d", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":394,"booking":{"firstname":"Jim","lastname":"Testff80642d","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PATCH /booking/394
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"bookingdates": {"checkin": "not-a-date", "checkout": "2019-01-01"}}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Testff80642d","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+______________ test_patch_diger_yanlis_tipler[bookingdates_metin] ______________
+tests/test_04_update_delete.py:357: in test_patch_diger_yanlis_tipler
+    assert not basarili_mi(r), f"Değer kabul edildi (HTTP {r.status_code}); yanıt: {r.text[:200]}"
+E   AssertionError: Değer kabul edildi (HTTP 200); yanıt: {"firstname":"Jim","lastname":"Test62b54034","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"0NaN-aN-aN"},"additionalneeds":"Breakfast"}
+E   assert not True
+E    +  where True = basarili_mi(<Response [200]>)
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test62b54034", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":395,"booking":{"firstname":"Jim","lastname":"Test62b54034","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PATCH /booking/395
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"bookingdates": "2018-01-01"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Test62b54034","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"0NaN-aN-aN"},"additionalneeds":"Breakfast"}
+__________ test_patch_kabul_edilen_diger_tipler_semasi[lastname_sayi] __________
+tests/test_04_update_delete.py:372: in test_patch_kabul_edilen_diger_tipler_semasi
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: PATCH yanıtı lastname String değil/yok: 123; GET lastname String değil/yok: 123
+E   assert not ['PATCH yanıtı lastname String değil/yok: 123', 'GET lastname String değil/yok: 123']
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Testfd44c055", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":397,"booking":{"firstname":"Jim","lastname":"Testfd44c055","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PATCH /booking/397
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"lastname": 123}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":123,"totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+[3] GET /booking/397   (işlem sonrası durum (GET))
+    İstek başlıkları: {'Accept': 'application/json'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":123,"totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+_______ test_patch_kabul_edilen_diger_tipler_semasi[checkin_tarih_degil] _______
+tests/test_04_update_delete.py:372: in test_patch_kabul_edilen_diger_tipler_semasi
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: PATCH yanıtı bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'; GET bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'
+E   assert not ["PATCH yanıtı bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'", "GET bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'"]
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test811d5426", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":398,"booking":{"firstname":"Jim","lastname":"Test811d5426","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PATCH /booking/398
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"bookingdates": {"checkin": "not-a-date", "checkout": "2019-01-01"}}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Test811d5426","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+[3] GET /booking/398   (işlem sonrası durum (GET))
+    İstek başlıkları: {'Accept': 'application/json'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Test811d5426","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}
+_______ test_patch_kabul_edilen_diger_tipler_semasi[bookingdates_metin] ________
+tests/test_04_update_delete.py:372: in test_patch_kabul_edilen_diger_tipler_semasi
+    assert not hatalar, "; ".join(hatalar)
+E   AssertionError: PATCH yanıtı bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'; PATCH yanıtı bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'; GET bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'; GET bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'
+E   assert not ["PATCH yanıtı bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'", "PATCH yanıtı bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'", "GET bookingdates.checkin geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'", "GET bookingdates.checkout geçerli bir CCYY-MM-DD takvim tarihi değil: '0NaN-aN-aN'"]
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test2737d19b", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":399,"booking":{"firstname":"Jim","lastname":"Test2737d19b","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] PATCH /booking/399
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"bookingdates": "2018-01-01"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Test2737d19b","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"0NaN-aN-aN"},"additionalneeds":"Breakfast"}
+[3] GET /booking/399   (işlem sonrası durum (GET))
+    İstek başlıkları: {'Accept': 'application/json'}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"firstname":"Jim","lastname":"Test2737d19b","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"0NaN-aN-aN"},"additionalneeds":"Breakfast"}
+__________________________ test_patch_olmayan_id_404 ___________________________
+tests/test_04_update_delete.py:380: in test_patch_olmayan_id_404
+    assert r.status_code == 404, f"HTTP {r.status_code}"
+E   AssertionError: HTTP 405
+E   assert 405 == 404
+E    +  where 405 = <Response [405]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test12b22acc", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":400,"booking":{"firstname":"Jim","lastname":"Test12b22acc","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] DELETE /booking/400   (hazırlık: kaydı silerek bulunmayan ID elde etme)
+    İstek başlıkları: {'Accept': '*/*', 'Authorization': 'Basic ***'}
+    -> HTTP 201  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Created
+[3] PATCH /booking/400
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Basic ***'}
+    İstek gövdesi  : {"firstname": "X"}
+    -> HTTP 405  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Method Not Allowed
+__________________________ test_delete_olmayan_id_404 __________________________
+tests/test_04_update_delete.py:430: in test_delete_olmayan_id_404
+    assert r.status_code == 404, f"HTTP {r.status_code}"
+E   AssertionError: HTTP 405
+E   assert 405 == 404
+E    +  where 405 = <Response [405]>.status_code
+--------------------------------- HTTP kanıtı ----------------------------------
+[1] POST /booking   (hazırlık: rezervasyon oluşturma)
+    İstek başlıkları: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    İstek gövdesi  : {"firstname": "Jim", "lastname": "Test5f993f68", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}
+    -> HTTP 200  Yanıt başlıkları: {'Content-Type': 'application/json; charset=utf-8'}
+    Yanıt gövdesi  : {"bookingid":407,"booking":{"firstname":"Jim","lastname":"Test5f993f68","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}}
+[2] DELETE /booking/407   (hazırlık: kaydı silerek bulunmayan ID elde etme)
+    İstek başlıkları: {'Accept': '*/*', 'Authorization': 'Basic ***'}
+    -> HTTP 201  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Created
+[3] DELETE /booking/407
+    İstek başlıkları: {'Accept': '*/*', 'Authorization': 'Basic ***'}
+    -> HTTP 405  Yanıt başlıkları: {'Content-Type': 'text/plain; charset=utf-8'}
+    Yanıt gövdesi  : Method Not Allowed
+Sonuç dosyaları (JSON/CSV/HTML): /Users/saimeayik/Desktop/api_test/Grup21_Proje_Kodlari/sonuclar/calistirma_20261125-174349
+- Generated html report: file:///Users/saimeayik/Desktop/api_test/Grup21_Proje_Kodlari/sonuclar/calistirma_20261125-174349/test_raporu.html -
+=========================== short test summary info ============================
+SKIPPED [2] tests/test_03_create_booking.py:217: API değeri reddetti (HTTP 500); başarılı yanıt şeması kontrolü uygulanamaz
+SKIPPED [1] tests/test_04_update_delete.py:228: API değeri reddetti (HTTP 500); başarılı yanıt şeması kontrolü uygulanamaz
+FAILED tests/test_01_ping_auth.py::test_auth_basarisiz_giris_4xx[yanlis_sifre]
+FAILED tests/test_01_ping_auth.py::test_auth_basarisiz_giris_4xx[bos_govde]
+FAILED tests/test_02_get_booking.py::test_checkin_filtresi_sinir_degerleri[esit]
+FAILED tests/test_02_get_booking.py::test_checkout_filtresi_sinir_degerleri[bir_gun_once]
+FAILED tests/test_02_get_booking.py::test_checkout_filtresi_sinir_degerleri[bir_gun_sonra]
+FAILED tests/test_02_get_booking.py::test_checkin_checkout_birlikte - Asserti...
+FAILED tests/test_02_get_booking.py::test_gecersiz_tarih_filtresi_4xx[tarih_degil]
+FAILED tests/test_02_get_booking.py::test_gecersiz_tarih_filtresi_4xx[farkli_bicim]
+FAILED tests/test_02_get_booking.py::test_gecersiz_tarih_filtresi_4xx[takvimde_olmayan_gun]
+FAILED tests/test_02_get_booking.py::test_yanit_content_type[xml] - Assertion...
+FAILED tests/test_02_get_booking.py::test_rezervasyon_urlencoded - AssertionE...
+FAILED tests/test_02_get_booking.py::test_desteklenmeyen_accept - AssertionEr...
+FAILED tests/test_03_create_booking.py::test_olusturma_content_type[xml] - As...
+FAILED tests/test_03_create_booking.py::test_ondalikli_totalprice - Assertion...
+FAILED tests/test_03_create_booking.py::test_additionalneeds_eksik - Assertio...
+FAILED tests/test_03_create_booking.py::test_eksik_zorunlu_alan_4xx - Asserti...
+FAILED tests/test_03_create_booking.py::test_bos_govde_4xx - AssertionError: ...
+FAILED tests/test_03_create_booking.py::test_totalprice_yanlis_tip - Assertio...
+FAILED tests/test_03_create_booking.py::test_depositpaid_yanlis_tip - Asserti...
+FAILED tests/test_03_create_booking.py::test_gecersiz_checkin[tarih_degil] - ...
+FAILED tests/test_03_create_booking.py::test_gecersiz_checkin[takvimde_olmayan_gun]
+FAILED tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi[totalprice_abc]
+FAILED tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi[checkin_tarih_degil]
+FAILED tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi[additionalneeds_sayi]
+FAILED tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi[checkout_tarih_degil]
+FAILED tests/test_03_create_booking.py::test_checkout_checkinden_once - Asser...
+FAILED tests/test_03_create_booking.py::test_diger_alanlar_yanlis_tip[additionalneeds_sayi]
+FAILED tests/test_03_create_booking.py::test_diger_alanlar_yanlis_tip[checkout_tarih_degil]
+FAILED tests/test_03_create_booking.py::test_yanlis_tip_durum_kodu_4xx[firstname_sayi]
+FAILED tests/test_03_create_booking.py::test_yanlis_tip_durum_kodu_4xx[lastname_dizi]
+FAILED tests/test_03_create_booking.py::test_yanlis_tip_durum_kodu_4xx[additionalneeds_sayi]
+FAILED tests/test_03_create_booking.py::test_yanlis_tip_durum_kodu_4xx[checkout_tarih_degil]
+FAILED tests/test_04_update_delete.py::test_put_xml_ve_urlencoded[xml] - Asse...
+FAILED tests/test_04_update_delete.py::test_put_xml_ve_urlencoded[urlencoded]
+FAILED tests/test_04_update_delete.py::test_put_olmayan_id_404 - AssertionErr...
+FAILED tests/test_04_update_delete.py::test_405_yanitinda_allow_basligi[PUT]
+FAILED tests/test_04_update_delete.py::test_405_yanitinda_allow_basligi[PATCH]
+FAILED tests/test_04_update_delete.py::test_405_yanitinda_allow_basligi[DELETE]
+FAILED tests/test_04_update_delete.py::test_put_eksik_alan_guncellemez[additionalneeds]
+FAILED tests/test_04_update_delete.py::test_put_yanlis_tip[totalprice_abc] - ...
+FAILED tests/test_04_update_delete.py::test_put_yanlis_tip[depositpaid_no] - ...
+FAILED tests/test_04_update_delete.py::test_put_yanlis_tip[checkout_tarih_degil]
+FAILED tests/test_04_update_delete.py::test_put_kabul_edilen_yanlis_tip_semasi[totalprice_abc]
+FAILED tests/test_04_update_delete.py::test_put_kabul_edilen_yanlis_tip_semasi[checkout_tarih_degil]
+FAILED tests/test_04_update_delete.py::test_patch_tek_opsiyonel_alan[yalniz_checkin]
+FAILED tests/test_04_update_delete.py::test_patch_tek_opsiyonel_alan[yalniz_checkout]
+FAILED tests/test_04_update_delete.py::test_patch_dokuman_ornegi_put_yontemiyle
+FAILED tests/test_04_update_delete.py::test_patch_xml_ve_urlencoded[urlencoded]
+FAILED tests/test_04_update_delete.py::test_patch_yanlis_tip - AssertionError...
+FAILED tests/test_04_update_delete.py::test_patch_kabul_edilen_gecersiz_deger_semasi
+FAILED tests/test_04_update_delete.py::test_patch_diger_yanlis_tipler[depositpaid_no]
+FAILED tests/test_04_update_delete.py::test_patch_diger_yanlis_tipler[lastname_sayi]
+FAILED tests/test_04_update_delete.py::test_patch_diger_yanlis_tipler[checkin_tarih_degil]
+FAILED tests/test_04_update_delete.py::test_patch_diger_yanlis_tipler[bookingdates_metin]
+FAILED tests/test_04_update_delete.py::test_patch_kabul_edilen_diger_tipler_semasi[lastname_sayi]
+FAILED tests/test_04_update_delete.py::test_patch_kabul_edilen_diger_tipler_semasi[checkin_tarih_degil]
+FAILED tests/test_04_update_delete.py::test_patch_kabul_edilen_diger_tipler_semasi[bookingdates_metin]
+FAILED tests/test_04_update_delete.py::test_patch_olmayan_id_404 - AssertionE...
+FAILED tests/test_04_update_delete.py::test_delete_olmayan_id_404 - Assertion...
+=================== 59 failed, 74 passed, 3 skipped in 1.18s ===================

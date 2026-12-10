@@ -1,0 +1,23 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# İşletim sistemi / Office geçici dosyaları
+.DS_Store
+Thumbs.db
+~$*
+
+# Yeni test çalıştırmaları her seferinde yeni klasör üretir; depoya yalnızca
+# raporda kullanılan nihai çalıştırmalar girer.
+sonuclar/*/
+!sonuclar/calistirma_20261125-174349/
+!sonuclar/calistirma_20261125-174442/
+!sonuclar/calistirma_20261125-175410/
+!sonuclar/newman_calistirma_20261125-174359/
+!sonuclar/newman_calistirma_20261125-175412/
+
+# Node (ileride demo için gerekirse)
+node_modules/
