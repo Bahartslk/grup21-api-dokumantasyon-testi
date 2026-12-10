@@ -9,8 +9,24 @@ Testler kişiye göre değil, **konuya göre** sıralandı. Aynı özelliği ya 
 
 - Her kişi **yalnızca kendi testlerini** çalıştırır ve anlatır (sahiplik issue'lardaki dağılımla aynı).
 - Sunum için eklenen testler (TC-65…TC-76) kendi konusunun içinde gösterilir ve her seferinde **"raporda yok, sunum için ekledik"** denir. *(Değişiklik önerisi: `SUNUM_TEST_DAGILIMI.md` ek testleri kişinin rapor testlerinden sonra göstermeyi öneriyordu; bağlantı kuralı nedeniyle konuya taşındı. Ekip onayı gerekir.)*
-- Her blokta **bütün testler tek komutla** çalıştırılır; konuşmacı tabloda ⭐ işaretli testleri ayrıntılı anlatır, diğerlerini bir cümleyle geçer.
+- **Her test ayrı açılır ve ayrı çalıştırılır** (hocanın isteği). Bağlantılı testler yine arka arkaya gelir: örneğin TC-31 çalıştırılıp anlatılır, hemen ardından TC-50 çalıştırılıp ikisi karşılaştırılır. Her bloğun altında testlerin tek tek komutları sunum sırasıyla verilmiştir.
+- Konuşmacı tabloda ⭐ işaretli testleri ayrıntılı anlatır, diğerlerinde beklentiyi ve sonucu bir iki cümleyle söyler.
 - Bir bulgu bir kez ayrıntılı anlatılır; sonraki tekrarlarında "aynı hata burada da var" denir. Bu, 59 FAIL'in neden 35 bulguya karşılık geldiğini de gösterir.
+
+## Her test nasıl gösterilir
+
+Her test için aynı üç adım izlenir:
+
+1. **Testi aç.** Bloğun altındaki listede yazan dosyayı editörde (ör. VS Code) aç ve verilen satıra git. Orada testin `@pytest.mark.tc(...)` etiketi var. `id` testin numarasını, `beklenen` testin neyi beklediğini, `kaynak` bu beklentinin nereden geldiğini (doküman, dokümandan çıkarım, HTTP standardı, kalite) söyler. Bunu bir cümleyle anlat: *"Bu test şunu soruyor, beklentimiz şu."*
+2. **Çalıştır.** Listede o testin altındaki tek satırlık komutu terminalde çalıştır. Yalnızca o test çalışır.
+3. **Çıktıyı yorumla.** En alttaki özet satırı (`passed` / `failed`) ve testin **HTTP kanıtı** bölümü: gönderilen istek (yöntem, adres, gövde), gelen durum kodu (`-> HTTP …`) ve yanıt gövdesi. FAIL ise hata mesajını oku ve bulgu kodunu söyle (bulguların tamamı: `dokumantasyon/BULGULAR.md`).
+
+Notlar:
+
+- `-rA` her testin HTTP kanıtını ekrana yazdırır; PASS olan testlerde de gösterilir.
+- Ek testlerin (TC-65…TC-76) komutunda `-m ek` vardır. Bu olmadan pytest ek testi atlar ve `no tests collected (1 deselected)` yazar.
+- Parametreli bir testin yalnızca tek senaryosunu göstermek için fonksiyon adının sonuna köşeli parantezle senaryo adı eklenir, ör. `"tests/test_04_update_delete.py::test_patch_tek_opsiyonel_alan[yalniz_checkin]"`. Senaryo adları sonuç tablosundaki `TC-49/yalniz_checkin` gibi kimliklerin `/` sonrasıdır.
+- Her test kendi rezervasyonunu kendisi oluşturur; testler birbirine veri aktarmaz. Bu yüzden ayrı ayrı çalıştırmak sonucu değiştirmez.
 
 ## Akış özeti
 
@@ -98,7 +114,7 @@ Her kişi kendi sırası gelince yalnızca kendi satırlarını yapar. Satırlar
 
 ## Bloklar
 
-> Komutlar, sanal ortam etkin ve API açıkken proje klasöründe çalıştırılır (bkz. `demo/BASLAT.md`). Panel hazır olunca aynı testler panelden de çalıştırılabilir.
+> Komutlar, sanal ortam etkin (`source .venv/bin/activate`; Windows'ta `.venv\Scripts\activate`) ve API açıkken proje klasöründe çalıştırılır (bkz. `demo/BASLAT.md`). Panel hazır olunca aynı testler panelden de çalıştırılabilir.
 
 ### Blok 1 – Ortam, doküman ve kimlik doğrulama
 
@@ -115,7 +131,45 @@ Her kişi kendi sırası gelince yalnızca kendi satırlarını yapar. Satırlar
 | 5 | ⭐ TC-38 | Bahar | Ama başarısız giriş yine HTTP 200 dönüyor | 2 FAIL | B-K01 |
 | 6 | TC-65 (ek) | Bahar | Karar tablosu: kullanıcı × şifre, 9 kural | 9 PASS |  |
 
-Çalıştırma:
+**Testleri tek tek açma ve çalıştırma (sunumdaki sırayla):**
+
+1. **TC-01 – Bahar.** Aç: `tests/test_01_ping_auth.py`, satır 23 (`test_ping_201_doner`)
+
+   ```bash
+   pytest -rA "tests/test_01_ping_auth.py::test_ping_201_doner"
+   ```
+
+2. **TC-02 – Bahar.** Aç: `tests/test_01_ping_auth.py`, satır 32 (`test_auth_gecerli_kimlik_token_doner`)
+
+   ```bash
+   pytest -rA "tests/test_01_ping_auth.py::test_auth_gecerli_kimlik_token_doner"
+   ```
+
+3. **TC-03 – Bahar.** Aç: `tests/test_01_ping_auth.py`, satır 44 (`test_auth_gecersiz_kimlik_token_uretmez`)
+
+   ```bash
+   pytest -rA "tests/test_01_ping_auth.py::test_auth_gecersiz_kimlik_token_uretmez"
+   ```
+
+4. **TC-04 – Bahar.** Aç: `tests/test_01_ping_auth.py`, satır 59 (`test_auth_eksik_alan_token_uretmez`)
+
+   ```bash
+   pytest -rA "tests/test_01_ping_auth.py::test_auth_eksik_alan_token_uretmez"
+   ```
+
+5. **TC-38 – Bahar.** Aç: `tests/test_01_ping_auth.py`, satır 72 (`test_auth_basarisiz_giris_4xx`)
+
+   ```bash
+   pytest -rA "tests/test_01_ping_auth.py::test_auth_basarisiz_giris_4xx"
+   ```
+
+6. **TC-65 (ek) – Bahar.** Aç: `tests/test_05_ek_teknikler.py`, satır 46 (`test_auth_karar_tablosu`)
+
+   ```bash
+   pytest -rA -m ek "tests/test_05_ek_teknikler.py::test_auth_karar_tablosu"
+   ```
+
+Bloğun tamamı tek komutla (yalnızca prova ve yedek için; sunumda testler tek tek çalıştırılır):
 
 ```bash
 pytest -m "ek or not ek" tests/test_01_ping_auth.py::test_ping_201_doner tests/test_01_ping_auth.py::test_auth_gecerli_kimlik_token_doner tests/test_01_ping_auth.py::test_auth_gecersiz_kimlik_token_uretmez tests/test_01_ping_auth.py::test_auth_eksik_alan_token_uretmez tests/test_01_ping_auth.py::test_auth_basarisiz_giris_4xx tests/test_05_ek_teknikler.py::test_auth_karar_tablosu
@@ -140,7 +194,69 @@ pytest -m "ek or not ek" tests/test_01_ping_auth.py::test_ping_201_doner tests/t
 | 9 | TC-54 | Cem | DELETE (Basic Auth) | 1 PASS |  |
 | 10 | ⭐ TC-68 (ek) | Saime | Yaşam döngüsü tek testte: POST → PUT → PATCH → DELETE | 1 PASS |  |
 
-Çalıştırma:
+**Testleri tek tek açma ve çalıştırma (sunumdaki sırayla):**
+
+1. **TC-15 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 39 (`test_json_olusturma`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_json_olusturma"
+   ```
+
+2. **TC-05 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 32 (`test_tum_idler`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_tum_idler"
+   ```
+
+3. **TC-10 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 173 (`test_rezervasyon_json`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_rezervasyon_json"
+   ```
+
+4. **TC-24 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 88 (`test_put_cookie_token`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_put_cookie_token"
+   ```
+
+5. **TC-25 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 95 (`test_put_basic_auth`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_put_basic_auth"
+   ```
+
+6. **TC-30 – Saime.** Aç: `tests/test_04_update_delete.py`, satır 260 (`test_patch_kismi`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_patch_kismi"
+   ```
+
+7. **TC-49 – Saime.** Aç: `tests/test_04_update_delete.py`, satır 272 (`test_patch_tek_opsiyonel_alan`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_patch_tek_opsiyonel_alan"
+   ```
+
+8. **TC-34 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 414 (`test_delete_token`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_delete_token"
+   ```
+
+9. **TC-54 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 421 (`test_delete_basic_auth`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_delete_basic_auth"
+   ```
+
+10. **TC-68 (ek) – Saime.** Aç: `tests/test_05_ek_teknikler.py`, satır 132 (`test_yasam_dongusu`)
+
+   ```bash
+   pytest -rA -m ek "tests/test_05_ek_teknikler.py::test_yasam_dongusu"
+   ```
+
+Bloğun tamamı tek komutla (yalnızca prova ve yedek için; sunumda testler tek tek çalıştırılır):
 
 ```bash
 pytest -m "ek or not ek" tests/test_03_create_booking.py::test_json_olusturma tests/test_02_get_booking.py::test_tum_idler tests/test_02_get_booking.py::test_rezervasyon_json tests/test_04_update_delete.py::test_put_cookie_token tests/test_04_update_delete.py::test_put_basic_auth tests/test_04_update_delete.py::test_patch_kismi tests/test_04_update_delete.py::test_patch_tek_opsiyonel_alan tests/test_04_update_delete.py::test_delete_token tests/test_04_update_delete.py::test_delete_basic_auth tests/test_05_ek_teknikler.py::test_yasam_dongusu
@@ -161,7 +277,45 @@ pytest -m "ek or not ek" tests/test_03_create_booking.py::test_json_olusturma te
 | 5 | TC-56 | Bahar | İki tarih filtresi birlikte | 1 FAIL | B-D02 |
 | 6 | ⭐ TC-09 | Bahar | Hatalı tarih formatı | 3 FAIL | B-K03, B-K04 |
 
-Çalıştırma:
+**Testleri tek tek açma ve çalıştırma (sunumdaki sırayla):**
+
+1. **TC-06 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 63 (`test_isim_filtresi`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_isim_filtresi"
+   ```
+
+2. **TC-39 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 81 (`test_eslesmeyen_filtre_bos_liste`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_eslesmeyen_filtre_bos_liste"
+   ```
+
+3. **TC-07 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 114 (`test_checkin_filtresi_sinir_degerleri`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_checkin_filtresi_sinir_degerleri"
+   ```
+
+4. **TC-08 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 126 (`test_checkout_filtresi_sinir_degerleri`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_checkout_filtresi_sinir_degerleri"
+   ```
+
+5. **TC-56 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 146 (`test_checkin_checkout_birlikte`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_checkin_checkout_birlikte"
+   ```
+
+6. **TC-09 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 158 (`test_gecersiz_tarih_filtresi_4xx`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_gecersiz_tarih_filtresi_4xx"
+   ```
+
+Bloğun tamamı tek komutla (yalnızca prova ve yedek için; sunumda testler tek tek çalıştırılır):
 
 ```bash
 pytest tests/test_02_get_booking.py::test_isim_filtresi tests/test_02_get_booking.py::test_eslesmeyen_filtre_bos_liste tests/test_02_get_booking.py::test_checkin_filtresi_sinir_degerleri tests/test_02_get_booking.py::test_checkout_filtresi_sinir_degerleri tests/test_02_get_booking.py::test_checkin_checkout_birlikte tests/test_02_get_booking.py::test_gecersiz_tarih_filtresi_4xx
@@ -183,7 +337,51 @@ pytest tests/test_02_get_booking.py::test_isim_filtresi tests/test_02_get_bookin
 | 6 | TC-29 | Cem | Her zorunlu alan tek tek eksik (PUT); additionalneeds yine geçiyor | 6 PASS / 1 FAIL | B-D10 |
 | 7 | TC-58 | Cem | bookingdates yapısı (PUT) | 3 PASS |  |
 
-Çalıştırma:
+**Testleri tek tek açma ve çalıştırma (sunumdaki sırayla):**
+
+1. **TC-43 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 130 (`test_zorunlu_alan_eksik_kayit_olusmaz`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_zorunlu_alan_eksik_kayit_olusmaz"
+   ```
+
+2. **TC-57 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 237 (`test_bookingdates_yapisi`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_bookingdates_yapisi"
+   ```
+
+3. **TC-18 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 152 (`test_eksik_zorunlu_alan_4xx`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_eksik_zorunlu_alan_4xx"
+   ```
+
+4. **TC-19 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 162 (`test_bos_govde_4xx`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_bos_govde_4xx"
+   ```
+
+5. **TC-37 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 141 (`test_additionalneeds_eksik`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_additionalneeds_eksik"
+   ```
+
+6. **TC-29 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 179 (`test_put_eksik_alan_guncellemez`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_put_eksik_alan_guncellemez"
+   ```
+
+7. **TC-58 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 192 (`test_put_bookingdates_yapisi`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_put_bookingdates_yapisi"
+   ```
+
+Bloğun tamamı tek komutla (yalnızca prova ve yedek için; sunumda testler tek tek çalıştırılır):
 
 ```bash
 pytest tests/test_03_create_booking.py::test_zorunlu_alan_eksik_kayit_olusmaz tests/test_03_create_booking.py::test_bookingdates_yapisi tests/test_03_create_booking.py::test_eksik_zorunlu_alan_4xx tests/test_03_create_booking.py::test_bos_govde_4xx tests/test_03_create_booking.py::test_additionalneeds_eksik tests/test_04_update_delete.py::test_put_eksik_alan_guncellemez tests/test_04_update_delete.py::test_put_bookingdates_yapisi
@@ -212,7 +410,93 @@ pytest tests/test_03_create_booking.py::test_zorunlu_alan_eksik_kayit_olusmaz te
 | 13 | TC-62 | Saime | PATCH'te diğer yanlış tipler | 4 FAIL | B-D03 |
 | 14 | TC-63 | Saime | PATCH'te yanıt şeması | 1 PASS / 3 FAIL | B-D04 |
 
-Çalıştırma:
+**Testleri tek tek açma ve çalıştırma (sunumdaki sırayla):**
+
+1. **TC-20 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 171 (`test_totalprice_yanlis_tip`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_totalprice_yanlis_tip"
+   ```
+
+2. **TC-21 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 179 (`test_depositpaid_yanlis_tip`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_depositpaid_yanlis_tip"
+   ```
+
+3. **TC-22 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 187 (`test_gecersiz_checkin`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_gecersiz_checkin"
+   ```
+
+4. **TC-59 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 255 (`test_diger_alanlar_yanlis_tip`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_diger_alanlar_yanlis_tip"
+   ```
+
+5. **TC-64 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 271 (`test_yanlis_tip_durum_kodu_4xx`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_yanlis_tip_durum_kodu_4xx"
+   ```
+
+6. **TC-44 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 200 (`test_kabul_edilen_gecersiz_deger_semasi`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi"
+   ```
+
+7. **TC-45 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 114 (`test_ondalikli_totalprice`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_ondalikli_totalprice"
+   ```
+
+8. **TC-23 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 229 (`test_checkout_checkinden_once`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_checkout_checkinden_once"
+   ```
+
+9. **TC-60 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 232 (`test_put_yanlis_tip`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_put_yanlis_tip"
+   ```
+
+10. **TC-61 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 244 (`test_put_kabul_edilen_yanlis_tip_semasi`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_put_kabul_edilen_yanlis_tip_semasi"
+   ```
+
+11. **TC-32 – Saime.** Aç: `tests/test_04_update_delete.py`, satır 349 (`test_patch_yanlis_tip`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_patch_yanlis_tip"
+   ```
+
+12. **TC-51 – Saime.** Aç: `tests/test_04_update_delete.py`, satır 359 (`test_patch_kabul_edilen_gecersiz_deger_semasi`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_patch_kabul_edilen_gecersiz_deger_semasi"
+   ```
+
+13. **TC-62 – Saime.** Aç: `tests/test_04_update_delete.py`, satır 373 (`test_patch_diger_yanlis_tipler`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_patch_diger_yanlis_tipler"
+   ```
+
+14. **TC-63 – Saime.** Aç: `tests/test_04_update_delete.py`, satır 383 (`test_patch_kabul_edilen_diger_tipler_semasi`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_patch_kabul_edilen_diger_tipler_semasi"
+   ```
+
+Bloğun tamamı tek komutla (yalnızca prova ve yedek için; sunumda testler tek tek çalıştırılır):
 
 ```bash
 pytest tests/test_03_create_booking.py::test_totalprice_yanlis_tip tests/test_03_create_booking.py::test_depositpaid_yanlis_tip tests/test_03_create_booking.py::test_gecersiz_checkin tests/test_03_create_booking.py::test_diger_alanlar_yanlis_tip tests/test_03_create_booking.py::test_yanlis_tip_durum_kodu_4xx tests/test_03_create_booking.py::test_kabul_edilen_gecersiz_deger_semasi tests/test_03_create_booking.py::test_ondalikli_totalprice tests/test_03_create_booking.py::test_checkout_checkinden_once tests/test_04_update_delete.py::test_put_yanlis_tip tests/test_04_update_delete.py::test_put_kabul_edilen_yanlis_tip_semasi tests/test_04_update_delete.py::test_patch_yanlis_tip tests/test_04_update_delete.py::test_patch_kabul_edilen_gecersiz_deger_semasi tests/test_04_update_delete.py::test_patch_diger_yanlis_tipler tests/test_04_update_delete.py::test_patch_kabul_edilen_diger_tipler_semasi
@@ -238,7 +522,75 @@ pytest tests/test_03_create_booking.py::test_totalprice_yanlis_tip tests/test_03
 | 10 | ⭐ TC-52 | Cem | PUT: XML'de false → true; URL-encoded istek işleniyor ama yanıt bozuk | 2 FAIL | B-D07, B-D08 |
 | 11 | TC-53 | Saime | PATCH: XML çalışıyor; URL-encoded istek işleniyor ama yanıt bozuk | 1 PASS / 1 FAIL | B-D07 |
 
-Çalıştırma:
+**Testleri tek tek açma ve çalıştırma (sunumdaki sırayla):**
+
+1. **TC-11 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 185 (`test_rezervasyon_xml`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_rezervasyon_xml"
+   ```
+
+2. **TC-40 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 198 (`test_yanit_content_type`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_yanit_content_type"
+   ```
+
+3. **TC-41 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 213 (`test_rezervasyon_urlencoded`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_rezervasyon_urlencoded"
+   ```
+
+4. **TC-16 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 55 (`test_xml_olusturma`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_xml_olusturma"
+   ```
+
+5. **TC-17 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 74 (`test_urlencoded_olusturma`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_urlencoded_olusturma"
+   ```
+
+6. **TC-42 – Pınar.** Aç: `tests/test_03_create_booking.py`, satır 95 (`test_olusturma_content_type`)
+
+   ```bash
+   pytest -rA "tests/test_03_create_booking.py::test_olusturma_content_type"
+   ```
+
+7. **TC-66 (ek) – Pınar.** Aç: `tests/test_05_ek_teknikler.py`, satır 75 (`test_post_format_karar_tablosu`)
+
+   ```bash
+   pytest -rA -m ek "tests/test_05_ek_teknikler.py::test_post_format_karar_tablosu"
+   ```
+
+8. **TC-73 (ek) – Pınar.** Aç: `tests/test_05_ek_teknikler.py`, satır 247 (`test_post_yanit_dallari`)
+
+   ```bash
+   pytest -rA -m ek "tests/test_05_ek_teknikler.py::test_post_yanit_dallari"
+   ```
+
+9. **TC-74 (ek) – Cem.** Aç: `tests/test_05_ek_teknikler.py`, satır 271 (`test_her_tur_accept`)
+
+   ```bash
+   pytest -rA -m ek "tests/test_05_ek_teknikler.py::test_her_tur_accept"
+   ```
+
+10. **TC-52 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 102 (`test_put_xml_ve_urlencoded`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_put_xml_ve_urlencoded"
+   ```
+
+11. **TC-53 – Saime.** Aç: `tests/test_04_update_delete.py`, satır 321 (`test_patch_xml_ve_urlencoded`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_patch_xml_ve_urlencoded"
+   ```
+
+Bloğun tamamı tek komutla (yalnızca prova ve yedek için; sunumda testler tek tek çalıştırılır):
 
 ```bash
 pytest -m "ek or not ek" tests/test_02_get_booking.py::test_rezervasyon_xml tests/test_02_get_booking.py::test_yanit_content_type tests/test_02_get_booking.py::test_rezervasyon_urlencoded tests/test_03_create_booking.py::test_xml_olusturma tests/test_03_create_booking.py::test_urlencoded_olusturma tests/test_03_create_booking.py::test_olusturma_content_type tests/test_05_ek_teknikler.py::test_post_format_karar_tablosu tests/test_05_ek_teknikler.py::test_post_yanit_dallari tests/test_05_ek_teknikler.py::test_her_tur_accept tests/test_04_update_delete.py::test_put_xml_ve_urlencoded tests/test_04_update_delete.py::test_patch_xml_ve_urlencoded
@@ -255,7 +607,21 @@ pytest -m "ek or not ek" tests/test_02_get_booking.py::test_rezervasyon_xml test
 | 1 | ⭐ TC-31 | Saime | Dokümandaki örnek (PUT) → 400 | 1 FAIL | B-D11 |
 | 2 | ⭐ TC-50 | Saime | Aynı gövde PATCH ile → 200 | 1 PASS |  |
 
-Çalıştırma:
+**Testleri tek tek açma ve çalıştırma (sunumdaki sırayla):**
+
+1. **TC-31 – Saime.** Aç: `tests/test_04_update_delete.py`, satır 293 (`test_patch_dokuman_ornegi_put_yontemiyle`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_patch_dokuman_ornegi_put_yontemiyle"
+   ```
+
+2. **TC-50 – Saime.** Aç: `tests/test_04_update_delete.py`, satır 308 (`test_patch_ayni_govde_patch_yontemiyle`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_patch_ayni_govde_patch_yontemiyle"
+   ```
+
+Bloğun tamamı tek komutla (yalnızca prova ve yedek için; sunumda testler tek tek çalıştırılır):
 
 ```bash
 pytest tests/test_04_update_delete.py::test_patch_dokuman_ornegi_put_yontemiyle tests/test_04_update_delete.py::test_patch_ayni_govde_patch_yontemiyle
@@ -278,7 +644,57 @@ pytest tests/test_04_update_delete.py::test_patch_dokuman_ornegi_put_yontemiyle 
 | 7 | TC-67 (ek) | Cem | Karar tablosu: token × Basic, 9 kural | 9 PASS |  |
 | 8 | ⭐ TC-72 (ek) | Bahar | basic / BASIC (küçük-büyük harf) reddediliyor | 2 FAIL | B-E01 |
 
-Çalıştırma:
+**Testleri tek tek açma ve çalıştırma (sunumdaki sırayla):**
+
+1. **TC-26 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 122 (`test_put_yetkisiz`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_put_yetkisiz"
+   ```
+
+2. **TC-27 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 130 (`test_put_gecersiz_token`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_put_gecersiz_token"
+   ```
+
+3. **TC-46 – Saime.** Aç: `tests/test_04_update_delete.py`, satır 139 (`test_yetkisiz_guncelleme_kaydi_degistirmez`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_yetkisiz_guncelleme_kaydi_degistirmez"
+   ```
+
+4. **TC-47 – Saime.** Aç: `tests/test_04_update_delete.py`, satır 341 (`test_patch_yetkisiz`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_patch_yetkisiz"
+   ```
+
+5. **TC-35 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 428 (`test_delete_yetkisiz`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_delete_yetkisiz"
+   ```
+
+6. **TC-55 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 436 (`test_yetkisiz_silme_kaydi_silmez`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_yetkisiz_silme_kaydi_silmez"
+   ```
+
+7. **TC-67 (ek) – Cem.** Aç: `tests/test_05_ek_teknikler.py`, satır 101 (`test_put_yetki_karar_tablosu`)
+
+   ```bash
+   pytest -rA -m ek "tests/test_05_ek_teknikler.py::test_put_yetki_karar_tablosu"
+   ```
+
+8. **TC-72 (ek) – Bahar.** Aç: `tests/test_05_ek_teknikler.py`, satır 233 (`test_basic_sema_buyuk_kucuk_harf`)
+
+   ```bash
+   pytest -rA -m ek "tests/test_05_ek_teknikler.py::test_basic_sema_buyuk_kucuk_harf"
+   ```
+
+Bloğun tamamı tek komutla (yalnızca prova ve yedek için; sunumda testler tek tek çalıştırılır):
 
 ```bash
 pytest -m "ek or not ek" tests/test_04_update_delete.py::test_put_yetkisiz tests/test_04_update_delete.py::test_put_gecersiz_token tests/test_04_update_delete.py::test_yetkisiz_guncelleme_kaydi_degistirmez tests/test_04_update_delete.py::test_patch_yetkisiz tests/test_04_update_delete.py::test_delete_yetkisiz tests/test_04_update_delete.py::test_yetkisiz_silme_kaydi_silmez tests/test_05_ek_teknikler.py::test_put_yetki_karar_tablosu tests/test_05_ek_teknikler.py::test_basic_sema_buyuk_kucuk_harf
@@ -302,7 +718,63 @@ pytest -m "ek or not ek" tests/test_04_update_delete.py::test_put_yetkisiz tests
 | 8 | TC-69 (ek) | Cem | Durum geçiş tablosu: silinmiş kayıtta 405 | 5 PASS / 3 FAIL | B-K02 |
 | 9 | TC-70 (ek) | Pınar | Silinen ID tekrar kullanılmıyor | 1 PASS |  |
 
-Çalıştırma:
+**Testleri tek tek açma ve çalıştırma (sunumdaki sırayla):**
+
+1. **TC-12 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 226 (`test_olmayan_id_404`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_olmayan_id_404"
+   ```
+
+2. **TC-13 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 235 (`test_sayisal_olmayan_id_4xx`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_sayisal_olmayan_id_4xx"
+   ```
+
+3. **TC-71 (ek) – Bahar.** Aç: `tests/test_05_ek_teknikler.py`, satır 220 (`test_bilinmeyen_yol`)
+
+   ```bash
+   pytest -rA -m ek "tests/test_05_ek_teknikler.py::test_bilinmeyen_yol"
+   ```
+
+4. **TC-28 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 157 (`test_put_olmayan_id_404`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_put_olmayan_id_404"
+   ```
+
+5. **TC-36 – Cem.** Aç: `tests/test_04_update_delete.py`, satır 447 (`test_delete_olmayan_id_404`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_delete_olmayan_id_404"
+   ```
+
+6. **TC-33 – Saime.** Aç: `tests/test_04_update_delete.py`, satır 398 (`test_patch_olmayan_id_404`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_patch_olmayan_id_404"
+   ```
+
+7. **TC-48 – Saime.** Aç: `tests/test_04_update_delete.py`, satır 166 (`test_405_yanitinda_allow_basligi`)
+
+   ```bash
+   pytest -rA "tests/test_04_update_delete.py::test_405_yanitinda_allow_basligi"
+   ```
+
+8. **TC-69 (ek) – Cem.** Aç: `tests/test_05_ek_teknikler.py`, satır 176 (`test_durum_gecis_tablosu`)
+
+   ```bash
+   pytest -rA -m ek "tests/test_05_ek_teknikler.py::test_durum_gecis_tablosu"
+   ```
+
+9. **TC-70 (ek) – Pınar.** Aç: `tests/test_05_ek_teknikler.py`, satır 205 (`test_silinen_id_yeniden_kullanilmaz`)
+
+   ```bash
+   pytest -rA -m ek "tests/test_05_ek_teknikler.py::test_silinen_id_yeniden_kullanilmaz"
+   ```
+
+Bloğun tamamı tek komutla (yalnızca prova ve yedek için; sunumda testler tek tek çalıştırılır):
 
 ```bash
 pytest -m "ek or not ek" tests/test_02_get_booking.py::test_olmayan_id_404 tests/test_02_get_booking.py::test_sayisal_olmayan_id_4xx tests/test_05_ek_teknikler.py::test_bilinmeyen_yol tests/test_04_update_delete.py::test_put_olmayan_id_404 tests/test_04_update_delete.py::test_delete_olmayan_id_404 tests/test_04_update_delete.py::test_patch_olmayan_id_404 tests/test_04_update_delete.py::test_405_yanitinda_allow_basligi tests/test_05_ek_teknikler.py::test_durum_gecis_tablosu tests/test_05_ek_teknikler.py::test_silinen_id_yeniden_kullanilmaz
@@ -320,7 +792,27 @@ pytest -m "ek or not ek" tests/test_02_get_booking.py::test_olmayan_id_404 tests
 | 2 | TC-75 (ek) | Saime | POST/PUT 418, PATCH 500 | 3 FAIL | B-K05 |
 | 3 | ⭐ TC-76 (ek) | Saime | Hata dönüyor ama kayıt oluşuyor/değişiyor | 3 FAIL | B-E02 |
 
-Çalıştırma:
+**Testleri tek tek açma ve çalıştırma (sunumdaki sırayla):**
+
+1. **TC-14 – Bahar.** Aç: `tests/test_02_get_booking.py`, satır 244 (`test_desteklenmeyen_accept`)
+
+   ```bash
+   pytest -rA "tests/test_02_get_booking.py::test_desteklenmeyen_accept"
+   ```
+
+2. **TC-75 (ek) – Saime.** Aç: `tests/test_05_ek_teknikler.py`, satır 291 (`test_desteklenmeyen_accept_yazma`)
+
+   ```bash
+   pytest -rA -m ek "tests/test_05_ek_teknikler.py::test_desteklenmeyen_accept_yazma"
+   ```
+
+3. **TC-76 (ek) – Saime.** Aç: `tests/test_05_ek_teknikler.py`, satır 307 (`test_hatada_yan_etki_yok`)
+
+   ```bash
+   pytest -rA -m ek "tests/test_05_ek_teknikler.py::test_hatada_yan_etki_yok"
+   ```
+
+Bloğun tamamı tek komutla (yalnızca prova ve yedek için; sunumda testler tek tek çalıştırılır):
 
 ```bash
 pytest -m "ek or not ek" tests/test_02_get_booking.py::test_desteklenmeyen_accept tests/test_05_ek_teknikler.py::test_desteklenmeyen_accept_yazma tests/test_05_ek_teknikler.py::test_hatada_yan_etki_yok
