@@ -13,6 +13,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -82,13 +83,18 @@ def main():
     hedef.mkdir(parents=True)
     with tempfile.TemporaryDirectory() as gecici:
         ham = Path(gecici) / "ham.json"
-        komut = ["npx", "--yes"] + (["--offline"] if arg.offline else []) + [
+        # Windows'ta npx'in dosyası "npx.cmd"dir; shutil.which iki sistemde de doğru dosyayı bulur.
+        npx = shutil.which("npx")
+        if npx is None:
+            sys.exit("npx bulunamadı. Node.js kurulu olmalı (https://nodejs.org).")
+        komut = [npx, "--yes"] + (["--offline"] if arg.offline else []) + [
             NEWMAN, "run", str(KOLEKSIYON), "--reporters", "cli,json", "--reporter-json-export", str(ham),
             "--color", "off"]
         if arg.base_url:
             komut += ["--env-var", f"baseUrl={arg.base_url}"]
         print("Komut:", " ".join(komut), flush=True)
-        islem = subprocess.run(komut, cwd=PROJE, capture_output=True, text=True)
+        islem = subprocess.run(komut, cwd=PROJE, capture_output=True, text=True,
+                               encoding="utf-8", errors="replace")
         if not ham.exists():
             sys.stdout.write(islem.stdout + islem.stderr)
             print("Newman JSON çıktısı üretilmedi; ham çıktı yukarıda.", file=sys.stderr)
