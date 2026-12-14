@@ -12,6 +12,23 @@ Testler kişiye göre değil, **konuya göre** sıralandı. Aynı özelliği ya 
 - **Her test ayrı açılır ve ayrı çalıştırılır** (hocanın isteği). Bağlantılı testler yine arka arkaya gelir: örneğin TC-31 çalıştırılıp anlatılır, hemen ardından TC-50 çalıştırılıp ikisi karşılaştırılır. Her bloğun altında testlerin tek tek komutları sunum sırasıyla verilmiştir.
 - Konuşmacı tabloda ⭐ işaretli testleri ayrıntılı anlatır, diğerlerinde beklentiyi ve sonucu bir iki cümleyle söyler.
 - Bir bulgu bir kez ayrıntılı anlatılır; sonraki tekrarlarında "aynı hata burada da var" denir. Bu, 59 FAIL'in neden 35 bulguya karşılık geldiğini de gösterir.
+- **Testler terminalden çalıştırılır** (hocanın isteği). Demo paneli bloklarda kullanılmaz; sunumun sonunda ayrı bir bölümde (Blok 12) gösterilir.
+
+## İşaretlerin anlamı
+
+Bu dosyada kullanılan işaretler:
+
+| İşaret | Anlamı |
+|---|---|
+| 📄 | **Statik bulgu:** API çalıştırılmadan, yalnızca doküman okunarak bulunan hata (S-01…S-19). Konuşmacı apiDoc sayfasını (http://localhost:3001/apidoc/index.html) açıp hatalı yeri ekranda gösterir. |
+| ▶️ | **Dinamik test:** Terminalde çalıştırılan test (TC-01…TC-76). Konuşmacı testi editörde açar, komutunu çalıştırır ve çıktıyı yorumlar. |
+| ⭐ | **Ayrıntılı anlatılacak test.** Bir bulguyu ilk kez gösteren ya da sunum için önemli olan test. |
+| ↻ | **Tekrar eden hata.** Bu hata daha önce başka bir işlemde (ör. PUT'ta) gösterildi. *"Aynı hata burada da var"* deyip sonucu göstermek yeterli; baştan anlatılmaz. |
+| (ek) | **Ek test:** Raporda yok, sunum için eklendi (TC-65…TC-76). Gösterirken bunu söyle. Komutunda `-m ek` vardır. |
+| *(öneri)* | Konuşmacı ya da içerik ekibin onayını bekleyen bir öneridir; değiştirilebilir. |
+| ⚠️ | Dikkat edilmesi gereken not. |
+
+Sonuç sütunundaki **PASS** testin beklentisinin karşılandığını, **FAIL** karşılanmadığını (bir bulgu), **SKIP** testin bu koşulda uygulanamadığını gösterir. Bulgu kodları (B-…, S-…) `dokumantasyon/BULGULAR.md` ve `dokumantasyon/STATIK_INCELEME.md` dosyalarındadır.
 
 ## Her test nasıl gösterilir
 
@@ -44,10 +61,84 @@ Notlar:
 | 9 | Bulunmayan kayıt ve HTTP standardı | Bahar → Cem → Saime → Cem → Pınar | 19 | 3 dk |
 | 10 | Desteklenmeyen Accept ve hatada yan etki | Bahar → Saime | 7 | 3 dk |
 | 11 | Beyaz kutu kapanışı: kod kapsama (önce %85,1 → sonra %92,4) | Bahar | – | 2 dk |
-| 12 | Sonuçlar, bulgular, önerilen düzeltmeler ve sorular | Pınar, Cem *(öneri)* | – | 3 dk |
-| | **Toplam** | | **185** (136 rapor + 49 ek) | **~40 dk** |
+| 12 | Demo paneli: aynı testlerin arayüzden gösterimi | Cem, Pınar *(öneri)* | – | 2 dk |
+| 13 | Sonuçlar, bulgular, önerilen düzeltmeler ve sorular | Pınar, Cem *(öneri)* | – | 3 dk |
+| | **Toplam** | | **185** (136 rapor + 49 ek) | **~42 dk** |
 
-> ⚠️ Sunuma ayrılan süre henüz bilinmiyor. Süre ~40 dakikadan kısaysa önce her blokta yalnızca ⭐ testler anlatılır, sonra ek testler (TC-65…TC-76) bir cümleye indirilir. Açılış ve kapanış konuşmacıları öneridir; ekip değiştirebilir.
+> ⚠️ Sunuma ayrılan süre henüz bilinmiyor. Süre ~42 dakikadan kısaysa önce her blokta yalnızca ⭐ testler anlatılır, sonra ek testler (TC-65…TC-76) bir cümleye indirilir. Açılış ve kapanış konuşmacıları öneridir; ekip değiştirebilir.
+
+## Konuşma sırası (adım adım)
+
+Sunum baştan sona bu sırayla akar. Her adımda konuşan kişi önce varsa **📄 statik bulgusunu** apiDoc sayfasında gösterir, sonra **▶️ testlerini** tek tek açıp çalıştırır. Sonra söz bir sonraki kişiye geçer.
+
+İşaretler (ayrıntısı "İşaretlerin anlamı" bölümünde): 📄 statik bulgu (apiDoc'ta göster) · ▶️ dinamik test (terminalde çalıştır) · ⭐ ayrıntılı anlat · ↻ tekrar eden hata, *"aynı hata burada da var"* de · (ek) sunum için eklenen test.
+
+**Açılış – Saime** *(öneri)*: projenin amacı, yöntem (statik + dinamik), dört beklenti kaynağı.
+
+**Blok 1 – Ortam, doküman ve kimlik doğrulama**
+
+1. **Bahar**: 📄 apiDoc'ta S-01 (ping: başlık 200, örnek 201) → ▶️ ⭐ TC-01, ⭐ TC-02, TC-03, TC-04, ⭐ TC-38, TC-65 (ek)
+
+**Blok 2 – Bir rezervasyonun yaşam döngüsü (mutlu yol)**
+
+2. **Pınar**: 📄 apiDoc'ta S-16 (açıklama yarıda kalmış) → ▶️ ⭐ TC-15
+3. **Bahar**: ▶️ TC-05, TC-10
+4. **Cem**: ▶️ TC-24, TC-25
+5. **Saime**: ▶️ TC-30, ⭐ TC-49
+6. **Cem**: 📄 apiDoc'ta S-02 (silme: başlık 200, örnek 201), S-03 (silme yolu booking/1), S-04 (silmede "update" yazıyor) → ▶️ TC-34, TC-54
+7. **Saime**: ▶️ ⭐ TC-68 (ek)
+
+**Blok 3 – Arama filtreleri ve sınır değer analizi**
+
+8. **Bahar**: 📄 apiDoc'ta S-18 (örnek yanıtlar farklı kayıtlar), S-19 (tarih tipi yazımı tutarsız) → ▶️ TC-06, TC-39, ⭐ TC-07, ⭐ TC-08, ↻ TC-56, ⭐ TC-09
+
+**Blok 4 – Zorunlu alanlar**
+
+9. **Pınar**: 📄 apiDoc'ta S-05 (additionalneeds zorunlu görünüyor) → ▶️ TC-43, TC-57, ↻ TC-18, ↻ TC-19, ⭐ TC-37
+10. **Cem**: ▶️ ↻ TC-29, TC-58
+
+**Blok 5 – Veri tipleri**
+
+11. **Pınar**: ▶️ ⭐ TC-20, ↻ TC-21, ↻ TC-22, ↻ TC-59, ↻ TC-64, ⭐ TC-44, ⭐ TC-45, ⭐ TC-23
+12. **Cem**: ▶️ ↻ TC-60, ↻ TC-61
+13. **Saime**: ▶️ ↻ TC-32, ↻ TC-51, ↻ TC-62, ↻ TC-63
+
+**Blok 6 – İstek ve yanıt formatları (JSON, XML, URL-encoded)**
+
+14. **Bahar**: 📄 apiDoc'ta S-09 (Accept listesinde URL-encoded yok) → ▶️ TC-11, ⭐ TC-40, ⭐ TC-41
+15. **Pınar**: 📄 apiDoc'ta S-10 (Content-Type listesinde URL-encoded yok), S-14 (örnek istek ve yanıtta farklı tarih) → ▶️ TC-16, TC-17, ↻ TC-42, TC-66 (ek), ↻ TC-73 (ek)
+16. **Cem**: ▶️ TC-74 (ek), ⭐ TC-52
+17. **Saime**: 📄 apiDoc'ta S-15 (örnek istekte Jim, yanıtta James) → ▶️ ↻ TC-53
+
+**Blok 7 – Dokümandaki PATCH örneği ve Postman canlı gösterim**
+
+18. **Saime**: 📄 apiDoc'ta S-06 (PATCH örneklerinde curl -X PUT), S-07 (PATCH bölümünde "PUT endpoint") → ▶️ ⭐ TC-31, ⭐ TC-50 → Postman'de TC-31 ↔ TC-50 canlı gösterim
+
+**Blok 8 – Yetkilendirme**
+
+19. **Cem**: 📄 apiDoc'ta S-11 (Authorization açıklaması bozuk), S-17 (PUT'ta yetki gerektiği yazmıyor) → ▶️ TC-26, TC-27
+20. **Saime**: ▶️ TC-46, TC-47
+21. **Cem**: ▶️ TC-35, TC-55, TC-67 (ek)
+22. **Bahar**: 📄 apiDoc'ta S-12 (token açıklamasında PATCH yok) → ▶️ ⭐ TC-72 (ek)
+
+**Blok 9 – Bulunmayan kayıt ve HTTP standardı**
+
+23. **Bahar**: 📄 apiDoc'ta S-08 (id tipi String / Number) → ▶️ TC-12, TC-13, TC-71 (ek)
+24. **Cem**: ▶️ ⭐ TC-28, ↻ TC-36
+25. **Saime**: 📄 apiDoc'ta S-13 (hata yanıtları hiç belgelenmemiş) → ▶️ ↻ TC-33, ⭐ TC-48
+26. **Cem**: ▶️ ↻ TC-69 (ek)
+27. **Pınar**: ▶️ TC-70 (ek)
+
+**Blok 10 – Desteklenmeyen Accept ve hatada yan etki**
+
+28. **Bahar**: ▶️ ⭐ TC-14
+29. **Saime**: ▶️ ↻ TC-75 (ek), ⭐ TC-76 (ek)
+
+**Blok 11 – Bahar**: beyaz kutu kapanışı, kod kapsama önce %85,1 → sonra %92,4.
+
+**Blok 12 – Cem, Pınar** *(öneri)*: demo paneli. Aynı testlerin arayüzden çalıştırılması (ayrıntı: "Demo paneli gösterimi" bölümü).
+
+**Blok 13 – Pınar, Cem** *(öneri)*: sonuçlar (136 senaryo 74/59/3, 35 benzersiz bulgu), önerilen düzeltmeler, sorular.
 
 Kişi başına test sayısı (rapor + ek): Bahar 22, Pınar 20, Cem 18, Saime 16.
 
@@ -81,7 +172,8 @@ Her kişi kendi sırası gelince yalnızca kendi satırlarını yapar. Satırlar
 | Blok 5 – Veri tipleri | 8 testi çalıştır ve anlat | TC-20, TC-21, TC-22, TC-59, TC-64, TC-44, TC-45, TC-23 → B-D03, B-D04, B-D05, B-K03, B-K06 |
 | Blok 6 – İstek ve yanıt formatları (JSON, XML, URL-encoded) | apiDoc'ta S-10, S-14 göster; 5 testi çalıştır ve anlat | TC-16, TC-17, TC-42, TC-66 (ek), TC-73 (ek) → B-D06, B-D07 |
 | Blok 9 – Bulunmayan kayıt ve HTTP standardı | 1 testi çalıştır ve anlat | TC-70 (ek) |
-| Blok 12 | Sonuçlar: 136 senaryo 74/59/3, 35 benzersiz bulgu (öneri) | – |
+| Blok 12 | Demo paneli: arka yüz (Flask, testleri pytest ile çalıştırır) (öneri) | – |
+| Blok 13 | Sonuçlar: 136 senaryo 74/59/3, 35 benzersiz bulgu (öneri) | – |
 
 ### Cem
 
@@ -95,7 +187,8 @@ Her kişi kendi sırası gelince yalnızca kendi satırlarını yapar. Satırlar
 | Blok 6 – İstek ve yanıt formatları (JSON, XML, URL-encoded) | 2 testi çalıştır ve anlat | TC-74 (ek), TC-52 → B-D07, B-D08 |
 | Blok 8 – Yetkilendirme | apiDoc'ta S-11, S-17 göster; 5 testi çalıştır ve anlat | TC-26, TC-27, TC-35, TC-55, TC-67 (ek) |
 | Blok 9 – Bulunmayan kayıt ve HTTP standardı | 3 testi çalıştır ve anlat | TC-28, TC-36, TC-69 (ek) → B-K02 |
-| Blok 12 | Önerilen düzeltmeler (raporun Tablo 13'ü) ve soru-cevap yönetimi (öneri) | – |
+| Blok 12 | Demo paneli: arayüz, kişi sekmeleri, Öne çıkanlar, bir testi canlı çalıştırma (öneri) | – |
+| Blok 13 | Önerilen düzeltmeler (raporun Tablo 13'ü) ve soru-cevap yönetimi (öneri) | – |
 
 ### Saime
 
@@ -114,7 +207,7 @@ Her kişi kendi sırası gelince yalnızca kendi satırlarını yapar. Satırlar
 
 ## Bloklar
 
-> Komutlar, sanal ortam etkin (`source .venv/bin/activate`; Windows'ta `.venv\Scripts\activate`) ve API açıkken proje klasöründe çalıştırılır (bkz. `demo/BASLAT.md`). Panel hazır olunca aynı testler panelden de çalıştırılabilir.
+> Komutlar, sanal ortam etkin (`source .venv/bin/activate`; Windows'ta `.venv\Scripts\activate`) ve API açıkken proje klasöründe çalıştırılır (bkz. `demo/BASLAT.md`). Bloklarda testler **terminalden** çalıştırılır; demo paneli yalnızca sonda (Blok 12) gösterilir.
 
 ### Blok 1 – Ortam, doküman ve kimlik doğrulama
 
@@ -827,14 +920,30 @@ pytest -m "ek or not ek" tests/test_02_get_booking.py::test_desteklenmeyen_accep
 
 *(Tıklama tıklama adımlar Postman provasından sonra eklenecek.)*
 
+## Demo paneli gösterimi (Blok 12)
+
+Bütün testler terminalde gösterildikten sonra, aynı testlerin bir arayüzden de çalıştırılabildiği gösterilir. Panel yeni test yazmaz; aynı pytest testlerini çalıştırır ve sonucu ile HTTP kanıtını tarayıcıda gösterir.
+
+**Hazırlık (sunumdan önce):** Flask kurulu olmalı (`pip install -r requirements.txt`). Üçüncü bir terminalde `python demo/app.py` çalıştırılır, tarayıcıda http://localhost:5000 açık bekletilir (bkz. `demo/BASLAT.md`, adım 4). Sağ üstte "API çalışıyor · localhost:3001" yazmalı.
+
+**Gösterim (öneri, ~2 dk):**
+
+1. Panelin ne olduğunu bir cümleyle söyle: *"Testleri terminal yerine tek tıkla çalıştırıp sonucu ve HTTP kanıtını yan yana gösteren arayüz."*
+2. Kişi sekmelerini göster (Bahar / Pınar / Cem / Saime): her kişinin testleri ayrı listelenir. Ek testlerde "Ek" rozeti, her testte beklenti kaynağı rozeti (Doküman / Çıkarım / HTTP / Kalite) görünür.
+3. **Öne çıkanlar** sekmesinden bir iki testi çalıştır; öneri: TC-31 (PUT, 400) ve ardından TC-50 (PATCH, 200). Sonuç ve HTTP kanıtı sağda görünür.
+4. Filtreleri kısaca göster (test tekniği, beklenti kaynağı, arama kutusu).
+
+⚠️ "Bölümü sırayla çalıştır" düğmesi sunumda kullanılmaz: bir kişinin bütün testlerini art arda çalıştırır ve uzun sürer.
+
 ## Yedek plan
 
 | Sorun | Ne yapılır |
 |---|---|
-| Demo paneli çalışmıyor | Bloklardaki pytest komutları terminalde çalıştırılır |
+| Demo paneli çalışmıyor | Blok 12 atlanır; testler zaten terminalde gösterildi |
+| Bir test terminalde beklenmedik sonuç veriyor | Kayıtlı sonuç gösterilir (aşağıdaki satır) ve sonraki teste geçilir |
 | API başlamıyor | Kayıtlı sonuçlar gösterilir: `sonuclar/calistirma_20261125-175410/test_raporu.html` ve ek testler için `sonuclar/calistirma_20261210-124609/test_raporu.html` |
 | Postman açılmıyor | Aynı istekler `python postman/newman_calistir.py --offline` ile çalıştırılır ya da `sonuclar/newman_calistirma_20261125-175412` gösterilir |
-| Süre yetmiyor | Her blokta yalnızca ⭐ testler anlatılır; Blok 11 tek cümleye iner |
+| Süre yetmiyor | Her blokta yalnızca ⭐ testler anlatılır; Blok 11 tek cümleye iner; Blok 12 (panel) atlanır |
 
 ## Hocanın sorabileceği sorular (taslak cevaplar)
 
